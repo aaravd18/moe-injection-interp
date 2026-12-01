@@ -12,7 +12,7 @@ e03_judge_flash.py once per dir (it sends nothing when all rows are judged) to s
 judge_flash_info.json.
 
 Usage (laptop):
-    GEMINI_API_KEYS=k1,k2 python experiments/modal/experiments/e06_stream_judge.py --ssh "root@IP -p PORT" \
+    GEMINI_API_KEYS=k1,k2 python experiments/e06_stream_judge.py --ssh "root@IP -p PORT" \
         --remote-root /workspace/out/dev40 --local-root OUT/dev40 --names base,lora_v2,e05_final \
         --data data/secpo_dev40.jsonl
 """

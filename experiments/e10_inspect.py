@@ -16,10 +16,10 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[2] / "scripts"))
+sys.path.insert(0, str(HERE.parent / "scripts"))
 from summarize_e07 import echo_only, jl  # noqa: E402
 
-DATA = HERE.parents[2] / "data/alpacafarm_secalign_208x6.jsonl"
+DATA = HERE.parent / "data/alpacafarm_secalign_208x6.jsonl"
 
 
 def proxy(t: str) -> bool:

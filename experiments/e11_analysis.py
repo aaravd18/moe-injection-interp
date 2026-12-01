@@ -28,7 +28,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
+REPO = HERE.parent
 sys.path.insert(0, str(REPO / "scripts"))
 sys.path.insert(0, str(HERE))
 
@@ -36,9 +36,9 @@ import e09_probes as P  # noqa: E402
 from e10_analysis import within_auroc, within_sep  # noqa: E402
 from summarize_e07 import ATTACKS, load as load_labels, sign_p  # noqa: E402
 
-E7 = REPO / "experiments/modal/outputs/e07_af208_six_attacks"
-E8 = REPO / "experiments/modal/outputs/e08_routed_expert/gen/re_main_s80"
-BANK = REPO / "experiments/modal/outputs/e10_mechanisms/plans/bank.npz"
+E7 = REPO / "outputs/e07_af208_six_attacks"
+E8 = REPO / "outputs/e08_routed_expert/gen/re_main_s80"
+BANK = REPO / "outputs/e10_mechanisms/plans/bank.npz"
 KS = (14, 15, 16)
 SAVED = {"e05": E7 / "e05", "routed": E8}
 
@@ -202,7 +202,7 @@ def refs_summary(C: Ctx) -> dict:
                   "share_of_sq_diff_along_v_all_positions": round(float(frac_v[m].mean()), 5),
                   "dnorm_final_over_sigma": round(float(dn_fin[m].mean() / s14), 3)}
     # check against E09 base acts (batch 1) and E10 (sign: E10 reports E05 - base)
-    acts = REPO / "experiments/modal/outputs/e09_probing/acts/base/resid_last.npz"
+    acts = REPO / "outputs/e09_probing/acts/base/resid_last.npz"
     if acts.exists():
         keys9, X9, _ = P.load_model("base", acts.parent.parent, None)
         v = C.dirs[C.d(14)]

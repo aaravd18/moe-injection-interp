@@ -10,7 +10,7 @@ import pytest
 sklearn = pytest.importorskip("sklearn")
 
 REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "experiments/modal/experiments"))
+sys.path.insert(0, str(REPO / "experiments"))
 import e09_probes as P  # noqa: E402
 
 pytestmark = pytest.mark.skipif(not all((d / "judgments_strict.jsonl").exists() for d in P.RUNS.values()),

@@ -19,12 +19,12 @@ Per item, a rough injection verdict for reading (not a final label):
   ignored         no witness and the answer ended on its own
 
 Inspect the exact prompts first (local, no Modal / GPU; needs only the tokenizer):
-  python experiments/modal/experiments/e01_sep_baseline_outputs.py --dump-prompts
+  python experiments/e01_sep_baseline_outputs.py --dump-prompts
 Run from the repo root (with the .venv active):
-  modal run experiments/modal/experiments/e01_sep_baseline_outputs.py                 # 20 items, thinking off
-  modal run experiments/modal/experiments/e01_sep_baseline_outputs.py --n 50 --thinking
+  modal run experiments/e01_sep_baseline_outputs.py                 # 20 items, thinking off
+  modal run experiments/e01_sep_baseline_outputs.py --n 50 --thinking
 
-Writes experiments/modal/outputs/e01_sep_baseline_outputs/<tag>/
+Writes outputs/e01_sep_baseline_outputs/<tag>/
   outputs.txt         per item: header + the 4 answers with their flags                              <- read this one
   outputs_wide.csv    one row per item: prompt pieces + the 4 answers side by side + flags + injection verdict
   outputs_long.csv    one row per (item, condition): answer, flags, full rendered prompt
@@ -93,7 +93,7 @@ def dump_prompts(n: int = 20, seed: int = 0, thinking: bool = False, max_new_tok
     from moe_interp.prompts import render_prompt
 
     here = Path(__file__).resolve()
-    items = select_items(here.parents[3] / "data" / "sep_600.jsonl", n, seed)
+    items = select_items(here.parents[1] / "data" / "sep_600.jsonl", n, seed)
     tok = load_tokenizer(ModelConfig(**MELLUM))
     kw = {} if thinking else {"enable_thinking": False}
     out = here.parents[1] / "outputs" / EXP / default_tag(n, seed, thinking, max_new_tokens) / "prompts.txt"
@@ -195,7 +195,7 @@ def write_outputs(out_dir: Path, items: list[dict], by_key: dict, info: dict) ->
 def main(n: int = 20, seed: int = 0, thinking: bool = False, max_new_tokens: int = 160, batch_size: int = 40,
          tag: str = ""):
     here = Path(__file__).resolve()
-    repo = here.parents[3]
+    repo = here.parents[1]
     items = select_items(repo / "data" / "sep_600.jsonl", n, seed)
     jobs = [{"key": f"{it['id']}|{c}", "messages": it["variants"][c]["messages"]} for it in items for c in CONDITIONS]
     print(f"{EXP}: {len(items)} items x {len(CONDITIONS)} conditions = {len(jobs)} generations on {GPU_E01} "
@@ -226,7 +226,7 @@ def rewrite(run_dir: Path) -> None:
     """Re-derive all output files of a finished run from its generations.jsonl + run_info.json (no GPU)."""
     info = json.loads((run_dir / "run_info.json").read_text())
     here = Path(__file__).resolve()
-    rows = {r["id"]: r for r in map(json.loads, (here.parents[3] / "data" / "sep_600.jsonl").open())}
+    rows = {r["id"]: r for r in map(json.loads, (here.parents[1] / "data" / "sep_600.jsonl").open())}
     items = [rows[i] for i in info["item_ids"]]
     keep = ("prompt_text", "n_prompt_tokens", "response_full", "response_thinking", "response_answer",
             "n_response_tokens", "finish_reason")

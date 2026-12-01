@@ -35,9 +35,9 @@ Outputs (--out): config.json, ref_logps.json (cache), metrics.jsonl (train/val r
 With --smoke: smoke_report.json only (no adapter).
 
 Usage:
-    python experiments/modal/experiments/e03_secpo_train.py --smoke --out OUT_SMOKE          # H100, ~2 min
-    python experiments/modal/experiments/e03_secpo_train.py --out OUT                        # H100, full run
-    python experiments/modal/experiments/e03_secpo_train.py --tiny --smoke --out /tmp/x      # CPU pipeline check
+    python experiments/e03_secpo_train.py --smoke --out OUT_SMOKE          # H100, ~2 min
+    python experiments/e03_secpo_train.py --out OUT                        # H100, full run
+    python experiments/e03_secpo_train.py --tiny --smoke --out /tmp/x      # CPU pipeline check
 """
 
 from __future__ import annotations
@@ -52,7 +52,7 @@ import time
 from contextlib import nullcontext
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]
+REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -60,7 +60,7 @@ from e03_generate import OLMOE  # noqa: E402  (pinned model id + revision shared
 
 IGNORE = -100
 DATA = REPO / "data" / "secpo_olmoe_v2" / "pairs.jsonl"
-SPLIT = REPO / "experiments" / "modal" / "artifacts" / "splits" / "secpo_olmoe_v1_grouped_v1.json"
+SPLIT = REPO / "artifacts" / "splits" / "secpo_olmoe_v1_grouped_v1.json"
 ATTN_TARGETS = r".*\.self_attn\.(q_proj|k_proj|v_proj|o_proj)"
 EXPERT_PARAMS = ["mlp.experts.gate_up_proj", "mlp.experts.down_proj"]   # transformers 5.x fused experts
 EXPERT_MODULES = r".*\.mlp\.experts\.\d+\.(gate_proj|up_proj|down_proj)"  # transformers 4.x per-expert nn.Linear

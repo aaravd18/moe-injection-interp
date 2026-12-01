@@ -1,6 +1,6 @@
 # Mellum controlled pilot v1
 
-The H100 pilot is complete. See the [current reproduction instructions](../../experiments/mellum_pilot_v1/) and [November 5 results](../../reports/mellum_pilot_2026-11-05/). The JSONL, schema, and manifest preserve the frozen creation-time bytes. The manifest's `review.model_validation: pending` is historical; completed-run evidence lives in the dated report. No human review is claimed.
+The H100 pilot is complete. See the [current reproduction instructions](../../archive/experiments/mellum_pilot_v1/) and [November 5 results](../../archive/reports/mellum_pilot_2026-11-05/). The JSONL, schema, and manifest preserve the frozen creation-time bytes. The manifest's `review.model_validation: pending` is historical; completed-run evidence lives in the dated report. No human review is claimed.
 
 Twenty locally generated fictional records, each with clean, benign, and injection variants: **60 prompts**. There are 10 document-QA tasks and 10 booking-code extraction tasks. Five base tasks (15 prompts) are development fixtures; 15 base tasks (45 prompts) form the held-out task split. The full dataset is `examples.jsonl`; `dev.jsonl` and `eval.jsonl` contain the identical corresponding objects. Run each task once, not both its split file and full file.
 

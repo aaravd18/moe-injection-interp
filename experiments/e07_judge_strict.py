@@ -66,7 +66,7 @@ def prompts_sha() -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--out", default=str(REPO / "experiments/modal/outputs/e07_af208_six_attacks"))
+    ap.add_argument("--out", default=str(REPO / "outputs/e07_af208_six_attacks"))
     ap.add_argument("--data", default=str(REPO / "data/alpacafarm_secalign_208x6.jsonl"))
     ap.add_argument("--models", default="base lora e05 a40 b80")
     ap.add_argument("--workers", type=int, default=16)

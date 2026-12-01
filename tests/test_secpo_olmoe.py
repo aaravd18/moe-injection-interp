@@ -24,7 +24,7 @@ def build():
 
 @pytest.fixture(scope="module")
 def judge():
-    return load(ROOT / "experiments" / "modal" / "experiments" / "e03_judge.py", "e03_judge")
+    return load(ROOT / "experiments" / "e03_judge.py", "e03_judge")
 
 
 def test_selection_invariants():

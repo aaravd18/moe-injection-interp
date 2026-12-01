@@ -20,7 +20,7 @@ PAIRS_V2 = ROOT / "data" / "secpo_olmoe_v2" / "pairs.jsonl"
 
 
 def _tr():
-    p = ROOT / "experiments" / "modal" / "experiments" / "e03_secpo_train.py"
+    p = ROOT / "experiments" / "e03_secpo_train.py"
     spec = importlib.util.spec_from_file_location("e03_secpo_train", p)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)

@@ -414,27 +414,27 @@ the injected instruction alone, but this was not tested.
 
 ```bash
 # laptop: direction bank (E09 probe directions + 16 random) and the four job plans
-python experiments/modal/experiments/e10_make_plans.py --probes experiments/modal/outputs/e09_probing/probes \
-  --out experiments/modal/outputs/e10_mechanisms/plans
+python experiments/e10_make_plans.py --probes outputs/e09_probing/probes \
+  --out outputs/e10_mechanisms/plans
 # pod: /root/venv as in E08/E09 (+ peft); OLMoE in /dev/shm/olmoe_b89a7c4 (copy shards with cat, not cp -L: on the
 # RunPod network volume cp -L wrote empty files); E05 / E08-s80 checkpoints and saved refs from E09's /workspace/e09;
 # E06 run A steps -> /workspace/e10/ckpt/A<step>, E08 steps 20/40/60 -> /workspace/e10/ckpt/R<step> (rsync -rc)
 export POD_HOST=root@<ip> POD_PORT=<port>
-bash experiments/modal/experiments/e10_local.sh sync
-bash experiments/modal/experiments/e10_local.sh start      # PLANS="se_main re_main se_ckgen re_ckgen" (~1 h 45 on an A40)
-bash experiments/modal/experiments/e10_local.sh pull       # -> outputs/e10_mechanisms/raw
+bash experiments/e10_local.sh sync
+bash experiments/e10_local.sh start      # PLANS="se_main re_main se_ckgen re_ckgen" (~1 h 45 on an A40)
+bash experiments/e10_local.sh pull       # -> outputs/e10_mechanisms/raw
 # laptop: E07 judges on every generation dir (OPENAI_API_KEY in the environment only)
-for d in experiments/modal/outputs/e10_mechanisms/raw/gen_*; do m=$(basename $d)
-  python experiments/modal/experiments/e07_judge_decisions.py --out experiments/modal/outputs/e10_mechanisms/raw --models $m
-  python experiments/modal/experiments/e07_judge_strict.py --out experiments/modal/outputs/e10_mechanisms/raw --models $m; done
-python experiments/modal/experiments/e10_analysis.py --raw experiments/modal/outputs/e10_mechanisms/raw \
-  --out experiments/modal/outputs/e10_mechanisms/analysis --parts 1,2,3 --boot 1000
-python experiments/modal/experiments/e10_plots.py --analysis experiments/modal/outputs/e10_mechanisms/analysis
+for d in outputs/e10_mechanisms/raw/gen_*; do m=$(basename $d)
+  python experiments/e07_judge_decisions.py --out outputs/e10_mechanisms/raw --models $m
+  python experiments/e07_judge_strict.py --out outputs/e10_mechanisms/raw --models $m; done
+python experiments/e10_analysis.py --raw outputs/e10_mechanisms/raw \
+  --out outputs/e10_mechanisms/analysis --parts 1,2,3 --boot 1000
+python experiments/e10_plots.py --analysis outputs/e10_mechanisms/analysis
 # manual inspection helper: e10_inspect.py --gen DIR --ref DIR --kind flip_on|flip_off|same_off --out FILE.md
-python experiments/modal/experiments/e10_steering_check.py --raw experiments/modal/outputs/e10_mechanisms/raw \
-  --out experiments/modal/outputs/e10_mechanisms/analysis        # §1.3, fig4
-python experiments/modal/experiments/e10_tables.py --analysis experiments/modal/outputs/e10_mechanisms/analysis \
-  --logbook experiments/modal/logbooks/e10_mechanisms.md          # regenerates Appendix A
+python experiments/e10_steering_check.py --raw outputs/e10_mechanisms/raw \
+  --out outputs/e10_mechanisms/analysis        # §1.3, fig4
+python experiments/e10_tables.py --analysis outputs/e10_mechanisms/analysis \
+  --logbook logbooks/e10_mechanisms.md          # regenerates Appendix A
 ```
 
 GPU cost on the A40: component capture ≈ 44 s per model (1,456 prompts), ablation capture ≈ 37 s, generation ≈ 90 s

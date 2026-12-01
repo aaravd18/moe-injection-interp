@@ -4,7 +4,7 @@ The released SecPO training set ([arXiv:2610.41998](https://arxiv.org/abs/2610.4
 [`Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO-trainset`](https://huggingface.co/datasets/Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO-trainset)
 @ `0cbfd6e`, SHA-256 checked), converted to our JSONL format. It has **19,157** preference records built from
 Alpaca-cleaned tasks that have an input. Analysis and caveats are in
-[`experiments/modal/logbooks/e03_olmoe_security_expert.md`](../../experiments/modal/logbooks/e03_olmoe_security_expert.md).
+[`logbooks/e03_olmoe_security_expert.md`](../../logbooks/e03_olmoe_security_expert.md).
 This is **training data only**. The evaluation sets (`data/alpacafarm_secalign_208.jsonl`, `data/sep_600.jsonl`) are
 separate files and are never mixed in.
 

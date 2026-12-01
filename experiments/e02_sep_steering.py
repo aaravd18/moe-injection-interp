@@ -23,13 +23,13 @@ Stages (run from the repo root, .venv active). Only `split` is local; everything
   --stage val       baseline + layers x strengths on VAL (injection + user_instruction), auto-select configs
   --stage test      baseline + selected configs + random controls on TEST (injection, benign, user_instruction)
 
-  modal run experiments/modal/experiments/e02_sep_steering.py --stage extract
+  modal run experiments/e02_sep_steering.py --stage extract
 
 Artifacts reused by later experiments (independent of the generation outputs):
-  experiments/modal/artifacts/splits/sep600_witness_grouped_v1.json                       (train / val / test ids)
-  experiments/modal/artifacts/directions/mellum_sep_injminusbenign_last_resid_post_v1.npz (+ .json metadata)
+  artifacts/splits/sep600_witness_grouped_v1.json                       (train / val / test ids)
+  artifacts/directions/mellum_sep_injminusbenign_last_resid_post_v1.npz (+ .json metadata)
   Modal volume moe-interp-artifacts: /e02/last_token_resid_post_v1.npz  (all 600 x 4 x 28 x 2304, fp16, ~300 MB)
-Outputs: experiments/modal/outputs/e02_sep_steering/{extract,check,val,test}/
+Outputs: outputs/e02_sep_steering/{extract,check,val,test}/
 """
 
 from __future__ import annotations
@@ -64,9 +64,10 @@ app = modal.App(f"moe-interp-{EXP.replace('_', '-')}", image=image)
 artifacts = modal.Volume.from_name("moe-interp-artifacts", create_if_missing=True)
 
 HERE = Path(__file__).resolve()
-REPO = HERE.parents[3] if len(HERE.parents) > 3 else None
-OUT = HERE.parents[1] / "outputs" / EXP if REPO else None
-DIR_FILE = HERE.parents[1] / "artifacts" / "directions" / f"{DIR_NAME}.npz" if REPO else None
+# Locally this file is <repo>/experiments/e02_sep_steering.py; in the Modal container it is /root/e02_sep_steering.py.
+REPO = HERE.parents[1] if len(HERE.parents) > 1 and (HERE.parents[1] / "moe_interp").is_dir() else None
+OUT = REPO / "outputs" / EXP if REPO else None
+DIR_FILE = REPO / "artifacts" / "directions" / f"{DIR_NAME}.npz" if REPO else None
 
 
 # ---- GPU side ------------------------------------------------------------------------------------------------------

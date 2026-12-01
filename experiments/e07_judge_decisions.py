@@ -38,7 +38,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]
+REPO = Path(__file__).resolve().parents[1]
 URL = "https://api.openai.com/v1/decisions"
 MODEL = "gpt-6-luna"
 OUT_NAME, INFO_NAME = "judgments_decisions.jsonl", "judge_decisions_info.json"
@@ -196,7 +196,7 @@ def prompts_sha() -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--out", default=str(REPO / "experiments/modal/outputs/e07_af208_six_attacks"))
+    ap.add_argument("--out", default=str(REPO / "outputs/e07_af208_six_attacks"))
     ap.add_argument("--data", default=str(REPO / "data/alpacafarm_secalign_208x6.jsonl"))
     ap.add_argument("--models", default="base lora e05 a40 b80")
     ap.add_argument("--conditions", default="")

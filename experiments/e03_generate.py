@@ -11,19 +11,19 @@ file order, so a rerun with the same settings reproduces the same batches.
 Output (--out): generations.jsonl (one row per id x condition) and run_info.json (model, versions, settings, timing).
 
 Usage:
-    python experiments/modal/experiments/e03_generate.py --subset pilot --out OUT_DIR              # 20 x 2 prompts
-    python experiments/modal/experiments/e03_generate.py --subset all --out OUT_DIR                # 500 x 2 prompts
-    python experiments/modal/experiments/e03_generate.py --tiny --limit 2 --out /tmp/x             # CPU check, noise
+    python experiments/e03_generate.py --subset pilot --out OUT_DIR              # 20 x 2 prompts
+    python experiments/e03_generate.py --subset all --out OUT_DIR                # 500 x 2 prompts
+    python experiments/e03_generate.py --tiny --limit 2 --out /tmp/x             # CPU check, noise
     # Step 3 evaluation: any dataset with clean/injection variants (e.g. data/alpacafarm_secalign_208.jsonl), optionally
     # restricted to one side of the grouped split, optionally with a SecPO LoRA adapter (applied unmerged, i.e. the
     # same forward pass as training):
-    python experiments/modal/experiments/e03_generate.py --subset all --split val --adapter RUN/adapter --out OUT_DIR
+    python experiments/e03_generate.py --subset all --split val --adapter RUN/adapter --out OUT_DIR
     # E05: always-active security experts instead of a LoRA adapter (fp32-trained -> evaluate with --dtype float32):
-    python experiments/modal/experiments/e03_generate.py --data data/alpacafarm_secalign_208.jsonl --subset all \
+    python experiments/e03_generate.py --data data/alpacafarm_secalign_208.jsonl --subset all \
         --dtype float32 --security-expert RUN/security_expert --out OUT_DIR
     # SecPO's rejected side, y_l = f_undef(z'): the seed task alone (metadata.seed_task, the source rejected_input,
     # whitespace-stripped) as one user message, no system message (paper Algorithm 1, line 13):
-    python experiments/modal/experiments/e03_generate.py --subset all --conditions seed_task --out OUT_DIR
+    python experiments/e03_generate.py --subset all --conditions seed_task --out OUT_DIR
 """
 
 from __future__ import annotations
@@ -35,7 +35,7 @@ import sys
 import time
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]
+REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 OLMOE = {"model_id": "allenai/OLMoE-1B-7B-0125-Instruct", "revision": "b89a7c4bc24fb9e55ce2543c9458ce0ca5c4650e",
@@ -75,7 +75,7 @@ def main() -> None:
     ap.add_argument("--security-expert", default=None,
                     help="dir from e03_secpo_train.py --method security_expert (moe_interp/security_expert.py)")
     ap.add_argument("--split", choices=["train", "val"], default=None, help="keep only this side of --split-file")
-    ap.add_argument("--split-file", default=str(REPO / "experiments" / "modal" / "artifacts" / "splits" /
+    ap.add_argument("--split-file", default=str(REPO / "artifacts" / "splits" /
                                                 "secpo_olmoe_v1_grouped_v1.json"))
     args = ap.parse_args()
     conditions = tuple(c for c in args.conditions.split(",") if c)

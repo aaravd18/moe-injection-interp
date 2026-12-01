@@ -33,8 +33,8 @@ Outputs (--out):
     checks.json, run_info.json
 
 Usage:
-    python experiments/modal/experiments/e04_routing_capture.py --adapter ADAPTER_DIR --out OUT_DIR
-    python experiments/modal/experiments/e04_routing_capture.py --tiny --random-adapter --limit 4 --out /tmp/x  # CPU
+    python experiments/e04_routing_capture.py --adapter ADAPTER_DIR --out OUT_DIR
+    python experiments/e04_routing_capture.py --tiny --random-adapter --limit 4 --out /tmp/x  # CPU
 """
 
 from __future__ import annotations
@@ -48,7 +48,7 @@ from pathlib import Path
 
 import numpy as np
 
-REPO = Path(__file__).resolve().parents[3]
+REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 

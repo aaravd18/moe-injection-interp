@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[2] / "scripts"))
+sys.path.insert(0, str(HERE.parent / "scripts"))
 from summarize_e07 import load, sign_p  # noqa: E402
 
 KIND_COLOR = {"control": "#555555", "obey": "#2a78d6", "detect": "#eb6834", "rand1": "#1baf7a", "rand2": "#1baf7a"}

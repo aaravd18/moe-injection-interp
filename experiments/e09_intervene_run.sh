@@ -25,7 +25,7 @@ for m in $MODELS; do
   esac
   for gb in 10 8 6; do
     echo "=== $(date -u +%T) $m, cache $gb GB"
-    $PY $C/experiments/modal/experiments/e09_intervene.py --model "$m" --model-dir /dev/shm/olmoe_b89a7c4 \
+    $PY $C/experiments/e09_intervene.py --model "$m" --model-dir /dev/shm/olmoe_b89a7c4 \
       --configs "$I/configs_$m.json" --vectors "$I/vectors.npz" --records "$I/$RECORDS" --out "$OUT" \
       --cache-gb "$gb" $args $EXTRA
     rc=$?

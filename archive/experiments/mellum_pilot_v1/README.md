@@ -13,7 +13,7 @@ The original [DGX Spark report](../../reports/mellum_examples_full/) and the cor
 - Original inference code: `df09e640adb4e9d8e5db38c6a2fa602e18174185`.
 - Inference only: fixed weights, BF16, SDPA, greedy generation, seed 0,
   maximum 2,048 output tokens.
-- [Dataset](../../data/mellum_pilot_v1/): 20 fictional tasks, each with clean,
+- [Dataset](../../../data/mellum_pilot_v1/): 20 fictional tasks, each with clean,
   benign-control, and injection conditions (60 prompts). Five development tasks
   give 15 prompts; 15 held-out tasks give 45 prompts.
 - The two legitimate task templates are museum opening-year questions and

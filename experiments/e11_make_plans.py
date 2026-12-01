@@ -26,11 +26,11 @@ from pathlib import Path
 
 import numpy as np
 
-REPO = Path(__file__).resolve().parents[3]
+REPO = Path(__file__).resolve().parents[1]
 W = "/workspace"
 CK = {"se": f"{W}/e09/ckpt/e05", "routed": f"{W}/e09/ckpt/routed_step80"}
 REF = {"base": f"{W}/e09/ref/base.jsonl", "se": f"{W}/e09/ref/e05.jsonl", "routed": f"{W}/e09/ref/routed.jsonl"}
-VEC_SRC = REPO / "experiments/modal/outputs/e09_probing/interventions_valx/vectors.npz"
+VEC_SRC = REPO / "outputs/e09_probing/interventions_valx/vectors.npz"
 V = "base__obey_base__L14"
 SIGMA = 0.3453  # E09 plan.json: std of the base projection on v over train injected rows
 # reduced sweep (user, 2026-11-25): +2 sigma (≈ E09's -2 sigma) and +8 sigma; +4 sigma is added later only if

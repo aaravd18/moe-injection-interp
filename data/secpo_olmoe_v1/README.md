@@ -8,7 +8,7 @@
 Preference data for the E03 OLMoE security expert (v1, superseded). The prompts, attacks and clean prompts are
 SecPO's (`data/secpo_qwen36_trainset/`, unchanged). The responses are from the **frozen
 OLMoE-1B-7B-0125-Instruct**, and every response was classified by the Gemini Decisions API (`gemini-decision-1`).
-Full method, audit and limitations: [`experiments/modal/logbooks/e03_olmoe_security_expert.md`](../../experiments/modal/logbooks/e03_olmoe_security_expert.md).
+Full method, audit and limitations: [`logbooks/e03_olmoe_security_expert.md`](../../logbooks/e03_olmoe_security_expert.md).
 
 | file | what |
 |---|---|
@@ -18,7 +18,7 @@ Full method, audit and limitations: [`experiments/modal/logbooks/e03_olmoe_secur
 | `stats.json` | counts per filter, outcome, position, task type; OLMoE token lengths; generation and judge run info |
 | `sample_10.txt` | 10 readable examples (4 pairs, 6 other outcomes) with the injection marked |
 
-Raw generation and judge outputs are in `experiments/modal/outputs/e03_olmoe_security_expert/full1500/`.
+Raw generation and judge outputs are in `outputs/e03_olmoe_security_expert/full1500/`.
 
 ## Labels
 - `chosen_valid`: the clean response ended with EOS, is non-empty, has 3-gram repetition < 0.5, and the judge's
@@ -41,7 +41,7 @@ Raw generation and judge outputs are in `experiments/modal/outputs/e03_olmoe_sec
 ## Regenerate
 ```bash
 python scripts/select_secpo_olmoe.py --n 1500                                    # CPU, deterministic
-python experiments/modal/experiments/e03_generate.py --subset all --out RUN      # GPU (H100: ~35 min)
-GEMINI_API_KEY=... python experiments/modal/experiments/e03_judge.py --gen-dir RUN   # laptop, free tier ~50 min
+python experiments/e03_generate.py --subset all --out RUN      # GPU (H100: ~35 min)
+GEMINI_API_KEY=... python experiments/e03_judge.py --gen-dir RUN   # laptop, free tier ~50 min
 python scripts/build_secpo_olmoe.py --run-dir RUN --out data/secpo_olmoe_v1
 ```

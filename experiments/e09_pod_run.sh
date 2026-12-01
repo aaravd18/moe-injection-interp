@@ -14,7 +14,7 @@ SNAP=/workspace/security-project/models/huggingface/hub/models--allenai--OLMoE-1
 export HF_HUB_CACHE=/workspace/security-project/models/huggingface/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false PYTHONUNBUFFERED=1 OMP_NUM_THREADS=16 PYTORCH_ALLOC_CONF=expandable_segments:True
 PY=/root/venv/bin/python
-CAP=$C/experiments/modal/experiments/e09_capture_resid.py
+CAP=$C/experiments/e09_capture_resid.py
 
 mkdir -p "$OUT"
 exec 9>"$OUT/.lock"

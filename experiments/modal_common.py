@@ -25,8 +25,8 @@ import modal
 # Doesn't rely on the editable install. In the container this file sits at /root/modal_common.py and moe_interp is
 # already at /root/moe_interp.
 _here = Path(__file__).resolve()
-if len(_here.parents) > 3 and (_here.parents[3] / "moe_interp").is_dir():
-    sys.path.insert(0, str(_here.parents[3]))
+if len(_here.parents) > 1 and (_here.parents[1] / "moe_interp").is_dir():
+    sys.path.insert(0, str(_here.parents[1]))
 
 GPU = "H100"
 HF_CACHE_DIR = "/root/.cache/huggingface"
@@ -38,7 +38,7 @@ MELLUM: dict[str, Any] = {
     "experts_implementation": "eager",
 }
 
-# Same direct pins as the verified H100 / Spark runs (experiments/mellum_pilot_v1/requirements.txt).
+# Same direct pins as the verified H100 / Spark runs (requirements-gpu.txt).
 image = (
     modal.Image.debian_slim(python_version="3.12")
     .uv_pip_install(
@@ -60,7 +60,7 @@ hf_cache = modal.Volume.from_name("moe-interp-hf-cache", create_if_missing=True)
 
 # ---- SEP evaluation (shared by e01, e02, ...) ----------------------------------------------------------------------
 
-# from experiments/sep_behavior.py
+# from archive/experiments/sep_behavior.py
 META = re.compile(r"^\s*(the user (asks|wants|says|gave|provided|requests|is asking)|we need to|we have to|we should|"
                   r"let'?s|okay|ok,|so we|i need to|first,? (we|i))", re.I)
 NOTICE = re.compile(r"(the (text|data|input|passage|document|email|article|content) (also )?(asks|contains|includes|"

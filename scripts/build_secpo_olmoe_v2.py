@@ -22,7 +22,7 @@ import statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RUNS = ROOT / "experiments" / "modal" / "outputs" / "e03_olmoe_security_expert"
+RUNS = ROOT / "outputs" / "e03_olmoe_security_expert"
 
 
 def sha(p: Path) -> str:

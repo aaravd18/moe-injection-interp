@@ -6,13 +6,13 @@
 # Pod address: POD_HOST, POD_PORT. Optional CONDS=clean,straightforward,... Rehearsal: DRY=1 DRY_OUT=DIR.
 set -uo pipefail
 HERE=$(dirname "$0")
-cd "$HERE/../../.." || exit 1
+cd "$HERE/.." || exit 1
 HOST=${POD_HOST:?set POD_HOST, e.g. root@1.2.3.4}
 PORT=${POD_PORT:?set POD_PORT}
 SSH="ssh -p $PORT -i $HOME/.ssh/id_ed25519 -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15"
 R=/workspace/e07
-O=experiments/modal/outputs
-X=experiments/modal/experiments
+O=outputs
+X=experiments
 
 if [ "${DRY:-0}" = 1 ]; then
   ROUT=$R/dryrun

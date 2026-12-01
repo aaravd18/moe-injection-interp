@@ -339,12 +339,12 @@ Outputs in [`outputs/e04_secpo_routing/`](../outputs/e04_secpo_routing/):
 
 ```bash
 # GPU (one fp32 model; ~28 GB, ~4 min on an L40S)
-python experiments/modal/experiments/e04_routing_capture.py --adapter $OUT/secpo_v2/adapter \
-    --out experiments/modal/outputs/e04_secpo_routing/e04_capture            # --limit 8 --check-n 4 first
+python experiments/e04_routing_capture.py --adapter $OUT/secpo_v2/adapter \
+    --out outputs/e04_secpo_routing/e04_capture            # --limit 8 --check-n 4 first
 # Laptop (~15 s)
-python experiments/modal/experiments/e04_routing_analysis.py \
-    --capture experiments/modal/outputs/e04_secpo_routing/e04_capture \
-    --out experiments/modal/outputs/e04_secpo_routing/analysis_v1
+python experiments/e04_routing_analysis.py \
+    --capture outputs/e04_secpo_routing/e04_capture \
+    --out outputs/e04_secpo_routing/analysis_v1
 ```
 Tests: `tests/test_e04_routing.py` (metric definitions, prompt regions on the real records, capture checks on a tiny
 model).

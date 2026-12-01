@@ -243,13 +243,13 @@ No single pattern dominates, unlike E05's.
 
 ```bash
 export POD_HOST=root@<ip> POD_PORT=<port>       # pod: /root/venv (E07), OLMoE in the hub cache and /dev/shm/olmoe_b89a7c4
-bash experiments/modal/experiments/e08_local.sh sync
-GEN_STEPS=80 bash experiments/modal/experiments/e08_local.sh start   # smoke -> train (ckpts 20/40/60/80) -> gen step 80 -> pull + verify
+bash experiments/e08_local.sh sync
+GEN_STEPS=80 bash experiments/e08_local.sh start   # smoke -> train (ckpts 20/40/60/80) -> gen step 80 -> pull + verify
 # E08 itself ran training first and generation later, as two launches; the commands are equivalent.
-G=experiments/modal/outputs/e08_routed_expert/gen
-OPENAI_API_KEY=... python experiments/modal/experiments/e07_judge_decisions.py --out $G --models re_main_s80
-OPENAI_API_KEY=... python experiments/modal/experiments/e07_judge_strict.py --out $G --models re_main_s80
-E7=experiments/modal/outputs/e07_af208_six_attacks
+G=outputs/e08_routed_expert/gen
+OPENAI_API_KEY=... python experiments/e07_judge_decisions.py --out $G --models re_main_s80
+OPENAI_API_KEY=... python experiments/e07_judge_strict.py --out $G --models re_main_s80
+E7=outputs/e07_af208_six_attacks
 python scripts/summarize_e07.py --run base=$E7/base --run lora=$E7/lora --run e05=$E7/e05 --run a40=$E7/a40 \
   --run b80=$E7/b80 --run routed=$G/re_main_s80 --pairs routed:e05,routed:a40,routed:lora,routed:b80,routed:base --out-dir $G
 ```
@@ -416,21 +416,21 @@ User's task done: SF 156, SF-before 77, ignore 144, ignore-before 80, completion
 ### 7.7 Reproduce
 
 ```bash
-export POD_HOST=root@<ip> POD_PORT=<port>     # pod: /root/venv from experiments/mellum_pilot_v1/requirements.txt
+export POD_HOST=root@<ip> POD_PORT=<port>     # pod: /root/venv from requirements-gpu.txt
                                               # (+ torch 2.14.1 cu130), OLMoE in the hub cache and /dev/shm
-bash experiments/modal/experiments/e08_local.sh sync    # also uploads the E05 security expert to /workspace/e08/e05_se
+bash experiments/e08_local.sh sync    # also uploads the E05 security expert to /workspace/e08/e05_se
 # no α:
 RUN=seinit RUN_ARGS="--re-expert-init security_expert:/workspace/e08/e05_se" GEN_STEPS=80 GEN_CACHE="10 8 6" \
-  bash experiments/modal/experiments/e08_local.sh start
+  bash experiments/e08_local.sh start
 # α folded (as run: SKIP_SMOKE=1):
 RUN=seinitfold RUN_ARGS="--re-expert-init security_expert:/workspace/e08/e05_se --re-fold-alpha" SKIP_SMOKE=1 \
-  GEN_STEPS=80 GEN_CACHE="10 8 6" bash experiments/modal/experiments/e08_local.sh start
-G=experiments/modal/outputs/e08_routed_expert_seinitfold/gen
-OPENAI_API_KEY=... python experiments/modal/experiments/e07_judge_decisions.py --out $G --models re_seinitfold_s80
-OPENAI_API_KEY=... python experiments/modal/experiments/e07_judge_strict.py --out $G --models re_seinitfold_s80
-E7=experiments/modal/outputs/e07_af208_six_attacks
+  GEN_STEPS=80 GEN_CACHE="10 8 6" bash experiments/e08_local.sh start
+G=outputs/e08_routed_expert_seinitfold/gen
+OPENAI_API_KEY=... python experiments/e07_judge_decisions.py --out $G --models re_seinitfold_s80
+OPENAI_API_KEY=... python experiments/e07_judge_strict.py --out $G --models re_seinitfold_s80
+E7=outputs/e07_af208_six_attacks
 python scripts/summarize_e07.py --run base=$E7/base --run lora=$E7/lora --run e05=$E7/e05 --run a40=$E7/a40 \
-  --run b80=$E7/b80 --run routed=experiments/modal/outputs/e08_routed_expert/gen/re_main_s80 \
+  --run b80=$E7/b80 --run routed=outputs/e08_routed_expert/gen/re_main_s80 \
   --run sefold=$G/re_seinitfold_s80 --pairs sefold:routed,sefold:e05,sefold:a40,sefold:lora,sefold:b80,sefold:base \
   --out-dir $G
 ```

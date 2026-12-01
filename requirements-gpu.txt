@@ -1,0 +1,15 @@
+# GPU pod environment (Python 3.12). Install the official torch 2.14.1+cu130 wheel first, then:
+#   pip install -r requirements-gpu.txt
+# Same direct pins as the verified H100 / DGX Spark / RunPod runs (from archive/experiments/mellum_pilot_v1/requirements.txt),
+# plus peft for the E03 LoRA trainer. Not a full transitive lock.
+torch==2.14.1
+transformers==5.22.1
+accelerate==1.15.0
+safetensors==0.8.0
+numpy==2.5.4
+pandas==3.1.1
+matplotlib==3.11.2
+PyYAML==6.0.3
+huggingface-hub==2.4.0
+pytest==9.2.0
+peft==0.21.3

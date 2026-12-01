@@ -18,7 +18,7 @@ import json
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-EVAL = REPO / "experiments/modal/outputs/e03_olmoe_security_expert/eval_v1"
+EVAL = REPO / "outputs/e03_olmoe_security_expert/eval_v1"
 MODELS = {"base": "base_af208", "secpo": "secpo_af208"}
 
 

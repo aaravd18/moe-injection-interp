@@ -92,7 +92,7 @@ def test_small_prefill_bounds_still_complete(toy_tokenizer):
 def test_merged_expert_lora_is_bit_identical(toy_tokenizer):
     peft = pytest.importorskip("peft")
     spec = importlib.util.spec_from_file_location(
-        "e07_generate", ROOT / "experiments" / "modal" / "experiments" / "e07_generate.py")
+        "e07_generate", ROOT / "experiments" / "e07_generate.py")
     e07 = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(e07)
 

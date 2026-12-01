@@ -300,7 +300,7 @@ model (experts off) was run with the trained model's values in place of its own:
 
 ```bash
 # laptop: vectors + job plans (reduced sweep, no random controls), then the +4σ, test and base-control plans
-X=experiments/modal/experiments; O=experiments/modal/outputs/e11_restoration
+X=experiments; O=outputs/e11_restoration
 python $X/e11_make_plans.py --out $O/plans --no-random
 python $X/e11_make_plans.py --out $O/plans --no-random --part extra          # +4σ (val)
 python $X/e11_make_plans.py --out $O/plans --no-random --part test \
@@ -319,7 +319,7 @@ for d in $O/raw/e05/gen_* $O/raw/e05_test/gen_*; do
 python $X/e11_analysis.py --raw $O/raw/e05 --out $O/analysis                       # val + representation
 python $X/e11_analysis.py --raw $O/raw/e05 --out $O/analysis --part test --no-refit
 python $X/e11_plots.py --analysis $O/analysis --raw $O/raw/e05 [--part test]
-python $X/e11_tables.py --analysis $O/analysis --logbook experiments/modal/logbooks/e11_restoration.md
+python $X/e11_tables.py --analysis $O/analysis --logbook logbooks/e11_restoration.md
 ```
 
 GPU cost on the A40: model load + reference pass ≈ 2.5 min per process; generation ≈ 80–110 s per config (287–294

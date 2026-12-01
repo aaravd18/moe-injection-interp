@@ -2,14 +2,14 @@
 dev-40 behaviour (Gemini 3.5 Flash Lite judge) for lr 1.6e-4 (run A, = E05 re-run) and lr 4e-5 (run B), against the E05
 final checkpoint, the E03 LoRA baseline and the base model.
 
-Inputs (OUT = experiments/modal/outputs/e06_se_lr_sweep):
+Inputs (OUT = outputs/e06_se_lr_sweep):
   OUT/se_lr16e-5/metrics.jsonl, OUT/se_lr4e-5/metrics.jsonl             training/val logs (val every 10 steps)
   E05 secpo_se_v1/metrics.jsonl, E03 secpo_v2/metrics.jsonl              reference trajectories
   OUT/dev40/<run>/{generations,judgments_flash}.jsonl                    run in base, lora_v2, e05_final,
                                                                          lr16e-5_step{N}, lr4e-5_step{N}
 Outputs: OUT/analysis/{trajectory.json, trajectory.md, trajectory.png, repro_check.json}
 
-Usage: python experiments/modal/experiments/e06_analysis.py
+Usage: python experiments/e06_analysis.py
 """
 
 from __future__ import annotations
@@ -18,10 +18,10 @@ import importlib.util
 import json
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]
-OUT = REPO / "experiments" / "modal" / "outputs" / "e06_se_lr_sweep"
-E05 = REPO / "experiments" / "modal" / "outputs" / "e05_security_expert" / "secpo_se_v1" / "metrics.jsonl"
-LORA = REPO / "experiments" / "modal" / "outputs" / "e03_olmoe_security_expert" / "secpo_v2" / "metrics.jsonl"
+REPO = Path(__file__).resolve().parents[1]
+OUT = REPO / "outputs" / "e06_se_lr_sweep"
+E05 = REPO / "outputs" / "e05_security_expert" / "secpo_se_v1" / "metrics.jsonl"
+LORA = REPO / "outputs" / "e03_olmoe_security_expert" / "secpo_v2" / "metrics.jsonl"
 RUNS = {"lr16e-5": "lr 1.6e-4 (A)", "lr4e-5": "lr 4e-5 (B)"}
 STEPS = [10, 20, 40, 60, 80]
 VAL_KEYS = ["all/loss", "all/secpo_acc", "all/chosen_reward", "all/rejected_reward"]

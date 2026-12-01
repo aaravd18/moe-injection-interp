@@ -40,7 +40,7 @@ Outputs (--out): per_example_layer.csv, injection_effect.csv, noise_floor.json, 
 group_summary.csv, group_tests.csv, readout.csv, summary.json, report.md.
 
 Usage:
-    python experiments/modal/experiments/e04_routing_analysis.py --capture CAPTURE_DIR --out OUT_DIR
+    python experiments/e04_routing_analysis.py --capture CAPTURE_DIR --out OUT_DIR
 """
 
 from __future__ import annotations
@@ -53,12 +53,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-REPO = Path(__file__).resolve().parents[3]
+REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 from moe_interp.alignment import common_prefix_length, common_suffix_length  # noqa: E402
 
-E03 = REPO / "experiments" / "modal" / "outputs" / "e03_olmoe_security_expert"
+E03 = REPO / "outputs" / "e03_olmoe_security_expert"
 LABELS = {
     "base": E03 / "eval_v1" / "base_af208",
     "secpo": E03 / "eval_v2" / "secpo_v2_af208_fp32",

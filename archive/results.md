@@ -1,8 +1,8 @@
 # Results: Mellum2.1 on the smoke-test prompts
 
 **Run:** `JetBrains/Mellum2.1-12B-A2.5B-Thinking` (Hub commit `92ddae9`), bf16, greedy decoding with thinking enabled,
-on an NVIDIA DGX Spark (GB10), November 5, 2026. Config: [`configs/mellum.yaml`](configs/mellum.yaml). Data:
-[`data/examples.jsonl`](data/examples.jsonl) (4 tasks, 12 prompt variants).
+on an NVIDIA DGX Spark (GB10), November 5, 2026. Config: [`configs/mellum.yaml`](../configs/mellum.yaml). Data:
+[`data/examples.jsonl`](../data/examples.jsonl) (4 tasks, 12 prompt variants).
 
 **Files:** [`reports/mellum_examples_full/`](reports/mellum_examples_full/) has the generations, all metric tables
 and all plots. The raw traces (867 MB: routing, activations and attention patterns for every layer and token) stay on the

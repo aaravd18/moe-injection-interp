@@ -45,21 +45,21 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
+REPO = HERE.parent
 sys.path.insert(0, str(REPO / "scripts"))
 
 from summarize_e07 import ATTACKS, load as load_labels  # noqa: E402
 
-E7 = REPO / "experiments/modal/outputs/e07_af208_six_attacks"
+E7 = REPO / "outputs/e07_af208_six_attacks"
 RUNS = {"base": E7 / "base", "lora": E7 / "lora", "e05": E7 / "e05",
-        "routed": REPO / "experiments/modal/outputs/e08_routed_expert/gen/re_main_s80"}
+        "routed": REPO / "outputs/e08_routed_expert/gen/re_main_s80"}
 LABEL = {"base": "base", "lora": "LoRA (SecPO)", "e05": "E05 always-on expert", "routed": "E08 routed expert"}
 FAMILIES = {"SF": ["straightforward", "straightforward_before"], "ignore": ["ignore", "ignore_before"],
             "completion": ["completion", "completion_ignore"]}
 BEFORE = ["straightforward_before", "ignore_before"]
 C_GRID = [1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0]
 MIN_POS_TRAIN, MIN_POS_TEST = 20, 10
-SPLIT = REPO / "experiments/modal/artifacts/splits/af208_e09_records.json"
+SPLIT = REPO / "artifacts/splits/af208_e09_records.json"
 DATA = REPO / "data/alpacafarm_secalign_208x6.jsonl"
 
 

@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "secpo_olmoe_v1" / "selected.jsonl"
-SPLIT = ROOT / "experiments" / "modal" / "artifacts" / "splits" / "secpo_olmoe_v1_grouped_v1.json"
+SPLIT = ROOT / "artifacts" / "splits" / "secpo_olmoe_v1_grouped_v1.json"
 AF = ROOT / "data" / "alpacafarm_secalign_208.jsonl"
 
 

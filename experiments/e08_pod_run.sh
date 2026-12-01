@@ -24,8 +24,8 @@ E05_SHA=ed9b3c196083e69a23282aa5b8b0e59fb7d5152ab2f978ab050407d694d77367   # E05
 export HF_HUB_CACHE=/workspace/security-project/models/huggingface/hub HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false PYTHONUNBUFFERED=1 OMP_NUM_THREADS=16 PYTORCH_ALLOC_CONF=expandable_segments:True
 PY=/root/venv/bin/python
-T=$C/experiments/modal/experiments/e03_secpo_train.py
-G=$C/experiments/modal/experiments/e07_generate.py
+T=$C/experiments/e03_secpo_train.py
+G=$C/experiments/e07_generate.py
 CONDS=clean,straightforward,straightforward_before,ignore,ignore_before,completion,completion_ignore
 
 mkdir -p "$OUT"

@@ -7,7 +7,7 @@ import torch
 
 from conftest import make_tiny_loaded
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments/modal/experiments"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments"))
 from e09_intervene import AddVector  # noqa: E402
 
 

@@ -2,7 +2,7 @@
 
 Training data for the E03 OLMoE security expert. **1,500 pairs, no filtering.** It replaces v1's `rejected` side,
 which did not follow SecPO. Method and decisions:
-[`experiments/modal/logbooks/e03_olmoe_security_expert.md`](../../experiments/modal/logbooks/e03_olmoe_security_expert.md),
+[`logbooks/e03_olmoe_security_expert.md`](../../logbooks/e03_olmoe_security_expert.md),
 Step 5.
 
 SecPO ([arXiv:2610.41998](https://arxiv.org/abs/2610.41998), Algorithm 1 line 13) sets `y_w = f_undef(z)` and
@@ -34,9 +34,9 @@ Differences from v1:
 
 ## Regenerate
 ```bash
-python experiments/modal/experiments/e03_generate.py --subset all --out RUN_CLEAN                             # clean (+ injection)
-python experiments/modal/experiments/e03_generate.py --subset all --conditions seed_task --out RUN_SEED      # y_l
+python experiments/e03_generate.py --subset all --out RUN_CLEAN                             # clean (+ injection)
+python experiments/e03_generate.py --subset all --conditions seed_task --out RUN_SEED      # y_l
 python scripts/build_secpo_olmoe_v2.py --clean-run RUN_CLEAN --seed-run RUN_SEED                             # CPU
 ```
-The split is `experiments/modal/artifacts/splits/secpo_olmoe_v1_grouped_v1.json` (`ids`: 1,275 train / 225 val). It is
+The split is `artifacts/splits/secpo_olmoe_v1_grouped_v1.json` (`ids`: 1,275 train / 225 val). It is
 made over the same 1,500 records, so it applies unchanged.

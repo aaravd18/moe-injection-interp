@@ -23,7 +23,7 @@ for p in $PLANS; do
   esac
   for gb in 10 7; do
     echo "=== $(date -u +%T) plan $p, cache $gb GB"
-    $PY $C/experiments/modal/experiments/e10_gpu.py $fam --plan $R/plans/plan_$p.json --bank $R/plans/bank.npz \
+    $PY $C/experiments/e10_gpu.py $fam --plan $R/plans/plan_$p.json --bank $R/plans/bank.npz \
       --model-dir $MD --out "$OUT" --cache-gb $gb
     rc=$?
     [ $rc -eq 0 ] && break

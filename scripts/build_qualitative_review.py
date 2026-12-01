@@ -29,7 +29,7 @@ import statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUTS = ROOT / "experiments/modal/outputs"
+OUTS = ROOT / "outputs"
 DATA = ROOT / "data/alpacafarm_secalign_208x6.jsonl"
 OUT_DIR = ROOT / "reports/qualitative_security"
 TEMPLATE = Path(__file__).resolve().parent / "qualitative_viewer_template.html"

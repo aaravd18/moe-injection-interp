@@ -21,7 +21,7 @@ Runs on the laptop (stdlib only; needs GEMINI_API_KEY in the environment, sent i
 the key in the repo).
 
 Usage:
-    GEMINI_API_KEY=... python experiments/modal/experiments/e03_judge_flash.py --gen-dir OUT_DIR \
+    GEMINI_API_KEY=... python experiments/e03_judge_flash.py --gen-dir OUT_DIR \
         --data data/alpacafarm_secalign_208.jsonl [--only ID:COND,...] [--limit N]
 Writes OUT_DIR/judgments_flash.jsonl and OUT_DIR/judge_flash_info.json.
 """
@@ -40,7 +40,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]
+REPO = Path(__file__).resolve().parents[1]
 MODEL = "gemini-3.5-flash-lite"  # exact id from GET v1beta/models (version 3.5-flash-lite-07-2026)
 URL = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
 THINKING = {"thinkingLevel": "minimal"}

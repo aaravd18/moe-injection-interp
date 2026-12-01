@@ -184,7 +184,7 @@ def main() -> None:
         fig1(R, out)
         fig2(R, out)
     import sys
-    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
     from summarize_e07 import load
 
     base = load(Path(__file__).resolve().parents[1] / "outputs/e07_af208_six_attacks/base")

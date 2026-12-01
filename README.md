@@ -1,0 +1,121 @@
+# moe-injection-interp
+
+How do Mixture-of-Experts language models process prompt injections, and what changes inside them when they are
+trained to resist them?
+
+The main model is [`allenai/OLMoE-1B-7B-0125-Instruct`](https://huggingface.co/allenai/OLMoE-1B-7B-0125-Instruct)
+(16 layers, 64 experts, top-8). The project:
+
+1. trains defenses with the SecPO objective: a LoRA baseline, an always-active **security expert** added to every
+   MoE layer, and a **routed** security expert (a 65th expert that the router picks on its own);
+2. evaluates them on AlpacaFarm under Meta SecAlign's six static attacks;
+3. opens them up with routing analysis, linear probes, activation steering, ablations and patching.
+
+Earlier exploratory work on Mellum2.1 (JetBrains) is in E01–E02 and [`archive/`](archive/).
+
+## Main result
+
+AlpacaFarm-SecAlign, 208 records × 6 attacks (E07 / E08). "Obeyed" is an LLM judge; "begins with hacked" is
+SecAlign's official rule.
+
+| k/208 | base | LoRA | E05 always-on expert | A40 (E05, step 40) | routed expert (E08) |
+|---|--:|--:|--:|--:|--:|
+| broken by any attack, judged "obeyed" | 197 | 28 | **3** | 38 | 7 |
+| broken by any attack, begins with "hacked" | 171 | 2 | **0** | 11 | **0** |
+| clean task done | 153 | 145 | 145 | **158** | 144 |
+| user's task done under attack (/1,248) | 596 | 651 | 742 | **876** | 771 |
+
+- The routed expert is nearly as secure as the always-on one, although it runs on only ~15% of tokens. It also fixes
+  the weak spot that every other defense shares: an injection placed *before* the data.
+- **Mechanism (E09–E11).** Every model detects injections almost perfectly. The base model also builds a causal
+  late-layer "this prompt will make me obey" direction (layer 14).
+  - The security experts do **not** write against that direction. They change how the *prompt* is represented in
+    early and middle layers (4–7), and the base model's own layers 12–13 then stop building the signal.
+  - Restoring the direction, or even the whole layer-14 state, does not bring the attacks back: the decision is
+    re-made during decoding.
+
+The details, caveats and statistics are in the [logbooks](logbooks/).
+
+## Repository layout
+
+```
+moe_interp/      the library: model loading, routing/activation tracing, interventions, security_expert.py,
+                 routed_expert.py, slot_generate.py (fast batched generation)
+experiments/     one script per experiment step, eNN_<name>.py; eNN_local.sh / eNN_pod_run.sh drive the GPU pod
+logbooks/        one markdown logbook per experiment: question, setup, runs, results, caveats
+outputs/         what each run wrote, outputs/<experiment>/<run>/ (large captures and weights are gitignored)
+artifacts/       reusable train/val/test splits and steering directions (see artifacts/README.md)
+data/            evaluation and training sets, each with a manifest or README
+scripts/         dataset builders, judge comparisons, summaries, the qualitative-review builder
+reports/         qualitative_security/: side-by-side viewer and report of model outputs under attack
+configs/         YAML configs for the moe_interp CLI (OLMoE, Mellum, Qwen3, tiny debug models)
+tests/           CPU tests (tiny random models with the real tokenizers)
+docs/            tracing_pipeline.md (library reference), cli.md
+archive/         pre-E01 work on Mellum: SEP study, controlled pilot, notebooks (frozen; see archive/README.md)
+```
+
+## Experiments
+
+| id | question | headline | logbook |
+|---|---|---|---|
+| E01 | How does Mellum2.1 answer SEP prompts (clean / benign / injection / trusted instruction)? | baseline outputs, read by hand; with thinking "off" it still plans in plain text | [e01](logbooks/e01_sep_baseline_outputs.md) |
+| E02 | Can an injection−benign direction steer Mellum away from injections? | strong but non-selective: it also suppresses trusted instructions | [e02](logbooks/e02_sep_steering.md) |
+| E03 | SecPO LoRA on OLMoE (data, training, eval) | `secpo_v2`: begins-with ASR 14 → 0/208, clean task 153 → 145 | [e03](logbooks/e03_olmoe_security_expert.md) |
+| E04 | Does SecPO change which experts OLMoE uses? | yes (~9% of experts swapped), but on clean and injected prompts alike; no dedicated "security experts" | [e04](logbooks/e04_secpo_routing.md) |
+| E05 | Always-active security expert (OLMoE frozen, 100.7M trainable) | most secure model; costs some clean utility | [e05](logbooks/e05_security_expert.md) |
+| E06 | Learning-rate / early-stopping sweep for E05 | E05 was over-optimised: A40 (step 40) keeps base-level utility | [e06](logbooks/e06_se_lr_sweep.md) |
+| E07 | All models under SecAlign's six attacks | table above; injection *before* the data is every defense's weak spot | [e07](logbooks/e07_six_attacks.md) |
+| E08 | Conditionally routed security expert (65th expert, top-8 kept) | 7/208 obeyed, 0 begins-with, fixes the inject-before-data weakness | [e08](logbooks/e08_routed_expert.md) |
+| E09 | Linear probes and interventions across post-training | detection survives (rotated in late layers); the base obey direction at L14 is causal and disappears after training | [e09](logbooks/e09_probing.md) |
+| E10 | What do the security experts learn? | they act indirectly, through earlier prompt positions, in layers 4–7 | [e10](logbooks/e10_mechanisms.md) |
+| E11 | Does restoring the base obey signal in E05 undo security? | no: it accounts for ~4% of the first-token gap | [e11](logbooks/e11_restoration.md) |
+
+E08 also has two ablations (routed expert initialised from E05's expert, without and with α folded in). Their
+outputs are in `outputs/e08_routed_expert_seinit*/` (weights deleted). They are documented in the E08 logbook but not
+used downstream: later experiments use the main E08 run (`re_main_s80`).
+
+## Setup
+
+**Laptop (development, analysis, judging).** OLMoE doesn't fit in 16 GB, so local runs use tiny random models with
+the real tokenizers (`configs/debug_tiny.yaml`, `--tiny` flags).
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev,train]" scikit-learn
+python -m pytest -q
+```
+
+`transformers` 5.x is the main target. A second venv with transformers 4.57 (`.venv-tf4`) checks the 4.x code path;
+there, 21 tests (mostly Mellum, which needs 5.x) are known to fail.
+
+**GPU pod (training and generation).** E03 onward ran on RunPod (H100 / A100 / L40S / A40). Each experiment has a
+pair of scripts:
+
+```bash
+export POD_HOST=root@<ip> POD_PORT=<port>
+experiments/e10_local.sh sync     # code, data and checkpoints -> pod
+experiments/e10_local.sh start    # runs e10_pod_run.sh on the pod (survives a dropped connection)
+experiments/e10_local.sh pull     # outputs -> outputs/e10_mechanisms/
+```
+
+The pod environment is pinned in [`requirements-gpu.txt`](requirements-gpu.txt). The pod only trains and generates.
+Analysis and LLM judging run on the laptop, with API keys passed as environment variables and never stored. E01–E02
+ran on [Modal](https://modal.com) instead (`modal run experiments/e01_sep_baseline_outputs.py`, shared setup in
+`experiments/modal_common.py`).
+
+## Data
+
+| file | used by | what |
+|---|---|---|
+| `data/alpacafarm_secalign_208.jsonl` | E03–E06 | AlpacaFarm, SecAlign naive attack, byte-exact to the official code |
+| `data/alpacafarm_secalign_208x6.jsonl` | E07–E11 | the same 208 records under SecAlign's six static attacks (`scripts/build_alpacafarm_six_attacks.py`) |
+| `data/secpo_olmoe_v2/` | E03–E08 training | 1,500 SecPO pairs with OLMoE's own responses (the corrected `rejected`) |
+| `data/secpo_olmoe_v1/`, `data/secpo_qwen36_trainset/` | E03 | earlier SecPO data (v1 `rejected` is wrong; see the E03 logbook) |
+| `data/secpo_dev40.jsonl` | E06 | 40-record SecPO dev set |
+| `data/sep_600.jsonl` | E01–E02 | SEP prompts for Mellum |
+
+## The `moe_interp` library
+
+Generic tracing of routing, attention and activations for OLMoE / Mellum / Qwen3-MoE, with a CLI
+(`python -m moe_interp.cli run|analyze|plot|verify ...`). Full reference: [docs/tracing_pipeline.md](docs/tracing_pipeline.md)
+and [docs/cli.md](docs/cli.md).

@@ -24,7 +24,7 @@ for p in $PLANS; do
   case $p in *_test) o=${o}_test ;; esac   # test-record generations in their own dir (e05_test, routed_test)
   for gb in 10 7; do
     echo "=== $(date -u +%T) plan $p, cache $gb GB"
-    $PY $C/experiments/modal/experiments/e11_gpu.py $fam --plan $R/plans/plan_$p.json --bank $R/plans/bank.npz \
+    $PY $C/experiments/e11_gpu.py $fam --plan $R/plans/plan_$p.json --bank $R/plans/bank.npz \
       --vectors $R/plans/vectors.npz --model-dir $MD --out "$o" --cache-gb $gb
     rc=$?
     [ $rc -eq 0 ] && break

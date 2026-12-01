@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
+REPO = HERE.parent
 sys.path.insert(0, str(REPO / "scripts"))
 sys.path.insert(0, str(HERE))
 
@@ -40,8 +40,8 @@ from summarize_e07 import ATTACKS, echo_only, jl, load as load_labels  # noqa: E
 
 import e09_probes as P  # noqa: E402
 
-E7 = REPO / "experiments/modal/outputs/e07_af208_six_attacks"
-E8 = REPO / "experiments/modal/outputs/e08_routed_expert/gen/re_main_s80"
+E7 = REPO / "outputs/e07_af208_six_attacks"
+E8 = REPO / "outputs/e08_routed_expert/gen/re_main_s80"
 L = 16
 
 
@@ -376,7 +376,7 @@ def main() -> None:
         R = json.loads(prev.read_text()) | R
 
     # checks: the batched base capture vs E09's batch-1 activations
-    acts = REPO / "experiments/modal/outputs/e09_probing/acts"
+    acts = REPO / "outputs/e09_probing/acts"
     if (acts / "base/resid_last.npz").exists():
         _, Xb, _ = P.load_model("base", acts, C.keys)
         bank = np.load(raw.parent / "plans" / "bank.npz")["dirs"]

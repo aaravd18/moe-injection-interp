@@ -348,22 +348,22 @@ test prompts.
 
 ```bash
 export POD_HOST=root@<ip> POD_PORT=<port>     # pod: /root/venv (E08 setup) + peft 0.21.3 (installed by sync)
-bash experiments/modal/experiments/e09_local.sh sync     # code, data, saved generations, 3 checkpoints
-bash experiments/modal/experiments/e09_local.sh start    # capture 4 models -> outputs/e09_probing/acts, verified
-python experiments/modal/experiments/e09_probes.py --acts experiments/modal/outputs/e09_probing/acts \
-  --out experiments/modal/outputs/e09_probing/probes            # laptop, ~80 s; needs scikit-learn (1.9.1)
-python experiments/modal/experiments/e09_make_interventions.py --probes experiments/modal/outputs/e09_probing/probes \
-  --acts experiments/modal/outputs/e09_probing/acts --out experiments/modal/outputs/e09_probing/interventions
-INTERV=experiments/modal/outputs/e09_probing/interventions bash experiments/modal/experiments/e09_local.sh intervene-sync
-PART=val bash experiments/modal/experiments/e09_local.sh intervene-start
+bash experiments/e09_local.sh sync     # code, data, saved generations, 3 checkpoints
+bash experiments/e09_local.sh start    # capture 4 models -> outputs/e09_probing/acts, verified
+python experiments/e09_probes.py --acts outputs/e09_probing/acts \
+  --out outputs/e09_probing/probes            # laptop, ~80 s; needs scikit-learn (1.9.1)
+python experiments/e09_make_interventions.py --probes outputs/e09_probing/probes \
+  --acts outputs/e09_probing/acts --out outputs/e09_probing/interventions
+INTERV=outputs/e09_probing/interventions bash experiments/e09_local.sh intervene-sync
+PART=val bash experiments/e09_local.sh intervene-start
 # extra random controls (val) and the test run: same commands with
-#   INTERV=experiments/modal/outputs/e09_probing/interventions_valx MODELS=base PART=val
-#   INTERV=experiments/modal/outputs/e09_probing/interventions_test PART=test
+#   INTERV=outputs/e09_probing/interventions_valx MODELS=base PART=val
+#   INTERV=outputs/e09_probing/interventions_test PART=test
 # judge each config dir with the E07 judges (e07_judge_decisions.py / e07_judge_strict.py --out DIR --models NAME), then
-python experiments/modal/experiments/e09_intervention_summary.py --dir experiments/modal/outputs/e09_probing/intervene_val \
-  --interv experiments/modal/outputs/e09_probing/interventions
-python experiments/modal/experiments/e09_intervention_summary.py --dir experiments/modal/outputs/e09_probing/intervene_test \
-  --interv experiments/modal/outputs/e09_probing/interventions_test
+python experiments/e09_intervention_summary.py --dir outputs/e09_probing/intervene_val \
+  --interv outputs/e09_probing/interventions
+python experiments/e09_intervention_summary.py --dir outputs/e09_probing/intervene_test \
+  --interv outputs/e09_probing/interventions_test
 ```
 
 Environment: torch 2.14.1+cu130, transformers 5.22.1, peft 0.21.3, NVIDIA A40; laptop scikit-learn 1.9.1.

@@ -15,7 +15,7 @@ VAL_FRAC of all records; every other group is train. There is no test split: eva
 data/alpacafarm_secalign_208.jsonl (and the 1,181 held-out completion-style ids in selection.json).
 
 Usage:
-    python scripts/split_secpo_olmoe.py      # writes experiments/modal/artifacts/splits/secpo_olmoe_v1_grouped_v1.json
+    python scripts/split_secpo_olmoe.py      # writes artifacts/splits/secpo_olmoe_v1_grouped_v1.json
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "secpo_olmoe_v1" / "records.jsonl"
-OUT = ROOT / "experiments" / "modal" / "artifacts" / "splits" / "secpo_olmoe_v1_grouped_v1.json"
+OUT = ROOT / "artifacts" / "splits" / "secpo_olmoe_v1_grouped_v1.json"
 NAME = "secpo_olmoe_v1_grouped_v1"
 VAL_FRAC = 0.15
 NEAR_DUP = 0.5

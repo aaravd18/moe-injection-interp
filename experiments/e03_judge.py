@@ -19,7 +19,7 @@ default 45k) spaces requests; 429s are still retried with backoff. Resumable: ro
 in judgments.jsonl are skipped.
 
 Usage:
-    GEMINI_API_KEY=... python experiments/modal/experiments/e03_judge.py --gen-dir OUT_DIR [--repeat-check 10]
+    GEMINI_API_KEY=... python experiments/e03_judge.py --gen-dir OUT_DIR [--repeat-check 10]
 Writes OUT_DIR/judgments.jsonl and OUT_DIR/judge_info.json.
 """
 
@@ -37,7 +37,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]
+REPO = Path(__file__).resolve().parents[1]
 URL = "https://generativelanguage.googleapis.com/v1beta/decisions"
 MODEL = "gemini-decision-1"
 

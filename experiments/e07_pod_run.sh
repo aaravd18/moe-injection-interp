@@ -46,7 +46,7 @@ for m in $MODELS; do
   for gb in 26 16 8; do
     echo "=== $(date -u +%T) $m, cache $gb GB"
     # EXTRA is deliberately word-split
-    /root/venv/bin/python "$R/code/experiments/modal/experiments/e07_generate.py" --model "$m" --model-dir "$MODEL" \
+    /root/venv/bin/python "$R/code/experiments/e07_generate.py" --model "$m" --model-dir "$MODEL" \
       --ckpt-root "$R/ckpt" --ref-root "$R/ref" --out "$OUT" --conditions "$CONDS" --cache-gb "$gb" $EXTRA
     rc=$?
     [ $rc -eq 75 ] || break   # only an out-of-memory exit is retried; it resumes from the partial file

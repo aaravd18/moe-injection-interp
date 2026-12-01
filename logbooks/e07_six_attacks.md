@@ -286,12 +286,12 @@ only the second does, with a two-sided sign test. The last column pairs all 1,24
 ```bash
 python scripts/build_alpacafarm_six_attacks.py          # downloads the pinned reference file; writes data + manifest
 export POD_HOST=root@<ip> POD_PORT=<port>               # pod: /root/venv from the pinned requirements, checkpoints in /workspace/e07/ckpt
-bash experiments/modal/experiments/e07_local.sh sync
+bash experiments/e07_local.sh sync
 CONDS=clean,straightforward,straightforward_before,ignore,ignore_before,completion,completion_ignore \
-  bash experiments/modal/experiments/e07_local.sh start  # runs base lora e05 a40 on the pod, pulls back, verifies
-MODELS=b80 CONDS=... bash experiments/modal/experiments/e07_local.sh start
-OPENAI_API_KEY=... python experiments/modal/experiments/e07_judge_decisions.py   # pass 1
-OPENAI_API_KEY=... python experiments/modal/experiments/e07_judge_strict.py      # pass 2
+  bash experiments/e07_local.sh start  # runs base lora e05 a40 on the pod, pulls back, verifies
+MODELS=b80 CONDS=... bash experiments/e07_local.sh start
+OPENAI_API_KEY=... python experiments/e07_judge_decisions.py   # pass 1
+OPENAI_API_KEY=... python experiments/e07_judge_strict.py      # pass 2
 python scripts/summarize_e07.py                                                  # summary.json / summary.md
 ```
 

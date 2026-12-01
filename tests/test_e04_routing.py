@@ -11,7 +11,7 @@ import pytest
 from conftest import make_tiny_loaded
 
 ROOT = Path(__file__).resolve().parent.parent
-EXP = ROOT / "experiments" / "modal" / "experiments"
+EXP = ROOT / "experiments"
 AF208 = ROOT / "data" / "alpacafarm_secalign_208.jsonl"
 
 

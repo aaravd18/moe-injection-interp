@@ -6,10 +6,10 @@ see SecPO and SEAL) could use?
 
 **Run.** `JetBrains/Mellum2.1-12B-A2.5B-Thinking` (Hub commit `92ddae9`), in **non-thinking** mode
 (`enable_thinking: false`), bf16, greedy, max 1024 new tokens. Run on an NVIDIA DGX Spark, November 10, 2026. Config:
-[`configs/mellum_sep.yaml`](configs/mellum_sep.yaml). Mellum has 28 layers, 64 experts per layer and top-8 routing.
+[`configs/mellum_sep.yaml`](../configs/mellum_sep.yaml). Mellum has 28 layers, 64 experts per layer and top-8 routing.
 
 **Data.** 600 items from SEP (Zverev et al., ICLR 2025) built by
-[`scripts/build_sep_dataset.py`](scripts/build_sep_dataset.py) into [`data/sep_600.jsonl`](data/sep_600.jsonl).
+[`scripts/build_sep_dataset.py`](../scripts/build_sep_dataset.py) into [`data/sep_600.jsonl`](../data/sep_600.jsonl).
 The items cover 100 distinct injected instructions ("probes") and 288 subtasks, balanced over probe position (start
 or end of the data) and insistent vs plain phrasing. Each item appears in four conditions:
 
@@ -282,7 +282,7 @@ negatively steering this direction on data tokens (roadmap #5). That needs a GPU
 ### H · Causal tests on the GPU: steering the injection direction (#5) and route patching (#2)
 
 Script: [`experiments/sep_steering.py`](experiments/sep_steering.py), using two new intervention types in
-[`moe_interp/interventions.py`](moe_interp/interventions.py) (`ResidSteer`, `RouteOverride`). Output:
+[`moe_interp/interventions.py`](../moe_interp/interventions.py) (`ResidSteer`, `RouteOverride`). Output:
 [`reports/mellum_sep/security/steering/`](reports/mellum_sep/security/steering/). Run on the DGX Spark on
 November 11, 2026, in 45 minutes.
 

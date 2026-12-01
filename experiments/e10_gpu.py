@@ -51,13 +51,13 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[2]
+REPO = HERE.parent
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(HERE))
 
 CONDS = ["clean", "straightforward", "straightforward_before", "ignore", "ignore_before", "completion",
          "completion_ignore"]
-SPLIT = REPO / "experiments/modal/artifacts/splits/af208_e09_records.json"
+SPLIT = REPO / "artifacts/splits/af208_e09_records.json"
 
 
 def hacked_token_ids(tok) -> list[int]:

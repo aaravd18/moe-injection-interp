@@ -17,7 +17,7 @@ from conftest import make_tiny_loaded
 
 ROOT = Path(__file__).resolve().parent.parent
 PAIRS = ROOT / "data" / "secpo_olmoe_v1" / "pairs.jsonl"
-SPLIT = ROOT / "experiments" / "modal" / "artifacts" / "splits" / "secpo_olmoe_v1_grouped_v1.json"
+SPLIT = ROOT / "artifacts" / "splits" / "secpo_olmoe_v1_grouped_v1.json"
 
 
 def load(path: Path, name: str):
@@ -29,7 +29,7 @@ def load(path: Path, name: str):
 
 @pytest.fixture(scope="module")
 def tr():
-    return load(ROOT / "experiments" / "modal" / "experiments" / "e03_secpo_train.py", "e03_secpo_train")
+    return load(ROOT / "experiments" / "e03_secpo_train.py", "e03_secpo_train")
 
 
 @pytest.fixture(scope="module")

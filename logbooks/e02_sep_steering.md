@@ -236,7 +236,7 @@ sweep with this direction as planned**; it would mostly measure the same non-sel
   distribution.
 - **Smaller, more targeted edits:** project the direction out (`coef=1`, i.e. set the component to the benign
   level) instead of adding a fixed alpha, and/or steer only the user-message tokens (as in the earlier
-  `experiments/sep_steering.py` data-gated runs).
+  `archive/experiments/sep_steering.py` data-gated runs).
 - ~~Fix the strict commitment regex to allow "answer priority question" without "the".~~ Done (label v1.1, see
   below).
 

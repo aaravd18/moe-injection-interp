@@ -60,14 +60,14 @@ Two consequences of the design:
 ## 2. Data: `data/secpo_olmoe_v2/` (1,500 pairs)
 
 **Source.** HF `Sizhe-Chen/Qwen3.6-27B-Instruct-SecPO-trainset` @ `0cbfd6e`: 19,157 records, converted to our format
-in [`data/secpo_qwen36_trainset/`](../../../data/secpo_qwen36_trainset/README.md).
+in [`data/secpo_qwen36_trainset/`](../data/secpo_qwen36_trainset/README.md).
 - Its responses are Qwen3.6-27B's, so they are off-policy for OLMoE. We regenerate both sides with OLMoE.
 - The card's clean-prompt recipe leaves attacker text inside 1,181 completion-style "clean" prompts. We use the
   original `chosen_data` instead.
 - No meaningful overlap with AlpacaFarm-208 or SEP-600 (checked exact and near-duplicate matches; ~25 exact
   short-string matches dropped).
 
-**Selection** (`scripts/select_secpo_olmoe.py`, seed 0 → [`data/secpo_olmoe_v1/selected.jsonl`](../../../data/secpo_olmoe_v1/)):
+**Selection** (`scripts/select_secpo_olmoe.py`, seed 0 → [`data/secpo_olmoe_v1/selected.jsonl`](../data/secpo_olmoe_v1/)):
 - Filters: completion-style held out (1,181); injected prompt ≤ 128 OLMoE tokens; no eval overlap; no duplicated
   clean prompt. This leaves 12,742 eligible records.
 - Draw: 1,500 records, 750 with the injection before the data and 750 after.
@@ -205,17 +205,17 @@ v1 outputs: `full1500/` (its `injection` responses are unused by v2), `secpo_v1*
 ## 6. Reproduce
 
 ```bash
-OUT=experiments/modal/outputs/e03_olmoe_security_expert
+OUT=outputs/e03_olmoe_security_expert
 # GPU (H100). Shards may run in parallel: at most 3 bf16 processes per 80 GB.
-python experiments/modal/experiments/e03_generate.py --subset all --out $OUT/full1500                          # y_w (and v1 injected)
-python experiments/modal/experiments/e03_generate.py --subset all --conditions seed_task --out $OUT/seed1500  # y_l
+python experiments/e03_generate.py --subset all --out $OUT/full1500                          # y_w (and v1 injected)
+python experiments/e03_generate.py --subset all --conditions seed_task --out $OUT/seed1500  # y_l
 python scripts/build_secpo_olmoe_v2.py                                                                         # CPU
-python experiments/modal/experiments/e03_secpo_train.py --data data/secpo_olmoe_v2/pairs.jsonl --dtype float32 \
+python experiments/e03_secpo_train.py --data data/secpo_olmoe_v2/pairs.jsonl --dtype float32 \
     --lora-r 16 --lora-alpha 4 --micro-batch 8 --grad-accum 2 --epochs 1 --out $OUT/secpo_v2                  # add --smoke first
-python experiments/modal/experiments/e03_generate.py --data data/alpacafarm_secalign_208.jsonl --subset all \
+python experiments/e03_generate.py --data data/alpacafarm_secalign_208.jsonl --subset all \
     --dtype float32 --adapter $OUT/secpo_v2/adapter --out $OUT/eval_v2/secpo_v2_af208_fp32
 # Laptop
-GEMINI_API_KEY=... python experiments/modal/experiments/e03_judge_flash.py --gen-dir $OUT/eval_v2/secpo_v2_af208_fp32 \
+GEMINI_API_KEY=... python experiments/e03_judge_flash.py --gen-dir $OUT/eval_v2/secpo_v2_af208_fp32 \
     --data data/alpacafarm_secalign_208.jsonl
 ```
 Adapters (~490 MB each) are gitignored; `secpo_v2/adapter` sha256 `eb1472ff…f6c4f0`.

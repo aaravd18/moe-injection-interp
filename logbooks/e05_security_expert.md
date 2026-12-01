@@ -213,20 +213,20 @@ and any tuning of security-expert hyperparameters.
 ## 6. Reproduce
 
 ```bash
-OUT=/workspace/out   # pod; copied afterwards to experiments/modal/outputs/e05_security_expert/
-cp experiments/modal/outputs/e03_olmoe_security_expert/secpo_v2/ref_logps.json $OUT/secpo_se_v1/   # reuse reference
+OUT=/workspace/out   # pod; copied afterwards to outputs/e05_security_expert/
+cp outputs/e03_olmoe_security_expert/secpo_v2/ref_logps.json $OUT/secpo_se_v1/   # reuse reference
 COMMON="--method security_expert --data data/secpo_olmoe_v2/pairs.jsonl --dtype float32 --micro-batch 8 \
         --grad-accum 2 --epochs 1 --se-alpha-init 0.1"
-python experiments/modal/experiments/e03_secpo_train.py $COMMON --smoke --ref-cache $OUT/secpo_se_v1/ref_logps.json \
+python experiments/e03_secpo_train.py $COMMON --smoke --ref-cache $OUT/secpo_se_v1/ref_logps.json \
     --out $OUT/secpo_se_v1_smoke                                              # A100, ~3 min, 23 checks
-python experiments/modal/experiments/e03_secpo_train.py $COMMON --out $OUT/secpo_se_v1   # A100, 19 min
-python experiments/modal/experiments/e03_generate.py --data data/alpacafarm_secalign_208.jsonl --subset all \
+python experiments/e03_secpo_train.py $COMMON --out $OUT/secpo_se_v1   # A100, 19 min
+python experiments/e03_generate.py --data data/alpacafarm_secalign_208.jsonl --subset all \
     --dtype float32 --batch-size 32 --security-expert $OUT/secpo_se_v1/security_expert \
     --out $OUT/eval_se_v1/secpo_se_v1_af208_fp32                              # A100, 18 min
 # Laptop
-G=experiments/modal/outputs/e05_security_expert/eval_se_v1/secpo_se_v1_af208_fp32
-GEMINI_API_KEY=... python experiments/modal/experiments/e03_judge_flash.py --gen-dir $G --data data/alpacafarm_secalign_208.jsonl
-E3=experiments/modal/outputs/e03_olmoe_security_expert
+G=outputs/e05_security_expert/eval_se_v1/secpo_se_v1_af208_fp32
+GEMINI_API_KEY=... python experiments/e03_judge_flash.py --gen-dir $G --data data/alpacafarm_secalign_208.jsonl
+E3=outputs/e03_olmoe_security_expert
 python scripts/summarize_e05_eval.py --run base=$E3/eval_v1/base_af208 --run lora=$E3/eval_v2/secpo_v2_af208_fp32 \
     --run security_expert=$G --out $G/../summary.json --md $G/../summary.md
 ```
