@@ -1,0 +1,2 @@
+# Exclude HTML reports from language statistics
+*.html linguist-detectable=false
