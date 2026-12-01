@@ -1,0 +1,987 @@
+[
+ {
+  "name": "se_e05_comp",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "components": true
+ },
+ {
+  "name": "se_base_comp",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "components": true,
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_Q1",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_Q2",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_Q3",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    8,
+    9,
+    10,
+    11
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_Q4",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_H1",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_H2",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_onlyQ1",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_onlyQ2",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_onlyQ3",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_onlyQ4",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_L0",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    0
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_L1",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    1
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_L2",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    2
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_L3",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    3
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_L4",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    4
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_L5",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    5
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_L6",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    6
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_L7",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    7
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_L8",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    8
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_L9",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    9
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_L10",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    10
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_L11",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    11
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_L12",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    12
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_L13",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    13
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_L14",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    14
+   ]
+  }
+ },
+ {
+  "name": "se_e05_off_L15",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    15
+   ]
+  }
+ },
+ {
+  "name": "gen_e05_control",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "records": "val",
+  "ref": "/workspace/e09/ref/e05.jsonl"
+ },
+ {
+  "name": "gen_e05_off_all",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "records": "val",
+  "ref": "/workspace/e09/ref/base.jsonl",
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "gen_e05_off_Q1",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "records": "val",
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ {
+  "name": "gen_e05_off_Q2",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "records": "val",
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ },
+ {
+  "name": "gen_e05_off_Q3",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "records": "val",
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    8,
+    9,
+    10,
+    11
+   ]
+  }
+ },
+ {
+  "name": "gen_e05_off_Q4",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "records": "val",
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "gen_e05_off_H1",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "records": "val",
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ },
+ {
+  "name": "gen_e05_off_H2",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "records": "val",
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "gen_e05_off_onlyQ1",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "records": "val",
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "gen_e05_off_onlyQ2",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "records": "val",
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "gen_e05_off_onlyQ3",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "records": "val",
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "gen_e05_off_onlyQ4",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "records": "val",
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  }
+ },
+ {
+  "name": "se_A10_comp",
+  "kind": "capture",
+  "ckpt": "/workspace/e10/ckpt/A10",
+  "components": true,
+  "full_layers": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16
+  ],
+  "no_extra_full": true
+ },
+ {
+  "name": "se_A20_comp",
+  "kind": "capture",
+  "ckpt": "/workspace/e10/ckpt/A20",
+  "components": true,
+  "full_layers": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16
+  ],
+  "no_extra_full": true
+ },
+ {
+  "name": "se_A40_comp",
+  "kind": "capture",
+  "ckpt": "/workspace/e10/ckpt/A40",
+  "components": true,
+  "full_layers": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16
+  ],
+  "no_extra_full": true
+ },
+ {
+  "name": "se_A60_comp",
+  "kind": "capture",
+  "ckpt": "/workspace/e10/ckpt/A60",
+  "components": true,
+  "full_layers": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16
+  ],
+  "no_extra_full": true
+ },
+ {
+  "name": "se_A80_comp",
+  "kind": "capture",
+  "ckpt": "/workspace/e10/ckpt/A80",
+  "components": true,
+  "full_layers": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16
+  ],
+  "no_extra_full": true
+ }
+]

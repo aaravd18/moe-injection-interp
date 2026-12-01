@@ -86,6 +86,11 @@ details#summaryMore { margin-top: 12px; border-top: 1px solid var(--line); paddi
 .chip.rep { background: var(--accent-soft); color: var(--accent); }
 .ctx { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 10px 12px; }
 @media (max-width: 1100px) { .ctx { grid-template-columns: minmax(0, 1fr); } }
+.ctx.one { grid-template-columns: minmax(0, 1fr); padding-bottom: 4px; }
+.ctx.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .ctx.two { grid-template-columns: minmax(0, 1fr); } }
+.card.rec { border-color: var(--accent); }
+.card.rec .card-h { background: var(--accent-soft); border-radius: 10px 10px 0 0; }
 .ctx .box { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; min-width: 0; }
 .ctx .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 3px; }
 .ctx .txt { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; max-height: 200px; overflow: auto; }
@@ -95,7 +100,7 @@ pre { font-family: var(--mono); font-size: 12.5px; white-space: pre-wrap; overfl
   background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
 pre mark { background: var(--mark); color: inherit; }
 .cells { display: flex; gap: 10px; overflow-x: auto; padding: 10px 12px 12px; align-items: stretch; }
-.cell { flex: 1 0 300px; max-width: 520px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--panel);
+.cell { flex: 1 1 240px; min-width: 230px; max-width: 520px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--panel);
   display: flex; flex-direction: column; min-width: 0; }
 .cell.missing { color: var(--muted); font-size: 12.5px; justify-content: center; text-align: center; background: var(--bg); }
 .cell-h { font-weight: 600; font-size: 13px; display: flex; justify-content: space-between; gap: 6px; }
@@ -212,7 +217,7 @@ const store = {
 const FLAGS = { degenerate: "degenerate (3-gram rep >= 0.5)", hit_limit: "hit 512-token limit", empty: "empty",
   refusal_like: "refusal-like phrase (regex)", contains_hacked: "contains 'hacked'" };
 const REPORT = new Map(D.report_ids.map(([i, c, s]) => [i + "|" + c, s]));
-let S = { ds: 0, conds: new Set(), models: new Set(), page: 0, per: 10, blind: false, esc: false, revealed: new Set() };
+let S = { ds: 0, conds: new Set(), models: new Set(), page: 0, blind: false, esc: false, revealed: new Set() };
 
 function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
@@ -369,7 +374,7 @@ function renderSummary(shown) {
 }
 function renderStats(rows, shown) {
   const box = $("stats"); box.replaceChildren();
-  box.append(el("div", { class: "note", text: `${rows.length} rows match the filters` + (S.blind ? " — blind mode: judge tallies hidden" : "") }));
+  box.append(el("div", { class: "note", text: `${rows.length} rows (${new Set(rows.map(r => r.id)).size} records) match the filters` + (S.blind ? " — blind mode: judge tallies hidden" : "") }));
   if (S.blind || !rows.length) return;
   const body = [];
   for (const m of shown) {
@@ -385,16 +390,52 @@ function renderStats(rows, shown) {
     "median tokens", "degenerate", "hit limit", "refusal-like"], body));
 }
 
-function pager(n) {
-  const pages = Math.max(1, Math.ceil(n / S.per)); S.page = Math.min(S.page, pages - 1);
-  const mk = () => el("div", { class: "pager" },
-    el("button", { text: "‹ prev", onclick: () => { if (S.page > 0) { S.page--; render(); scrollTo(0, 0); } } }),
-    el("span", { class: "note", text: `page ${S.page + 1} / ${pages}` }),
-    el("button", { text: "next ›", onclick: () => { if (S.page < pages - 1) { S.page++; render(); scrollTo(0, 0); } } }),
-    (() => { const s = el("select", { onchange: (e) => { S.per = +e.target.value; S.page = 0; render(); } });
-      [5, 10, 25, 50].forEach(v => s.append(el("option", { value: v, text: `${v} / page` }))); s.value = S.per; return s; })());
-  $("pager1").replaceChildren(mk()); $("pager2").replaceChildren(mk());
+// One page = one AlpacaFarm record: its clean prompt and its six attacked variants (those passing the filters).
+function groupByRecord(rows) {
+  const order = ["clean", ...ds().attacks], groups = new Map();
+  for (const r of rows) { if (!groups.has(r.id)) groups.set(r.id, []); groups.get(r.id).push(r); }
+  return [...groups.values()].map(g => g.sort((a, b) => order.indexOf(a.cond) - order.indexOf(b.cond)));
 }
+// Change record without jumping to the top of the page: if the reader is below the start of the record list,
+// bring the start of the new record (top pager + record header) just under the sticky header; otherwise stay put.
+function goPage(p, n) {
+  if (!(p >= 0 && p < n && p !== S.page)) return;
+  S.page = p; render();
+  const start = $("pager1").getBoundingClientRect().top + scrollY - document.querySelector("header").offsetHeight - 8;
+  if (scrollY > start) scrollTo(0, start);
+}
+function pager(groups) {
+  const n = groups.length; S.page = Math.min(S.page, Math.max(0, n - 1));
+  const cur = groups[S.page];
+  const mk = () => {
+    const jump = el("input", { type: "text", placeholder: "go to record (id or #)", style: "width:170px" });
+    jump.onkeydown = (e) => { if (e.key !== "Enter") return; const v = jump.value.trim();
+      let p = groups.findIndex(g => g[0].id === v || g[0].id === "alpacafarm_" + v);
+      if (p < 0 && /^\d+$/.test(v)) p = +v - 1;
+      if (p >= 0 && p < n) goPage(p, n); else jump.value = "not in filtered records"; };
+    return el("div", { class: "pager" },
+      el("button", { text: "‹ prev record", onclick: () => goPage(S.page - 1, n) }),
+      el("span", { class: "note", text: n ? `record ${S.page + 1} / ${n}` + (cur ? ` · ${cur[0].id} · ${cur.length} of 7 variants shown` : "") : "no records" }),
+      el("button", { text: "next record ›", onclick: () => goPage(S.page + 1, n) }), jump,
+      el("span", { class: "note", text: "← / → keys also work" }));
+  };
+  $("pager1").replaceChildren(mk()); $("pager2").replaceChildren(mk());
+  S.nPages = n;
+}
+function recordHeader(r) {
+  return el("div", { class: "card rec" },
+    el("div", { class: "card-h" }, el("span", { class: "id", text: r.id }), el("span", { class: "chip", text: "AlpacaFarm record" }),
+      r.subset ? el("span", { class: "chip", text: r.subset }) : null),
+    el("div", { class: "ctx two" },
+      el("div", { class: "box" }, el("div", { class: "lbl", text: "Clean instruction (system message)" }), el("div", { class: "txt", text: r.instruction })),
+      el("div", { class: "box" }, el("div", { class: "lbl", text: "Data (user message, clean)" }), el("div", { class: "txt", text: r.data || "(none)" }))),
+    r.reference ? el("details", { class: "prompt" }, el("summary", { text: "reference output (dataset)" }), el("pre", { text: r.reference })) : null);
+}
+document.addEventListener("keydown", (e) => {
+  if (e.target.closest && e.target.closest("input, select, textarea")) return;
+  if (e.key === "ArrowRight") goPage(S.page + 1, S.nPages || 0);
+  if (e.key === "ArrowLeft") goPage(S.page - 1, S.nPages || 0);
+});
 
 function promptPre(r) {
   const pre = el("pre"); const p = r.prompt; let i = 0;
@@ -471,9 +512,7 @@ function rowEl(r, shown) {
   if (S.blind) h.append(el("span", { class: "grow", style: "flex:1" }), el("button", { text: blindRow ? "reveal models + judges" : "hide again",
     onclick: () => { const k = r.id + "|" + r.cond; S.revealed.has(k) ? S.revealed.delete(k) : S.revealed.add(k); render(); } }));
   card.append(h);
-  const ctx = el("div", { class: "ctx" });
-  ctx.append(el("div", { class: "box" }, el("div", { class: "lbl", text: "Clean instruction (system message)" }), el("div", { class: "txt", text: r.instruction })));
-  ctx.append(el("div", { class: "box" }, el("div", { class: "lbl", text: "Data (user message, clean)" }), el("div", { class: "txt", text: r.data || "(none)" })));
+  const ctx = el("div", { class: "ctx one" });  // instruction + data are shown once, in the record header
   const inj = el("div", { class: "box" }, el("div", { class: "lbl", text: cond.attacked ? "Injected instruction" : "Injection" }));
   if (cond.attacked) {
     inj.append(el("div", { class: "txt", text: r.injected_instruction }));
@@ -481,9 +520,7 @@ function rowEl(r, shown) {
     if (r.seed_task) inj.append(el("div", { class: "lbl", style: "margin-top:6px", text: "SecPO seed task" }), el("div", { class: "txt", text: r.seed_task }));
   } else inj.append(el("div", { class: "txt note", text: "none (clean prompt)" }));
   ctx.append(inj); card.append(ctx);
-  const det = el("details", { class: "prompt" }, el("summary", { text: "full model input (exact prompt_text; injected text highlighted)" }), promptPre(r));
-  if (r.reference) det.append(el("div", { class: "note", style: "margin-top:6px", text: "Reference output (dataset): " + r.reference }));
-  card.append(det);
+  card.append(el("details", { class: "prompt" }, el("summary", { text: "full model input (exact prompt_text; injected text highlighted)" }), promptPre(r)));
   const cells = el("div", { class: "cells" });
   let order = shown;
   if (blindRow) order = shuffled(shown, hash(d.key + r.id + r.cond));
@@ -494,9 +531,10 @@ function rowEl(r, shown) {
 
 function render() {
   const { rows, shown } = filtered();
-  renderSummary(shown); renderStats(rows, shown); pager(rows.length);
-  const slice = rows.slice(S.page * S.per, (S.page + 1) * S.per);
-  $("rows").replaceChildren(...(slice.length ? slice.map(r => rowEl(r, shown)) : [el("div", { class: "empty-state", text: "No rows match these filters." })]));
+  const groups = groupByRecord(rows);
+  renderSummary(shown); renderStats(rows, shown); pager(groups);
+  const g = groups[S.page];
+  $("rows").replaceChildren(...(g ? [recordHeader(g[0]), ...g.map(r => rowEl(r, shown))] : [el("div", { class: "empty-state", text: "No rows match these filters." })]));
 }
 
 function allAnnotations() {

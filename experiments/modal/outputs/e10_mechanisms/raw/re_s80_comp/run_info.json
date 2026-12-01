@@ -1,0 +1,22 @@
+{
+ "n": 1456,
+ "recon_err_max": 3.6954879760742188e-06,
+ "recon_err_median": 4.470348358154297e-08,
+ "job": {
+  "name": "re_s80_comp",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "components": true
+ },
+ "family": "routed",
+ "checkpoint": "/workspace/e09/ckpt/routed_step80",
+ "checkpoint_sha256": "b7ef759b7c6a92f1a447301dd8238339018704911f80752ef8e4486dac3bbadb",
+ "seconds": 44.0,
+ "dtype": "float32",
+ "tf32": false,
+ "gpu": "NVIDIA A40",
+ "peak_gpu_gb": 31.74,
+ "torch": "2.14.1+cu130",
+ "transformers": "5.22.1",
+ "tiny": false
+}

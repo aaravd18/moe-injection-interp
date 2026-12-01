@@ -1,0 +1,140 @@
+[
+ {
+  "name": "se_e05_pos_offfinal",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "components": true,
+  "no_extra_full": true,
+  "ablate": {
+   "mode": "off_pos",
+   "where": "final",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "se_e05_pos_offnonfinal",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "components": true,
+  "no_extra_full": true,
+  "ablate": {
+   "mode": "off_pos",
+   "where": "nonfinal",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "gen_e05_pos_offdecode",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "records": "val",
+  "ablate": {
+   "mode": "off_pos",
+   "where": "decode",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "gen_e05_pos_offprefill",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "records": "val",
+  "ablate": {
+   "mode": "off_pos",
+   "where": "prefill",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "gen_A10",
+  "kind": "generate",
+  "ckpt": "/workspace/e10/ckpt/A10",
+  "records": "valtest"
+ },
+ {
+  "name": "gen_A20",
+  "kind": "generate",
+  "ckpt": "/workspace/e10/ckpt/A20",
+  "records": "valtest"
+ },
+ {
+  "name": "gen_A60",
+  "kind": "generate",
+  "ckpt": "/workspace/e10/ckpt/A60",
+  "records": "valtest"
+ },
+ {
+  "name": "gen_A80",
+  "kind": "generate",
+  "ckpt": "/workspace/e10/ckpt/A80",
+  "records": "valtest"
+ }
+]

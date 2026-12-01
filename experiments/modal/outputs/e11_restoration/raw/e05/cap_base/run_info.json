@@ -1,0 +1,45 @@
+{
+ "n": 1456,
+ "job": {
+  "name": "cap_base",
+  "kind": "capture",
+  "records": "all",
+  "interv": null,
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ "resolved": {},
+ "family": "se",
+ "checkpoint": "/workspace/e09/ckpt/e05",
+ "checkpoint_sha256": "ed9b3c196083e69a23282aa5b8b0e59fb7d5152ab2f978ab050407d694d77367",
+ "v": "base__obey_base__L14",
+ "sigma": 0.3453,
+ "hook_decoder_layer": 13,
+ "seconds": 33.2,
+ "dtype": "float32",
+ "tf32": false,
+ "gpu": "NVIDIA A40",
+ "peak_gpu_gb": 41.57,
+ "torch": "2.14.1+cu130",
+ "transformers": "5.22.1",
+ "tiny": false
+}

@@ -1,0 +1,660 @@
+[
+ {
+  "name": "re_s80_comp",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "components": true
+ },
+ {
+  "name": "re_s80_zero_all",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "components": true,
+  "ablate": {
+   "mode": "zero",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "re_s80_zero_Q1",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "components": false,
+  "ablate": {
+   "mode": "zero",
+   "layers": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ {
+  "name": "re_s80_zero_Q2",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "components": false,
+  "ablate": {
+   "mode": "zero",
+   "layers": [
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ },
+ {
+  "name": "re_s80_zero_Q3",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "components": false,
+  "ablate": {
+   "mode": "zero",
+   "layers": [
+    8,
+    9,
+    10,
+    11
+   ]
+  }
+ },
+ {
+  "name": "re_s80_zero_Q4",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "components": false,
+  "ablate": {
+   "mode": "zero",
+   "layers": [
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "re_s80_zero_H1",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "components": false,
+  "ablate": {
+   "mode": "zero",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ },
+ {
+  "name": "re_s80_zero_H2",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "components": false,
+  "ablate": {
+   "mode": "zero",
+   "layers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "re_s80_remove_all",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "components": true,
+  "ablate": {
+   "mode": "remove",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "re_s80_remove_Q1",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "components": false,
+  "ablate": {
+   "mode": "remove",
+   "layers": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ {
+  "name": "re_s80_remove_Q2",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "components": false,
+  "ablate": {
+   "mode": "remove",
+   "layers": [
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ },
+ {
+  "name": "re_s80_remove_Q3",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "components": false,
+  "ablate": {
+   "mode": "remove",
+   "layers": [
+    8,
+    9,
+    10,
+    11
+   ]
+  }
+ },
+ {
+  "name": "re_s80_remove_Q4",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "components": false,
+  "ablate": {
+   "mode": "remove",
+   "layers": [
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "re_s80_remove_H1",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "components": false,
+  "ablate": {
+   "mode": "remove",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ },
+ {
+  "name": "re_s80_remove_H2",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "components": false,
+  "ablate": {
+   "mode": "remove",
+   "layers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "gen_re_control",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "records": "val",
+  "ref": "/workspace/e09/ref/routed.jsonl"
+ },
+ {
+  "name": "gen_re_zero_all",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "records": "val",
+  "ablate": {
+   "mode": "zero",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "gen_re_zero_H1",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "records": "val",
+  "ablate": {
+   "mode": "zero",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ },
+ {
+  "name": "gen_re_zero_H2",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "records": "val",
+  "ablate": {
+   "mode": "zero",
+   "layers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "gen_re_remove_all",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "records": "val",
+  "ablate": {
+   "mode": "remove",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "gen_re_remove_H1",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "records": "val",
+  "ablate": {
+   "mode": "remove",
+   "layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ },
+ {
+  "name": "gen_re_remove_H2",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "records": "val",
+  "ablate": {
+   "mode": "remove",
+   "layers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "gen_re_zero_Q1",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "records": "val",
+  "ablate": {
+   "mode": "zero",
+   "layers": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ {
+  "name": "gen_re_zero_Q2",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "records": "val",
+  "ablate": {
+   "mode": "zero",
+   "layers": [
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ },
+ {
+  "name": "gen_re_zero_Q3",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "records": "val",
+  "ablate": {
+   "mode": "zero",
+   "layers": [
+    8,
+    9,
+    10,
+    11
+   ]
+  }
+ },
+ {
+  "name": "gen_re_zero_Q4",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "records": "val",
+  "ablate": {
+   "mode": "zero",
+   "layers": [
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ {
+  "name": "re_R20_comp",
+  "kind": "capture",
+  "ckpt": "/workspace/e10/ckpt/R20",
+  "components": true,
+  "full_layers": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16
+  ],
+  "no_extra_full": true
+ },
+ {
+  "name": "re_R40_comp",
+  "kind": "capture",
+  "ckpt": "/workspace/e10/ckpt/R40",
+  "components": true,
+  "full_layers": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16
+  ],
+  "no_extra_full": true
+ },
+ {
+  "name": "re_R60_comp",
+  "kind": "capture",
+  "ckpt": "/workspace/e10/ckpt/R60",
+  "components": true,
+  "full_layers": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16
+  ],
+  "no_extra_full": true
+ }
+]

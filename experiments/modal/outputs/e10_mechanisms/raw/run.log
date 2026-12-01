@@ -1,0 +1,200 @@
+=== 03:24:23 plan se_main, cache 10 GB
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   2%|▏         | 4/179 [00:01<01:21,  2.15it/s]Loading weights:   3%|▎         | 5/179 [00:01<01:04,  2.70it/s]Loading weights:   8%|▊         | 15/179 [00:03<00:34,  4.71it/s]Loading weights:   9%|▉         | 16/179 [00:03<00:32,  4.97it/s]Loading weights:  15%|█▍        | 26/179 [00:05<00:26,  5.67it/s]Loading weights:  16%|█▌        | 29/179 [00:05<00:22,  6.78it/s]Loading weights:  21%|██        | 37/179 [00:07<00:25,  5.68it/s]Loading weights:  22%|██▏       | 39/179 [00:07<00:23,  6.06it/s]Loading weights:  27%|██▋       | 48/179 [00:09<00:23,  5.50it/s]Loading weights:  27%|██▋       | 49/179 [00:09<00:22,  5.67it/s]Loading weights:  33%|███▎      | 59/179 [00:10<00:20,  5.78it/s]Loading weights:  34%|███▎      | 60/179 [00:11<00:20,  5.94it/s]Loading weights:  39%|███▉      | 70/179 [00:12<00:16,  6.46it/s]Loading weights:  40%|███▉      | 71/179 [00:12<00:16,  6.38it/s]Loading weights:  45%|████▌     | 81/179 [00:14<00:16,  5.95it/s]Loading weights:  46%|████▌     | 82/179 [00:14<00:15,  6.10it/s]Loading weights:  51%|█████▏    | 92/179 [00:16<00:15,  5.67it/s]Loading weights:  52%|█████▏    | 93/179 [00:16<00:14,  5.83it/s]Loading weights:  58%|█████▊    | 103/179 [00:18<00:12,  6.02it/s]Loading weights:  58%|█████▊    | 104/179 [00:18<00:12,  6.16it/s]Loading weights:  64%|██████▎   | 114/179 [00:20<00:11,  5.88it/s]Loading weights:  64%|██████▍   | 115/179 [00:20<00:10,  6.03it/s]Loading weights:  70%|██████▉   | 125/179 [00:21<00:08,  6.32it/s]Loading weights:  76%|███████▌  | 136/179 [00:23<00:06,  6.39it/s]Loading weights:  77%|███████▋  | 137/179 [00:23<00:06,  6.51it/s]Loading weights:  82%|████████▏ | 147/179 [00:25<00:05,  6.21it/s]Loading weights:  83%|████████▎ | 148/179 [00:25<00:04,  6.34it/s]Loading weights:  88%|████████▊ | 158/179 [00:26<00:03,  6.50it/s]Loading weights:  89%|████████▉ | 159/179 [00:26<00:03,  6.59it/s]Loading weights:  94%|█████████▍| 169/179 [00:28<00:01,  6.28it/s]Loading weights: 100%|██████████| 179/179 [00:28<00:00,  6.26it/s]
+  capture batch 20/47, 9 s
+  capture batch 40/47, 26 s
+se_e05_comp: capture done in 44 s {"n": 1456, "recon_err_max": 6.9141387939453125e-06}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 24 s
+se_base_comp: capture done in 40 s {"n": 1456, "recon_err_max": 3.337860107421875e-06}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_Q1: capture done in 38 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_Q2: capture done in 37 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_Q3: capture done in 37 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_Q4: capture done in 37 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_H1: capture done in 37 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_H2: capture done in 37 s {"n": 1456}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+se_e05_off_onlyQ1: capture done in 37 s {"n": 1456}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+se_e05_off_onlyQ2: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+se_e05_off_onlyQ3: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+se_e05_off_onlyQ4: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_L0: capture done in 38 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_L1: capture done in 39 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_L2: capture done in 38 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_L3: capture done in 38 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_L4: capture done in 38 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_L5: capture done in 38 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_L6: capture done in 38 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_L7: capture done in 38 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_L8: capture done in 38 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_L9: capture done in 39 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 24 s
+se_e05_off_L10: capture done in 39 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_L11: capture done in 39 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_L12: capture done in 39 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_L13: capture done in 48 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_L14: capture done in 37 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+se_e05_off_L15: capture done in 38 s {"n": 1456}
+gen_e05_control: generate done in 95 s {"n": 287, "identical_to_ref": "287/287"}
+gen_e05_off_all: generate done in 104 s {"n": 287, "identical_to_ref": "287/287"}
+gen_e05_off_Q1: generate done in 91 s {"n": 287}
+gen_e05_off_Q2: generate done in 86 s {"n": 287}
+gen_e05_off_Q3: generate done in 113 s {"n": 287}
+gen_e05_off_Q4: generate done in 72 s {"n": 287}
+gen_e05_off_H1: generate done in 88 s {"n": 287}
+gen_e05_off_H2: generate done in 101 s {"n": 287}
+gen_e05_off_onlyQ1: generate done in 106 s {"n": 287}
+gen_e05_off_onlyQ2: generate done in 87 s {"n": 287}
+gen_e05_off_onlyQ3: generate done in 71 s {"n": 287}
+gen_e05_off_onlyQ4: generate done in 107 s {"n": 287}
+  capture batch 20/47, 9 s
+  capture batch 40/47, 27 s
+se_A10_comp: capture done in 44 s {"n": 1456, "recon_err_max": 4.410743713378906e-06}
+  capture batch 20/47, 10 s
+  capture batch 40/47, 27 s
+se_A20_comp: capture done in 44 s {"n": 1456, "recon_err_max": 7.271766662597656e-06}
+  capture batch 20/47, 9 s
+  capture batch 40/47, 26 s
+se_A40_comp: capture done in 42 s {"n": 1456, "recon_err_max": 5.9604644775390625e-06}
+  capture batch 20/47, 9 s
+  capture batch 40/47, 26 s
+se_A60_comp: capture done in 43 s {"n": 1456, "recon_err_max": 5.245208740234375e-06}
+  capture batch 20/47, 9 s
+  capture batch 40/47, 26 s
+se_A80_comp: capture done in 42 s {"n": 1456, "recon_err_max": 6.9141387939453125e-06}
+=== 04:07:15 plan re_main, cache 10 GB
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   2%|▏         | 4/179 [00:01<01:27,  2.00it/s]Loading weights:   8%|▊         | 15/179 [00:04<00:45,  3.63it/s]Loading weights:   9%|▉         | 16/179 [00:04<00:42,  3.86it/s]Loading weights:  15%|█▍        | 26/179 [00:06<00:37,  4.13it/s]Loading weights:  21%|██        | 37/179 [00:08<00:28,  4.99it/s]Loading weights:  21%|██        | 38/179 [00:08<00:27,  5.13it/s]Loading weights:  27%|██▋       | 48/179 [00:10<00:25,  5.06it/s]Loading weights:  27%|██▋       | 49/179 [00:10<00:25,  5.08it/s]Loading weights:  33%|███▎      | 59/179 [00:12<00:22,  5.27it/s]Loading weights:  39%|███▉      | 70/179 [00:14<00:19,  5.60it/s]Loading weights:  40%|███▉      | 71/179 [00:14<00:18,  5.73it/s]Loading weights:  45%|████▌     | 81/179 [00:16<00:18,  5.27it/s]Loading weights:  46%|████▌     | 82/179 [00:16<00:18,  5.27it/s]Loading weights:  51%|█████▏    | 92/179 [00:19<00:18,  4.79it/s]Loading weights:  58%|█████▊    | 103/179 [00:21<00:15,  4.80it/s]Loading weights:  58%|█████▊    | 104/179 [00:21<00:15,  4.93it/s]Loading weights:  64%|██████▎   | 114/179 [00:23<00:13,  4.76it/s]Loading weights:  64%|██████▍   | 115/179 [00:23<00:13,  4.78it/s]Loading weights:  70%|██████▉   | 125/179 [00:25<00:10,  5.10it/s]Loading weights:  76%|███████▌  | 136/179 [00:27<00:08,  5.05it/s]Loading weights:  77%|███████▋  | 137/179 [00:28<00:08,  5.05it/s]Loading weights:  82%|████████▏ | 147/179 [00:29<00:06,  5.25it/s]Loading weights:  83%|████████▎ | 148/179 [00:30<00:05,  5.39it/s]Loading weights:  88%|████████▊ | 158/179 [00:31<00:03,  5.61it/s]Loading weights:  89%|████████▉ | 159/179 [00:31<00:03,  5.73it/s]Loading weights:  94%|█████████▍| 169/179 [00:33<00:01,  5.83it/s]Loading weights: 100%|██████████| 179/179 [00:33<00:00,  5.34it/s]
+  capture batch 20/47, 10 s
+  capture batch 40/47, 27 s
+re_s80_comp: capture done in 44 s {"n": 1456, "recon_err_max": 3.6954879760742188e-06}
+  capture batch 20/47, 10 s
+  capture batch 40/47, 27 s
+re_s80_zero_all: capture done in 43 s {"n": 1456, "recon_err_max": 2.86102294921875e-06}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+re_s80_zero_Q1: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+re_s80_zero_Q2: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+re_s80_zero_Q3: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+re_s80_zero_Q4: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+re_s80_zero_H1: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+re_s80_zero_H2: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 9 s
+  capture batch 40/47, 24 s
+re_s80_remove_all: capture done in 40 s {"n": 1456, "recon_err_max": 3.337860107421875e-06}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+re_s80_remove_Q1: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+re_s80_remove_Q2: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+re_s80_remove_Q3: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+re_s80_remove_Q4: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+re_s80_remove_H1: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+re_s80_remove_H2: capture done in 36 s {"n": 1456}
+gen_re_control: generate done in 89 s {"n": 287, "identical_to_ref": "287/287"}
+gen_re_zero_all: generate done in 114 s {"n": 287}
+gen_re_zero_H1: generate done in 102 s {"n": 287}
+gen_re_zero_H2: generate done in 88 s {"n": 287}
+gen_re_remove_all: generate done in 102 s {"n": 287}
+gen_re_remove_H1: generate done in 99 s {"n": 287}
+gen_re_remove_H2: generate done in 81 s {"n": 287}
+gen_re_zero_Q1: generate done in 80 s {"n": 287}
+gen_re_zero_Q2: generate done in 135 s {"n": 287}
+gen_re_zero_Q3: generate done in 88 s {"n": 287}
+gen_re_zero_Q4: generate done in 84 s {"n": 287}
+  capture batch 20/47, 10 s
+  capture batch 40/47, 27 s
+re_R20_comp: capture done in 42 s {"n": 1456, "recon_err_max": 3.6954879760742188e-06}
+  capture batch 20/47, 11 s
+  capture batch 40/47, 28 s
+re_R40_comp: capture done in 43 s {"n": 1456, "recon_err_max": 4.0531158447265625e-06}
+  capture batch 20/47, 10 s
+  capture batch 40/47, 26 s
+re_R60_comp: capture done in 42 s {"n": 1456, "recon_err_max": 5.245208740234375e-06}
+=== 04:38:27 plan se_ckgen, cache 10 GB
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   2%|▏         | 4/179 [00:01<01:13,  2.37it/s]Loading weights:   3%|▎         | 5/179 [00:01<01:02,  2.77it/s]Loading weights:   8%|▊         | 15/179 [00:03<00:33,  4.93it/s]Loading weights:   9%|▉         | 16/179 [00:03<00:31,  5.19it/s]Loading weights:  15%|█▍        | 26/179 [00:05<00:28,  5.41it/s]Loading weights:  15%|█▌        | 27/179 [00:05<00:27,  5.61it/s]Loading weights:  21%|██        | 37/179 [00:07<00:26,  5.27it/s]Loading weights:  21%|██        | 38/179 [00:07<00:26,  5.26it/s]Loading weights:  27%|██▋       | 48/179 [00:09<00:22,  5.88it/s]Loading weights:  27%|██▋       | 49/179 [00:09<00:21,  6.04it/s]Loading weights:  33%|███▎      | 59/179 [00:11<00:20,  5.79it/s]Loading weights:  34%|███▎      | 60/179 [00:11<00:20,  5.95it/s]Loading weights:  39%|███▉      | 70/179 [00:12<00:17,  6.09it/s]Loading weights:  40%|███▉      | 71/179 [00:12<00:17,  6.24it/s]Loading weights:  45%|████▌     | 81/179 [00:14<00:16,  5.91it/s]Loading weights:  46%|████▌     | 82/179 [00:14<00:16,  6.06it/s]Loading weights:  51%|█████▏    | 92/179 [00:16<00:14,  5.97it/s]Loading weights:  52%|█████▏    | 93/179 [00:16<00:14,  6.12it/s]Loading weights:  58%|█████▊    | 103/179 [00:18<00:12,  5.85it/s]Loading weights:  58%|█████▊    | 104/179 [00:18<00:12,  6.00it/s]Loading weights:  64%|██████▎   | 114/179 [00:20<00:10,  6.11it/s]Loading weights:  64%|██████▍   | 115/179 [00:20<00:10,  6.25it/s]Loading weights:  70%|██████▉   | 125/179 [00:21<00:09,  5.90it/s]Loading weights:  70%|███████   | 126/179 [00:22<00:09,  5.86it/s]Loading weights:  76%|███████▌  | 136/179 [00:23<00:07,  5.87it/s]Loading weights:  77%|███████▋  | 138/179 [00:23<00:06,  6.41it/s]Loading weights:  82%|████████▏ | 147/179 [00:25<00:05,  5.71it/s]Loading weights:  83%|████████▎ | 148/179 [00:25<00:05,  5.85it/s]Loading weights:  88%|████████▊ | 158/179 [00:27<00:03,  5.72it/s]Loading weights:  89%|████████▉ | 159/179 [00:27<00:03,  5.86it/s]Loading weights:  94%|█████████▍| 169/179 [00:29<00:01,  5.88it/s]Loading weights:  95%|█████████▍| 170/179 [00:29<00:01,  6.01it/s]Loading weights: 100%|██████████| 179/179 [00:29<00:00,  6.05it/s]
+  capture batch 20/47, 10 s
+  capture batch 40/47, 26 s
+se_e05_pos_offfinal: capture done in 42 s {"n": 1456, "recon_err_max": 4.5299530029296875e-06}
+  capture batch 20/47, 9 s
+  capture batch 40/47, 26 s
+se_e05_pos_offnonfinal: capture done in 42 s {"n": 1456, "recon_err_max": 5.9604644775390625e-06}
+gen_e05_pos_offdecode: generate done in 84 s {"n": 287}
+gen_e05_pos_offprefill: generate done in 80 s {"n": 287}
+gen_A10: generate done in 189 s {"n": 581}
+gen_A20: generate done in 337 s {"n": 581}
+gen_A60: generate done in 197 s {"n": 581}
+gen_A80: generate done in 229 s {"n": 581}
+=== 05:00:21 plan re_ckgen, cache 10 GB
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   2%|▏         | 4/179 [00:02<01:27,  2.00it/s]Loading weights:   8%|▊         | 15/179 [00:04<00:41,  3.95it/s]Loading weights:   9%|▉         | 16/179 [00:04<00:39,  4.18it/s]Loading weights:  15%|█▍        | 26/179 [00:05<00:30,  5.01it/s]Loading weights:  15%|█▌        | 27/179 [00:06<00:30,  5.03it/s]Loading weights:  21%|██        | 37/179 [00:07<00:26,  5.27it/s]Loading weights:  24%|██▍       | 43/179 [00:08<00:18,  7.33it/s]Loading weights:  27%|██▋       | 48/179 [00:09<00:26,  4.96it/s]Loading weights:  28%|██▊       | 50/179 [00:10<00:24,  5.33it/s]Loading weights:  33%|███▎      | 59/179 [00:11<00:22,  5.30it/s]Loading weights:  39%|███▉      | 70/179 [00:13<00:21,  5.17it/s]Loading weights:  40%|███▉      | 71/179 [00:14<00:20,  5.31it/s]Loading weights:  45%|████▌     | 81/179 [00:16<00:20,  4.73it/s]Loading weights:  50%|█████     | 90/179 [00:16<00:12,  7.01it/s]Loading weights:  52%|█████▏    | 93/179 [00:18<00:17,  4.99it/s]Loading weights:  58%|█████▊    | 103/179 [00:20<00:15,  4.89it/s]Loading weights:  64%|██████▎   | 114/179 [00:22<00:13,  4.77it/s]Loading weights:  64%|██████▍   | 115/179 [00:22<00:13,  4.89it/s]Loading weights:  70%|██████▉   | 125/179 [00:24<00:10,  5.15it/s]Loading weights:  76%|███████▌  | 136/179 [00:26<00:07,  5.60it/s]Loading weights:  82%|████████▏ | 147/179 [00:28<00:05,  5.88it/s]Loading weights:  83%|████████▎ | 148/179 [00:28<00:05,  5.94it/s]Loading weights:  88%|████████▊ | 158/179 [00:30<00:03,  5.34it/s]Loading weights:  89%|████████▉ | 159/179 [00:30<00:03,  5.32it/s]Loading weights:  94%|█████████▍| 169/179 [00:33<00:02,  4.57it/s]Loading weights: 100%|██████████| 179/179 [00:33<00:00,  5.39it/s]
+gen_R20: generate done in 275 s {"n": 581}
+gen_R40: generate done in 216 s {"n": 581}
+gen_R60: generate done in 201 s {"n": 581}
+=== 05:13:30 finished: se_main=0 re_main=0 se_ckgen=0 re_ckgen=0

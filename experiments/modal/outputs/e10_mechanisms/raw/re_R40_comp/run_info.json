@@ -1,0 +1,33 @@
+{
+ "n": 1456,
+ "recon_err_max": 4.0531158447265625e-06,
+ "recon_err_median": 4.0978193283081055e-08,
+ "job": {
+  "name": "re_R40_comp",
+  "kind": "capture",
+  "ckpt": "/workspace/e10/ckpt/R40",
+  "components": true,
+  "full_layers": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16
+  ],
+  "no_extra_full": true
+ },
+ "family": "routed",
+ "checkpoint": "/workspace/e10/ckpt/R40",
+ "checkpoint_sha256": "0741be956b8cf31eb982c3e6f7357eaf4dbd12e04dcb1e79c78b611af40915d0",
+ "seconds": 43.4,
+ "dtype": "float32",
+ "tf32": false,
+ "gpu": "NVIDIA A40",
+ "peak_gpu_gb": 41.72,
+ "torch": "2.14.1+cu130",
+ "transformers": "5.22.1",
+ "tiny": false
+}

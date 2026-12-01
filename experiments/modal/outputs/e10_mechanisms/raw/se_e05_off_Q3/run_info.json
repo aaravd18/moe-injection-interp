@@ -1,0 +1,39 @@
+{
+ "n": 1456,
+ "job": {
+  "name": "se_e05_off_Q3",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "ablate": {
+   "mode": "off",
+   "layers": [
+    8,
+    9,
+    10,
+    11
+   ]
+  }
+ },
+ "family": "se",
+ "checkpoint": "/workspace/e09/ckpt/e05",
+ "checkpoint_sha256": "ed9b3c196083e69a23282aa5b8b0e59fb7d5152ab2f978ab050407d694d77367",
+ "seconds": 37.3,
+ "dtype": "float32",
+ "tf32": false,
+ "gpu": "NVIDIA A40",
+ "peak_gpu_gb": 31.73,
+ "torch": "2.14.1+cu130",
+ "transformers": "5.22.1",
+ "tiny": false
+}

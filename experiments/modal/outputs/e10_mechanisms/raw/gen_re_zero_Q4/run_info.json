@@ -1,0 +1,30 @@
+{
+ "n": 287,
+ "slots": 41,
+ "job": {
+  "name": "gen_re_zero_Q4",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "records": "val",
+  "ablate": {
+   "mode": "zero",
+   "layers": [
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ "family": "routed",
+ "checkpoint": "/workspace/e09/ckpt/routed_step80",
+ "checkpoint_sha256": "b7ef759b7c6a92f1a447301dd8238339018704911f80752ef8e4486dac3bbadb",
+ "seconds": 84.2,
+ "dtype": "float32",
+ "tf32": false,
+ "gpu": "NVIDIA A40",
+ "peak_gpu_gb": 41.72,
+ "torch": "2.14.1+cu130",
+ "transformers": "5.22.1",
+ "tiny": false
+}

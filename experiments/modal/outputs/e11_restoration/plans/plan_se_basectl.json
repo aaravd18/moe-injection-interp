@@ -1,0 +1,230 @@
+{
+ "family": "se",
+ "part": "basectl",
+ "v": "base__obey_base__L14",
+ "sigma": 0.3453,
+ "jobs": [
+  {
+   "name": "gen_base_control",
+   "kind": "generate",
+   "records": "val",
+   "interv": null,
+   "ablate": {
+    "mode": "off",
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   },
+   "ref": "/workspace/e09/ref/base.jsonl"
+  },
+  {
+   "name": "gen_base_suppress_v_final",
+   "kind": "generate",
+   "records": "val",
+   "interv": {
+    "type": "restore",
+    "where": "final",
+    "lam": 1,
+    "target": "model"
+   },
+   "ablate": {
+    "mode": "off",
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  {
+   "name": "gen_base_suppress_v_prompt",
+   "kind": "generate",
+   "records": "val",
+   "interv": {
+    "type": "restore",
+    "where": "prompt",
+    "lam": 1,
+    "target": "model"
+   },
+   "ablate": {
+    "mode": "off",
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  {
+   "name": "gen_base_patch_model_prompt",
+   "kind": "generate",
+   "records": "val",
+   "interv": {
+    "type": "patch",
+    "where": "prompt",
+    "part": "full",
+    "lam": 1,
+    "target": "model"
+   },
+   "ablate": {
+    "mode": "off",
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  {
+   "name": "cap_base_suppress_v_final",
+   "kind": "capture",
+   "records": "all",
+   "interv": {
+    "type": "restore",
+    "where": "final",
+    "lam": 1,
+    "target": "model"
+   },
+   "ablate": {
+    "mode": "off",
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  {
+   "name": "cap_base_suppress_v_prompt",
+   "kind": "capture",
+   "records": "all",
+   "interv": {
+    "type": "restore",
+    "where": "prompt",
+    "lam": 1,
+    "target": "model"
+   },
+   "ablate": {
+    "mode": "off",
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  },
+  {
+   "name": "cap_base_patch_model_prompt",
+   "kind": "capture",
+   "records": "all",
+   "interv": {
+    "type": "patch",
+    "where": "prompt",
+    "part": "full",
+    "lam": 1,
+    "target": "model"
+   },
+   "ablate": {
+    "mode": "off",
+    "layers": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ]
+   }
+  }
+ ]
+}

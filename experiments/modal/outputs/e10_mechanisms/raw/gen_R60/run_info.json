@@ -1,0 +1,21 @@
+{
+ "n": 581,
+ "slots": 33,
+ "job": {
+  "name": "gen_R60",
+  "kind": "generate",
+  "ckpt": "/workspace/e10/ckpt/R60",
+  "records": "valtest"
+ },
+ "family": "routed",
+ "checkpoint": "/workspace/e10/ckpt/R60",
+ "checkpoint_sha256": "ffc746ee69b63d2e4ca183f916f06737a4b46ad52006e6d60a9e43411a2f1e4c",
+ "seconds": 200.8,
+ "dtype": "float32",
+ "tf32": false,
+ "gpu": "NVIDIA A40",
+ "peak_gpu_gb": 41.48,
+ "torch": "2.14.1+cu130",
+ "transformers": "5.22.1",
+ "tiny": false
+}

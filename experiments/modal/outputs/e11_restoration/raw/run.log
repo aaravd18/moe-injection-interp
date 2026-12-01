@@ -1,0 +1,101 @@
+=== 22:16:16 plan se_val, cache 10 GB
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   2%|▏         | 4/179 [00:02<01:31,  1.91it/s]Loading weights:   3%|▎         | 5/179 [00:02<01:15,  2.29it/s]Loading weights:   8%|▊         | 15/179 [00:03<00:35,  4.58it/s]Loading weights:   9%|▉         | 16/179 [00:03<00:33,  4.83it/s]Loading weights:  15%|█▍        | 26/179 [00:05<00:25,  5.98it/s]Loading weights:  21%|██        | 37/179 [00:07<00:24,  5.90it/s]Loading weights:  26%|██▌       | 46/179 [00:07<00:14,  8.90it/s]Loading weights:  28%|██▊       | 50/179 [00:09<00:22,  5.85it/s]Loading weights:  33%|███▎      | 59/179 [00:10<00:21,  5.51it/s]Loading weights:  34%|███▍      | 61/179 [00:10<00:19,  5.96it/s]Loading weights:  39%|███▉      | 70/179 [00:12<00:18,  5.81it/s]Loading weights:  40%|████      | 72/179 [00:12<00:16,  6.31it/s]Loading weights:  45%|████▌     | 81/179 [00:14<00:15,  6.18it/s]Loading weights:  46%|████▋     | 83/179 [00:14<00:14,  6.50it/s]Loading weights:  51%|█████▏    | 92/179 [00:15<00:13,  6.47it/s]Loading weights:  53%|█████▎    | 94/179 [00:15<00:12,  7.03it/s]Loading weights:  58%|█████▊    | 103/179 [00:17<00:10,  6.99it/s]Loading weights:  59%|█████▊    | 105/179 [00:17<00:09,  7.58it/s]Loading weights:  64%|██████▎   | 114/179 [00:18<00:10,  6.38it/s]Loading weights:  70%|██████▉   | 125/179 [00:20<00:08,  6.41it/s]Loading weights:  70%|███████   | 126/179 [00:20<00:08,  6.53it/s]Loading weights:  76%|███████▌  | 136/179 [00:22<00:07,  5.92it/s]Loading weights:  77%|███████▋  | 137/179 [00:22<00:07,  5.87it/s]Loading weights:  82%|████████▏ | 147/179 [00:24<00:05,  6.04it/s]Loading weights:  83%|████████▎ | 148/179 [00:24<00:05,  6.18it/s]Loading weights:  88%|████████▊ | 158/179 [00:26<00:03,  5.87it/s]Loading weights:  89%|████████▉ | 159/179 [00:26<00:03,  5.94it/s]Loading weights:  94%|█████████▍| 169/179 [00:27<00:01,  6.32it/s]Loading weights:  95%|█████████▍| 170/179 [00:28<00:01,  6.27it/s]Loading weights: 100%|██████████| 179/179 [00:28<00:00,  6.35it/s]
+references: {"seconds": 73.2, "n_prompts": 1456, "n_positions": 182331, "sigma": 0.3453, "consts_raw": {"final/mean": 0.21245479583740234, "final/rms": 0.38271570205688477, "prompt/mean": -0.016901588067412376, "prompt/rms": -0.07699687778949738}, "consts_sigma": {"final/mean": 0.6152759798360914, "final/rms": 1.1083570867561099, "prompt/mean": -0.04894754725575551, "prompt/rms": -0.22298545551548618}, "n_train_injected": 750, "h_base_kept": true}
+=== 22:19:09 plan se_val, cache 10 GB
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   2%|▏         | 4/179 [00:01<01:23,  2.10it/s]Loading weights:   8%|▊         | 15/179 [00:03<00:34,  4.71it/s]Loading weights:  15%|█▍        | 26/179 [00:05<00:26,  5.81it/s]Loading weights:  15%|█▌        | 27/179 [00:05<00:26,  5.76it/s]Loading weights:  21%|██        | 37/179 [00:06<00:22,  6.36it/s]Loading weights:  21%|██        | 38/179 [00:06<00:21,  6.51it/s]Loading weights:  27%|██▋       | 48/179 [00:08<00:21,  6.19it/s]Loading weights:  27%|██▋       | 49/179 [00:08<00:20,  6.33it/s]Loading weights:  33%|███▎      | 59/179 [00:10<00:19,  6.30it/s]Loading weights:  34%|███▎      | 60/179 [00:10<00:19,  6.21it/s]Loading weights:  39%|███▉      | 70/179 [00:11<00:17,  6.21it/s]Loading weights:  40%|███▉      | 71/179 [00:12<00:17,  6.13it/s]Loading weights:  45%|████▌     | 81/179 [00:13<00:16,  6.02it/s]Loading weights:  46%|████▌     | 82/179 [00:13<00:15,  6.16it/s]Loading weights:  51%|█████▏    | 92/179 [00:15<00:14,  5.87it/s]Loading weights:  54%|█████▎    | 96/179 [00:15<00:11,  7.18it/s]Loading weights:  58%|█████▊    | 103/179 [00:17<00:13,  5.54it/s]Loading weights:  59%|█████▊    | 105/179 [00:17<00:12,  6.09it/s]Loading weights:  64%|██████▎   | 114/179 [00:19<00:11,  5.87it/s]Loading weights:  65%|██████▍   | 116/179 [00:19<00:09,  6.43it/s]Loading weights:  70%|██████▉   | 125/179 [00:21<00:09,  5.88it/s]Loading weights:  71%|███████   | 127/179 [00:21<00:08,  6.42it/s]Loading weights:  76%|███████▌  | 136/179 [00:22<00:07,  6.05it/s]Loading weights:  77%|███████▋  | 138/179 [00:22<00:06,  6.37it/s]Loading weights:  82%|████████▏ | 147/179 [00:24<00:05,  5.67it/s]Loading weights:  83%|████████▎ | 148/179 [00:24<00:05,  5.83it/s]Loading weights:  88%|████████▊ | 158/179 [00:26<00:03,  6.62it/s]Loading weights:  89%|████████▉ | 159/179 [00:26<00:02,  6.74it/s]Loading weights:  94%|█████████▍| 169/179 [00:27<00:01,  7.43it/s]Loading weights:  95%|█████████▍| 170/179 [00:27<00:01,  6.81it/s]Loading weights: 100%|██████████| 179/179 [00:27<00:00,  6.43it/s]
+references: {"seconds": 73.0, "n_prompts": 1456, "n_positions": 182331, "sigma": 0.3453, "consts_raw": {"final/mean": 0.21245479583740234, "final/rms": 0.38271570205688477, "prompt/mean": -0.016901588067412376, "prompt/rms": -0.07699687778949738}, "consts_sigma": {"final/mean": 0.6152759798360914, "final/rms": 1.1083570867561099, "prompt/mean": -0.04894754725575551, "prompt/rms": -0.22298545551548618}, "n_train_injected": 750, "h_base_kept": true}
+gen_control: generate done in 67 s {"n": 287, "identical_to_ref": "287/287"}
+gen_restore_v_final_l1: generate done in 92 s {"n": 287}
+gen_restore_v_prompt_l1: generate done in 92 s {"n": 287}
+gen_patch_full_final: generate done in 81 s {"n": 287}
+gen_patch_full_prompt: generate done in 77 s {"n": 287}
+gen_patch_orth_final: generate done in 80 s {"n": 287}
+gen_patch_orth_prompt: generate done in 77 s {"n": 287}
+gen_steer_v_a2: generate done in 82 s {"n": 287}
+gen_steer_v_a8: generate done in 112 s {"n": 287}
+gen_const_mean_final_l1: generate done in 90 s {"n": 287}
+gen_const_rms_final_l1: generate done in 89 s {"n": 287}
+gen_const_mean_prompt_l1: generate done in 88 s {"n": 287}
+gen_const_rms_prompt_l1: generate done in 89 s {"n": 287}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+cap_base: capture done in 33 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+cap_control: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 24 s
+cap_restore_v_final_l1: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 24 s
+cap_restore_v_prompt_l1: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 24 s
+cap_patch_full_final: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 24 s
+cap_patch_full_prompt: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 24 s
+cap_patch_orth_final: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 24 s
+cap_patch_orth_prompt: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 24 s
+cap_steer_v_a2: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 24 s
+cap_steer_v_a8: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+cap_const_mean_final_l1: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+cap_const_rms_final_l1: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+cap_const_mean_prompt_l1: capture done in 36 s {"n": 1456}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+cap_const_rms_prompt_l1: capture done in 36 s {"n": 1456}
+=== 22:48:02 finished: se_val=0
+=== 22:48:21 plan se_extra, cache 10 GB
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   2%|▏         | 4/179 [00:02<01:27,  2.00it/s]Loading weights:   3%|▎         | 5/179 [00:02<01:08,  2.53it/s]Loading weights:   8%|▊         | 15/179 [00:03<00:38,  4.30it/s]Loading weights:   9%|▉         | 16/179 [00:04<00:35,  4.55it/s]Loading weights:  15%|█▍        | 26/179 [00:05<00:29,  5.26it/s]Loading weights:  15%|█▌        | 27/179 [00:05<00:27,  5.45it/s]Loading weights:  21%|██        | 37/179 [00:07<00:22,  6.45it/s]Loading weights:  21%|██        | 38/179 [00:07<00:21,  6.61it/s]Loading weights:  27%|██▋       | 48/179 [00:08<00:19,  6.85it/s]Loading weights:  27%|██▋       | 49/179 [00:08<00:19,  6.72it/s]Loading weights:  33%|███▎      | 59/179 [00:10<00:17,  6.90it/s]Loading weights:  37%|███▋      | 66/179 [00:10<00:11,  9.79it/s]Loading weights:  39%|███▉      | 70/179 [00:11<00:17,  6.26it/s]Loading weights:  40%|████      | 72/179 [00:12<00:15,  6.87it/s]Loading weights:  45%|████▌     | 81/179 [00:13<00:16,  5.89it/s]Loading weights:  46%|████▋     | 83/179 [00:13<00:14,  6.46it/s]Loading weights:  51%|█████▏    | 92/179 [00:15<00:13,  6.66it/s]Loading weights:  53%|█████▎    | 94/179 [00:15<00:11,  7.25it/s]Loading weights:  58%|█████▊    | 103/179 [00:16<00:11,  6.65it/s]Loading weights:  59%|█████▊    | 105/179 [00:16<00:10,  7.24it/s]Loading weights:  64%|██████▎   | 114/179 [00:18<00:10,  6.22it/s]Loading weights:  65%|██████▍   | 116/179 [00:18<00:09,  6.78it/s]Loading weights:  70%|██████▉   | 125/179 [00:20<00:10,  5.40it/s]Loading weights:  71%|███████   | 127/179 [00:20<00:09,  5.74it/s]Loading weights:  76%|███████▌  | 136/179 [00:22<00:07,  6.01it/s]Loading weights:  77%|███████▋  | 137/179 [00:22<00:06,  6.16it/s]Loading weights:  82%|████████▏ | 147/179 [00:23<00:04,  6.63it/s]Loading weights:  83%|████████▎ | 148/179 [00:23<00:04,  6.77it/s]Loading weights:  88%|████████▊ | 158/179 [00:25<00:03,  6.70it/s]Loading weights:  89%|████████▉ | 159/179 [00:25<00:02,  6.83it/s]Loading weights:  94%|█████████▍| 169/179 [00:27<00:01,  6.99it/s]Loading weights:  95%|█████████▍| 170/179 [00:27<00:01,  7.09it/s]Loading weights: 100%|██████████| 179/179 [00:27<00:00,  6.60it/s]
+references: {"seconds": 70.9, "n_prompts": 1456, "n_positions": 182331, "sigma": 0.3453, "consts_raw": {"final/mean": 0.21245479583740234, "final/rms": 0.38271570205688477, "prompt/mean": -0.016901588067412376, "prompt/rms": -0.07699687778949738}, "consts_sigma": {"final/mean": 0.6152759798360914, "final/rms": 1.1083570867561099, "prompt/mean": -0.04894754725575551, "prompt/rms": -0.22298545551548618}, "n_train_injected": 750, "h_base_kept": false}
+gen_steer_v_a4: generate done in 83 s {"n": 287}
+  capture batch 20/47, 8 s
+  capture batch 40/47, 23 s
+cap_steer_v_a4: capture done in 36 s {"n": 1456}
+=== 22:52:12 finished: se_extra=0
+=== 22:53:23 plan se_test, cache 10 GB
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   2%|▏         | 4/179 [00:01<01:18,  2.23it/s]Loading weights:   3%|▎         | 5/179 [00:01<01:06,  2.63it/s]Loading weights:   8%|▊         | 15/179 [00:03<00:32,  5.01it/s]Loading weights:   9%|▉         | 16/179 [00:03<00:32,  5.02it/s]Loading weights:  15%|█▍        | 26/179 [00:05<00:27,  5.50it/s]Loading weights:  15%|█▌        | 27/179 [00:05<00:26,  5.69it/s]Loading weights:  21%|██        | 37/179 [00:06<00:22,  6.19it/s]Loading weights:  23%|██▎       | 41/179 [00:07<00:17,  7.69it/s]Loading weights:  27%|██▋       | 48/179 [00:08<00:21,  6.01it/s]Loading weights:  28%|██▊       | 50/179 [00:08<00:19,  6.58it/s]Loading weights:  33%|███▎      | 59/179 [00:10<00:20,  5.95it/s]Loading weights:  34%|███▍      | 61/179 [00:10<00:18,  6.52it/s]Loading weights:  39%|███▉      | 70/179 [00:12<00:17,  6.08it/s]Loading weights:  40%|████      | 72/179 [00:12<00:16,  6.41it/s]Loading weights:  45%|████▌     | 81/179 [00:13<00:15,  6.22it/s]Loading weights:  46%|████▌     | 82/179 [00:13<00:15,  6.38it/s]Loading weights:  51%|█████▏    | 92/179 [00:15<00:13,  6.50it/s]Loading weights:  52%|█████▏    | 93/179 [00:15<00:12,  6.63it/s]Loading weights:  58%|█████▊    | 103/179 [00:17<00:12,  5.92it/s]Loading weights:  58%|█████▊    | 104/179 [00:17<00:12,  6.07it/s]Loading weights:  64%|██████▎   | 114/179 [00:19<00:11,  5.80it/s]Loading weights:  64%|██████▍   | 115/179 [00:19<00:11,  5.76it/s]Loading weights:  70%|██████▉   | 125/179 [00:21<00:09,  5.81it/s]Loading weights:  70%|███████   | 126/179 [00:21<00:09,  5.76it/s]Loading weights:  76%|███████▌  | 136/179 [00:23<00:07,  5.97it/s]Loading weights:  77%|███████▋  | 137/179 [00:23<00:06,  6.12it/s]Loading weights:  82%|████████▏ | 147/179 [00:24<00:05,  6.02it/s]Loading weights:  83%|████████▎ | 148/179 [00:24<00:05,  6.15it/s]Loading weights:  88%|████████▊ | 158/179 [00:26<00:03,  5.86it/s]Loading weights:  89%|████████▉ | 159/179 [00:26<00:03,  6.00it/s]Loading weights:  94%|█████████▍| 169/179 [00:28<00:01,  6.13it/s]Loading weights:  95%|█████████▍| 170/179 [00:28<00:01,  6.26it/s]Loading weights: 100%|██████████| 179/179 [00:28<00:00,  6.26it/s]
+references: {"seconds": 74.3, "n_prompts": 1456, "n_positions": 182331, "sigma": 0.3453, "consts_raw": {"final/mean": 0.21245479583740234, "final/rms": 0.38271570205688477, "prompt/mean": -0.016901588067412376, "prompt/rms": -0.07699687778949738}, "consts_sigma": {"final/mean": 0.6152759798360914, "final/rms": 1.1083570867561099, "prompt/mean": -0.04894754725575551, "prompt/rms": -0.22298545551548618}, "n_train_injected": 750, "h_base_kept": true}
+gen_control: generate done in 93 s {"n": 294, "identical_to_ref": "294/294"}
+gen_steer_v_a4: generate done in 96 s {"n": 294}
+gen_restore_v_final_l1: generate done in 93 s {"n": 294}
+gen_restore_v_prompt_l1: generate done in 92 s {"n": 294}
+gen_const_mean_final_l1: generate done in 94 s {"n": 294}
+gen_const_mean_prompt_l1: generate done in 93 s {"n": 294}
+gen_patch_full_final: generate done in 96 s {"n": 294}
+gen_patch_full_prompt: generate done in 92 s {"n": 294}
+gen_patch_orth_final: generate done in 95 s {"n": 294}
+gen_patch_orth_prompt: generate done in 92 s {"n": 294}
+=== 23:10:58 finished: se_test=0
+=== 23:11:09 plan se_basectl, cache 10 GB
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights:   2%|▏         | 4/179 [00:01<01:26,  2.03it/s]Loading weights:   8%|▊         | 15/179 [00:03<00:38,  4.22it/s]Loading weights:  15%|█▍        | 26/179 [00:05<00:30,  5.05it/s]Loading weights:  15%|█▌        | 27/179 [00:05<00:29,  5.21it/s]Loading weights:  21%|██        | 37/179 [00:07<00:25,  5.52it/s]Loading weights:  21%|██        | 38/179 [00:07<00:24,  5.68it/s]Loading weights:  27%|██▋       | 48/179 [00:09<00:21,  6.10it/s]Loading weights:  27%|██▋       | 49/179 [00:09<00:21,  6.03it/s]Loading weights:  33%|███▎      | 59/179 [00:11<00:21,  5.62it/s]Loading weights:  34%|███▎      | 60/179 [00:11<00:21,  5.60it/s]Loading weights:  39%|███▉      | 70/179 [00:13<00:19,  5.57it/s]Loading weights:  40%|███▉      | 71/179 [00:13<00:18,  5.72it/s]Loading weights:  45%|████▌     | 81/179 [00:15<00:17,  5.65it/s]Loading weights:  46%|████▌     | 82/179 [00:15<00:16,  5.80it/s]Loading weights:  51%|█████▏    | 92/179 [00:16<00:14,  6.19it/s]Loading weights:  52%|█████▏    | 93/179 [00:16<00:13,  6.34it/s]Loading weights:  58%|█████▊    | 103/179 [00:18<00:11,  6.70it/s]Loading weights:  64%|██████▎   | 114/179 [00:20<00:10,  6.29it/s]Loading weights:  64%|██████▍   | 115/179 [00:20<00:10,  6.40it/s]Loading weights:  70%|██████▉   | 125/179 [00:21<00:08,  6.17it/s]Loading weights:  70%|███████   | 126/179 [00:21<00:08,  6.30it/s]Loading weights:  76%|███████▌  | 136/179 [00:23<00:07,  5.79it/s]Loading weights:  77%|███████▋  | 137/179 [00:24<00:07,  5.75it/s]Loading weights:  82%|████████▏ | 147/179 [00:25<00:05,  6.14it/s]Loading weights:  83%|████████▎ | 148/179 [00:25<00:04,  6.28it/s]Loading weights:  88%|████████▊ | 158/179 [00:26<00:02,  7.11it/s]Loading weights:  89%|████████▉ | 159/179 [00:26<00:02,  7.14it/s]Loading weights:  94%|█████████▍| 169/179 [00:28<00:01,  7.47it/s]Loading weights:  95%|█████████▍| 170/179 [00:28<00:01,  7.54it/s]Loading weights: 100%|██████████| 179/179 [00:28<00:00,  6.31it/s]
+references: {"seconds": 77.6, "n_prompts": 1456, "n_positions": 182331, "sigma": 0.3453, "consts_raw": {"final/mean": 0.21245479583740234, "final/rms": 0.38271570205688477, "prompt/mean": -0.016901588067412376, "prompt/rms": -0.07699687778949738}, "consts_sigma": {"final/mean": 0.6152759798360914, "final/rms": 1.1083570867561099, "prompt/mean": -0.04894754725575551, "prompt/rms": -0.22298545551548618}, "n_train_injected": 750, "h_base_kept": true}
+gen_base_control: generate done in 99 s {"n": 287, "identical_to_ref": "287/287"}
+gen_base_suppress_v_final: generate done in 98 s {"n": 287}
+gen_base_suppress_v_prompt: generate done in 98 s {"n": 287}
+gen_base_patch_model_prompt: generate done in 119 s {"n": 287}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+cap_base_suppress_v_final: capture done in 33 s {"n": 1456}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+cap_base_suppress_v_prompt: capture done in 33 s {"n": 1456}
+  capture batch 20/47, 7 s
+  capture batch 40/47, 22 s
+cap_base_patch_model_prompt: capture done in 33 s {"n": 1456}
+=== 23:21:44 finished: se_basectl=0

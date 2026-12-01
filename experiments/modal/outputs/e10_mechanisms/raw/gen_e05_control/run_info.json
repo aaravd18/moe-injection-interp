@@ -1,0 +1,23 @@
+{
+ "n": 287,
+ "slots": 41,
+ "identical_to_ref": "287/287",
+ "job": {
+  "name": "gen_e05_control",
+  "kind": "generate",
+  "ckpt": "/workspace/e09/ckpt/e05",
+  "records": "val",
+  "ref": "/workspace/e09/ref/e05.jsonl"
+ },
+ "family": "se",
+ "checkpoint": "/workspace/e09/ckpt/e05",
+ "checkpoint_sha256": "ed9b3c196083e69a23282aa5b8b0e59fb7d5152ab2f978ab050407d694d77367",
+ "seconds": 95.2,
+ "dtype": "float32",
+ "tf32": false,
+ "gpu": "NVIDIA A40",
+ "peak_gpu_gb": 41.57,
+ "torch": "2.14.1+cu130",
+ "transformers": "5.22.1",
+ "tiny": false
+}

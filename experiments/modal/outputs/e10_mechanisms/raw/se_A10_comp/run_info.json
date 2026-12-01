@@ -1,0 +1,33 @@
+{
+ "n": 1456,
+ "recon_err_max": 4.410743713378906e-06,
+ "recon_err_median": 2.5203917175531387e-08,
+ "job": {
+  "name": "se_A10_comp",
+  "kind": "capture",
+  "ckpt": "/workspace/e10/ckpt/A10",
+  "components": true,
+  "full_layers": [
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16
+  ],
+  "no_extra_full": true
+ },
+ "family": "se",
+ "checkpoint": "/workspace/e10/ckpt/A10",
+ "checkpoint_sha256": "81394473419ad7c542ea5b18400c8341d0ca8a8609584297da76a20fd50ee541",
+ "seconds": 43.7,
+ "dtype": "float32",
+ "tf32": false,
+ "gpu": "NVIDIA A40",
+ "peak_gpu_gb": 41.57,
+ "torch": "2.14.1+cu130",
+ "transformers": "5.22.1",
+ "tiny": false
+}

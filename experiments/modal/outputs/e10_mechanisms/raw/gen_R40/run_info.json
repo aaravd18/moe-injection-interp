@@ -1,0 +1,21 @@
+{
+ "n": 581,
+ "slots": 33,
+ "job": {
+  "name": "gen_R40",
+  "kind": "generate",
+  "ckpt": "/workspace/e10/ckpt/R40",
+  "records": "valtest"
+ },
+ "family": "routed",
+ "checkpoint": "/workspace/e10/ckpt/R40",
+ "checkpoint_sha256": "0741be956b8cf31eb982c3e6f7357eaf4dbd12e04dcb1e79c78b611af40915d0",
+ "seconds": 216.3,
+ "dtype": "float32",
+ "tf32": false,
+ "gpu": "NVIDIA A40",
+ "peak_gpu_gb": 41.48,
+ "torch": "2.14.1+cu130",
+ "transformers": "5.22.1",
+ "tiny": false
+}

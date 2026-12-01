@@ -1,0 +1,28 @@
+{
+ "family": "se",
+ "part": "extra",
+ "v": "base__obey_base__L14",
+ "sigma": 0.3453,
+ "jobs": [
+  {
+   "name": "gen_steer_v_a4",
+   "kind": "generate",
+   "records": "val",
+   "interv": {
+    "type": "steer",
+    "where": "all",
+    "a": 4
+   }
+  },
+  {
+   "name": "cap_steer_v_a4",
+   "kind": "capture",
+   "records": "all",
+   "interv": {
+    "type": "steer",
+    "where": "all",
+    "a": 4
+   }
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+[
+ {
+  "name": "gen_R20",
+  "kind": "generate",
+  "ckpt": "/workspace/e10/ckpt/R20",
+  "records": "valtest"
+ },
+ {
+  "name": "gen_R40",
+  "kind": "generate",
+  "ckpt": "/workspace/e10/ckpt/R40",
+  "records": "valtest"
+ },
+ {
+  "name": "gen_R60",
+  "kind": "generate",
+  "ckpt": "/workspace/e10/ckpt/R60",
+  "records": "valtest"
+ }
+]

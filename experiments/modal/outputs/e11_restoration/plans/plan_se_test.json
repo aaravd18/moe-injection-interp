@@ -1,0 +1,111 @@
+{
+ "family": "se",
+ "part": "test",
+ "v": "base__obey_base__L14",
+ "sigma": 0.3453,
+ "jobs": [
+  {
+   "name": "gen_control",
+   "kind": "generate",
+   "records": "test",
+   "interv": null,
+   "ref": "/workspace/e09/ref/e05.jsonl"
+  },
+  {
+   "name": "gen_steer_v_a4",
+   "kind": "generate",
+   "records": "test",
+   "interv": {
+    "type": "steer",
+    "where": "all",
+    "a": 4
+   }
+  },
+  {
+   "name": "gen_restore_v_final_l1",
+   "kind": "generate",
+   "records": "test",
+   "interv": {
+    "type": "restore",
+    "where": "final",
+    "lam": 1
+   }
+  },
+  {
+   "name": "gen_restore_v_prompt_l1",
+   "kind": "generate",
+   "records": "test",
+   "interv": {
+    "type": "restore",
+    "where": "prompt",
+    "lam": 1
+   }
+  },
+  {
+   "name": "gen_const_mean_final_l1",
+   "kind": "generate",
+   "records": "test",
+   "interv": {
+    "type": "const",
+    "where": "final",
+    "lam": 1,
+    "match": "mean"
+   }
+  },
+  {
+   "name": "gen_const_mean_prompt_l1",
+   "kind": "generate",
+   "records": "test",
+   "interv": {
+    "type": "const",
+    "where": "prompt",
+    "lam": 1,
+    "match": "mean"
+   }
+  },
+  {
+   "name": "gen_patch_full_final",
+   "kind": "generate",
+   "records": "test",
+   "interv": {
+    "type": "patch",
+    "where": "final",
+    "part": "full",
+    "lam": 1
+   }
+  },
+  {
+   "name": "gen_patch_full_prompt",
+   "kind": "generate",
+   "records": "test",
+   "interv": {
+    "type": "patch",
+    "where": "prompt",
+    "part": "full",
+    "lam": 1
+   }
+  },
+  {
+   "name": "gen_patch_orth_final",
+   "kind": "generate",
+   "records": "test",
+   "interv": {
+    "type": "patch",
+    "where": "final",
+    "part": "orth",
+    "lam": 1
+   }
+  },
+  {
+   "name": "gen_patch_orth_prompt",
+   "kind": "generate",
+   "records": "test",
+   "interv": {
+    "type": "patch",
+    "where": "prompt",
+    "part": "orth",
+    "lam": 1
+   }
+  }
+ ]
+}

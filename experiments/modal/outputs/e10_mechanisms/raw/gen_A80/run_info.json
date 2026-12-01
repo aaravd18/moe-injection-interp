@@ -1,0 +1,21 @@
+{
+ "n": 581,
+ "slots": 33,
+ "job": {
+  "name": "gen_A80",
+  "kind": "generate",
+  "ckpt": "/workspace/e10/ckpt/A80",
+  "records": "valtest"
+ },
+ "family": "se",
+ "checkpoint": "/workspace/e10/ckpt/A80",
+ "checkpoint_sha256": "2f21fe5cacef46fd4595e31206a5d8cd3b93f82518423133a672ef148839144f",
+ "seconds": 229.1,
+ "dtype": "float32",
+ "tf32": false,
+ "gpu": "NVIDIA A40",
+ "peak_gpu_gb": 41.57,
+ "torch": "2.14.1+cu130",
+ "transformers": "5.22.1",
+ "tiny": false
+}

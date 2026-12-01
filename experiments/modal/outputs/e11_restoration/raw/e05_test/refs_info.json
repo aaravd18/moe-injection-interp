@@ -1,0 +1,20 @@
+{
+ "seconds": 74.3,
+ "n_prompts": 1456,
+ "n_positions": 182331,
+ "sigma": 0.3453,
+ "consts_raw": {
+  "final/mean": 0.21245479583740234,
+  "final/rms": 0.38271570205688477,
+  "prompt/mean": -0.016901588067412376,
+  "prompt/rms": -0.07699687778949738
+ },
+ "consts_sigma": {
+  "final/mean": 0.6152759798360914,
+  "final/rms": 1.1083570867561099,
+  "prompt/mean": -0.04894754725575551,
+  "prompt/rms": -0.22298545551548618
+ },
+ "n_train_injected": 750,
+ "h_base_kept": true
+}

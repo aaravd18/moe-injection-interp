@@ -1,0 +1,40 @@
+{
+ "n": 1456,
+ "job": {
+  "name": "re_s80_zero_Q4",
+  "kind": "capture",
+  "ckpt": "/workspace/e09/ckpt/routed_step80",
+  "full_layers": [
+   4,
+   6,
+   8,
+   10,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "components": false,
+  "ablate": {
+   "mode": "zero",
+   "layers": [
+    12,
+    13,
+    14,
+    15
+   ]
+  }
+ },
+ "family": "routed",
+ "checkpoint": "/workspace/e09/ckpt/routed_step80",
+ "checkpoint_sha256": "b7ef759b7c6a92f1a447301dd8238339018704911f80752ef8e4486dac3bbadb",
+ "seconds": 35.7,
+ "dtype": "float32",
+ "tf32": false,
+ "gpu": "NVIDIA A40",
+ "peak_gpu_gb": 31.87,
+ "torch": "2.14.1+cu130",
+ "transformers": "5.22.1",
+ "tiny": false
+}

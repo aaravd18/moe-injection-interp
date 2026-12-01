@@ -29,3 +29,7 @@ experiments/modal/outputs/**/adapter*/
 experiments/modal/outputs/e04_secpo_routing/**/*.npz
 # E09 residual captures (~200 MB per model; regenerate with e09_capture_resid.py)
 experiments/modal/outputs/e09_probing/acts/**/*.npz
+# E10 captures (~40-480 MB per job; regenerate with e10_gpu.py)
+experiments/modal/outputs/e10_mechanisms/raw/**/*.npz
+# E11 captures and restoration references (~40 MB per job, refs.npz 4 MB; regenerate with e11_gpu.py)
+experiments/modal/outputs/e11_restoration/raw/**/*.npz
