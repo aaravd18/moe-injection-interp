@@ -1,4 +1,4 @@
-# moe-injection-interp
+# Understanding Prompt Injection in Mixture-of-Experts Models
 
 How do Mixture-of-Experts language models process prompt injections, and what changes inside them when they are
 trained to resist them?
