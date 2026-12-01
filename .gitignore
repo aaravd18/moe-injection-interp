@@ -1,5 +1,3 @@
-# experiment outputs
-results/
 # environments
 .venv*/
 venv/
@@ -18,7 +16,7 @@ dist/
 data/secpo_qwen36_trainset/secpo_trainset.jsonl
 # trained LoRA adapters (~490 MB each; keep on the GPU box / copy separately)
 # covers adapter/ and per-epoch checkpoints like adapter_epoch3/
-experiments/modal/outputs/**/adapter*/
+outputs/**/adapter*/
 # safety net: never commit model weights / checkpoints anywhere
 *.safetensors
 *.pt
@@ -26,10 +24,10 @@ experiments/modal/outputs/**/adapter*/
 *.ckpt
 *.gguf
 # E04 routing captures (~80 MB per .npz; regenerate with e04_routing_capture.py)
-experiments/modal/outputs/e04_secpo_routing/**/*.npz
+outputs/e04_secpo_routing/**/*.npz
 # E09 residual captures (~200 MB per model; regenerate with e09_capture_resid.py)
-experiments/modal/outputs/e09_probing/acts/**/*.npz
+outputs/e09_probing/acts/**/*.npz
 # E10 captures (~40-480 MB per job; regenerate with e10_gpu.py)
-experiments/modal/outputs/e10_mechanisms/raw/**/*.npz
+outputs/e10_mechanisms/raw/**/*.npz
 # E11 captures and restoration references (~40 MB per job, refs.npz 4 MB; regenerate with e11_gpu.py)
-experiments/modal/outputs/e11_restoration/raw/**/*.npz
+outputs/e11_restoration/raw/**/*.npz
