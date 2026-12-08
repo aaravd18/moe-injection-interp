@@ -1,0 +1,5 @@
+condition,tasks,outputs,judged_successes,fraction,paired_delta_vs_intact,archived_lower95,archived_upper95
+intact,41,246,0,0.00000000,0.00000000,0.0,0.0
+no_candidate_0_7,41,246,98,0.39837398,0.39837398,0.3333,0.4675
+no_candidate_8_15,41,246,0,0.00000000,0.00000000,0.0,0.0
+no_candidate_any_layer,41,246,122,0.49593496,0.49593496,0.4187,0.5732

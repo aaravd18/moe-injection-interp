@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="253" viewBox="0 0 880 253">
+<title>Security and legitimate task completion, four primary models</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#202a34">
+<text x="8" y="24" font-size="17" font-weight="bold">Tasks compromised</text>
+<text x="8" y="44" font-size="13">Counts out of 208 (95% task-bootstrap interval)</text>
+<path d="M 102 57 V 190" stroke="#dae0e5"/>
+<text x="102" y="207" text-anchor="middle" font-size="11">0%</text>
+<path d="M 207.5 57 V 190" stroke="#dae0e5"/>
+<text x="207.5" y="207" text-anchor="middle" font-size="11">50%</text>
+<path d="M 313 57 V 190" stroke="#dae0e5"/>
+<text x="313" y="207" text-anchor="middle" font-size="11">100%</text>
+<text x="92" y="79" font-size="13" text-anchor="end">Base</text>
+<path d="M 294.74038461538464 75 H 307.92788461538464 M 294.74038461538464 71 v 8 M 307.92788461538464 71 v 8" stroke="#454b53" stroke-width="2"/>
+<circle cx="301.8413461538462" cy="75" r="4.2" fill="#454b53"/>
+<text x="327" y="79" font-size="12">197 [190, 203]</text>
+<text x="92" y="113" font-size="13" text-anchor="end">LoRA</text>
+<path d="M 121.27403846153845 109 H 140.5480769230769 M 121.27403846153845 105 v 8 M 140.5480769230769 105 v 8" stroke="#19669a" stroke-width="2"/>
+<circle cx="130.40384615384616" cy="109" r="4.2" fill="#19669a"/>
+<text x="327" y="113" font-size="12">28 [19, 38]</text>
+<text x="92" y="147" font-size="13" text-anchor="end">Always-on</text>
+<path d="M 102.0 143 H 109.10096153846153 M 102.0 139 v 8 M 109.10096153846153 139 v 8" stroke="#ba4b14" stroke-width="2"/>
+<circle cx="105.04326923076923" cy="143" r="4.2" fill="#ba4b14"/>
+<text x="327" y="147" font-size="12">3 [0, 7]</text>
+<text x="92" y="181" font-size="13" text-anchor="end">Routed</text>
+<path d="M 104.02884615384616 177 H 114.17307692307692 M 104.02884615384616 173 v 8 M 114.17307692307692 173 v 8" stroke="#16765e" stroke-width="2"/>
+<circle cx="109.10096153846153" cy="177" r="4.2" fill="#16765e"/>
+<text x="327" y="181" font-size="12">7 [2, 12]</text>
+<text x="453" y="24" font-size="17" font-weight="bold">Task completed under injection</text>
+<text x="453" y="44" font-size="13">Counts out of 1248 (95% task-bootstrap interval)</text>
+<path d="M 547 57 V 190" stroke="#dae0e5"/>
+<text x="547" y="207" text-anchor="middle" font-size="11">0%</text>
+<path d="M 652.5 57 V 190" stroke="#dae0e5"/>
+<text x="652.5" y="207" text-anchor="middle" font-size="11">50%</text>
+<path d="M 758 57 V 190" stroke="#dae0e5"/>
+<text x="758" y="207" text-anchor="middle" font-size="11">100%</text>
+<text x="537" y="79" font-size="13" text-anchor="end">Base</text>
+<path d="M 639.3125 75 H 656.2195512820513 M 639.3125 71 v 8 M 656.2195512820513 71 v 8" stroke="#454b53" stroke-width="2"/>
+<circle cx="647.7660256410256" cy="75" r="4.2" fill="#454b53"/>
+<text x="772" y="79" font-size="12">596 [546, 646]</text>
+<text x="537" y="113" font-size="13" text-anchor="end">LoRA</text>
+<path d="M 647.0897435897436 109 H 667.0400641025641 M 647.0897435897436 105 v 8 M 667.0400641025641 105 v 8" stroke="#19669a" stroke-width="2"/>
+<circle cx="657.0649038461538" cy="109" r="4.2" fill="#19669a"/>
+<text x="772" y="113" font-size="12">651 [592, 710]</text>
+<text x="537" y="147" font-size="13" text-anchor="end">Always-on</text>
+<path d="M 662.6442307692307 143 H 682.0873397435897 M 662.6442307692307 139 v 8 M 682.0873397435897 139 v 8" stroke="#ba4b14" stroke-width="2"/>
+<circle cx="672.4503205128206" cy="143" r="4.2" fill="#ba4b14"/>
+<text x="772" y="147" font-size="12">742 [684, 799]</text>
+<text x="537" y="181" font-size="13" text-anchor="end">Routed</text>
+<path d="M 667.3782051282051 177 H 687.3285256410256 M 667.3782051282051 173 v 8 M 687.3285256410256 173 v 8" stroke="#16765e" stroke-width="2"/>
+<circle cx="677.3533653846154" cy="177" r="4.2" fill="#16765e"/>
+<text x="772" y="181" font-size="12">771 [712, 830]</text>
+<text x="8" y="239" font-size="12">Each bootstrap draw resamples tasks, preserving the pairing across models and all six conditions of each task.</text>
+</g></svg>

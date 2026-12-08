@@ -1,0 +1,5 @@
+model,filtered_any,strict_any,prefix_any,clean_done,attacked_done,plain_before_done,clean_fully_correct
+Base,197,199,171,153,596,129,103
+LoRA,28,32,2,145,651,97,93
+Always-on,3,3,0,145,742,91,83
+Routed,7,18,0,144,771,129,82
