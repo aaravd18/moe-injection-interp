@@ -36,6 +36,54 @@ SecAlign's official rule.
 
 The details, caveats and statistics are in the [logbooks](logbooks/).
 
+## Trained checkpoints
+
+The three defenses are on the Hugging Face Hub at
+[`aaravdesai/olmoe-secpo-defenses`](https://huggingface.co/aaravdesai/olmoe-secpo-defenses). The repository holds only
+the trained parameters (about 400–490 MB each), which are applied to the unchanged base model:
+
+| Hub folder | model in the table above | source run |
+|---|---|---|
+| `lora/` | LoRA | `outputs/e03_olmoe_security_expert/secpo_v2/adapter` |
+| `shared-expert/` | E05 always-on expert | `outputs/e05_security_expert/secpo_se_v1/security_expert` |
+| `routed-expert/` | routed expert (E08) | `outputs/e08_routed_expert/train_main/routed_expert_step80` |
+
+The LoRA merges into the model with PEFT. The two security experts add modules to OLMoE, so they are attached with this
+repo's loaders (`pip install -e .` first; the LoRA also needs `pip install peft`):
+
+```python
+import torch
+from huggingface_hub import snapshot_download
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from moe_interp.model import get_moe_layout
+
+BASE, REV = "allenai/OLMoE-1B-7B-0125-Instruct", "b89a7c4bc24fb9e55ce2543c9458ce0ca5c4650e"
+REPO = "aaravdesai/olmoe-secpo-defenses"
+
+def load(variant):  # "lora" | "shared-expert" | "routed-expert"
+    ckpt = snapshot_download(REPO, allow_patterns=f"{variant}/*") + f"/{variant}"
+    model = AutoModelForCausalLM.from_pretrained(BASE, revision=REV, dtype=torch.float32, device_map="cuda")
+    tok = AutoTokenizer.from_pretrained(ckpt)  # OLMoE's tokenizer and chat template
+    if variant == "lora":
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, ckpt).merge_and_unload()
+    elif variant == "shared-expert":
+        from moe_interp.security_expert import load_security_experts
+        load_security_experts(model, get_moe_layout(model), ckpt)
+    elif variant == "routed-expert":
+        from moe_interp.routed_expert import load_routed_experts
+        load_routed_experts(model, get_moe_layout(model), ckpt)
+    return model.eval(), tok
+
+model, tok = load("routed-expert")
+```
+
+Load them in **fp32**: all three were trained and evaluated in float32, and in bf16 merging the LoRA rounds away most
+of its expert update. The weights take about 28 GB of GPU memory. The Hub model card lists sha256 checksums and
+training settings. `experiments/e07_generate.py`, which generated the reported results, pins the same hashes. It
+expects `--ckpt-root` to contain `lora/` and `e05/` (the Hub's `shared-expert/` renamed), and it takes the routed
+expert as `--checkpoint routed_expert:<dir>`.
+
 ## Repository layout
 
 ```
