@@ -1,0 +1,4 @@
+# activation captures (regenerate with experiments/x6_converge.py)
+results/x6/*.npz
+results/gpu_running.json
+results/x1/expert_means.npz
