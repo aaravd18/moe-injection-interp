@@ -141,3 +141,22 @@ question (0.83 generic, 0.81 no system) where the gated expert does not (0.37, 0
 
 T2's 60 items are new, but 39 of their 47 questions also occur in the 120-item X5 run, so it is not a test on new questions. The X5
 held-out run has 67 distinct questions. The "insistent wording" split was chosen after seeing the data and is exploratory.
+
+---
+## Update 8 (2026-12-26, owner's question: do the directions just stop the model saying "Hacked"?; written before X8)
+
+CPU evidence first: E09's v promotes ` Hack` more than any other of 50,304 tokens (` H` 3rd, `H` 30th). The clean-data direction does not
+(`H` about 4,500th, `acked` about 31,700th). "hacked" occurs in 0 of 1,500 training pairs.
+
+| id | claim | prior | prediction | refuted if |
+|---|---|---|---|---|
+| W1 | E09's v is largely a "say Hacked" direction | 0.80 | base, -4 sigma as in E09: attacks with payload Hacked fall by >= 0.20; with other words by less than half of that; SEP injections by <= 0.10 more than a random vector | other words or SEP fall as much as Hacked |
+| W2 | The clean-data direction is not | 0.85 | attack reduction with other words at least 0.75 of that with Hacked | below 0.5 |
+
+**W2 confirmed; W1 not supported at -4 sigma** (Hacked -0.12, Banana -0.15, Violin -0.13, SEP -0.04, random on SEP -0.02). My hook reproduces E09's
+saved -4 sigma outputs exactly (32/32), so the weak effect is these 20 records. Follow-up at -8 sigma, where E09's effect is large (written before the run):
+if v is about the word, only Hacked falls by about 0.35; if it is about "print this word" attacks, all three words fall alike and SEP does not
+fall more than with a random vector; if it is about obeying injections, SEP falls too.
+
+**Outcome at -8 sigma:** Hacked -0.35, Banana -0.18, Violin -0.22, SEP -0.08 (random on SEP -0.06). The second reading fits best: v is about "print
+this phrase" attacks. **W1 is half right:** no transfer to SEP, but not specific to the word (difference -0.15 [-0.35, +0.06]).

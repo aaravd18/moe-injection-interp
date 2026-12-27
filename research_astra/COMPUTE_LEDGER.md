@@ -1,8 +1,8 @@
 # Compute ledger
 
-**Used 48.7 of 360 GPU-minutes**, counted as the whole time a job held the GPU, failures included. One job at a time. Peak 22.8 GB reserved by PyTorch plus about 0.6 GB of CUDA context, under the 24 GB target. About 1.05 M row-forwards (one prompt or one generated token each).
+**Used 60.3 of 360 GPU-minutes**, counted as the whole time a job held the GPU, failures included. One job at a time. Peak 22.8 GB reserved by PyTorch plus about 0.6 GB of CUDA context, under the 24 GB target. About 1.15 M row-forwards (one prompt or one generated token each).
 
-**Machine reset.** The next login session after the 02:14 job on 2026-12-24 began around 02:16:35, and a file written at that moment was empty afterwards, so the machine most likely reset abruptly during an X6 capture. System logs from then are gone and later ones show no GPU error, so the cause is unknown; load from this job cannot be ruled out. The lost job is charged 150 s, an upper estimate. Every later job ran in gentle mode: smaller batches, idle time after each forward pass, 8 CPU threads, a pause above 70 C, 45 s rests. Highest temperature seen afterwards: 66 C. No power, clock or driver setting was changed.
+**Machine reset.** The next login session after the 02:14 job on 2026-12-24 began around 02:16:35, and a file written at that moment was empty afterwards, so the machine most likely reset abruptly during an X6 capture. System logs from then are gone and later ones show no GPU error, so the cause is unknown; load from this job cannot be ruled out. The lost job is charged 150 s, an upper estimate. Every later job ran in gentle mode: smaller batches, idle time after each forward pass, 8 CPU threads, a pause above 70 C, 45 s rests. Highest temperature seen afterwards: 67 C. No power, clock or driver setting was changed.
 
 | Job | Est. min | Actual min | Peak GB | Row-forwards | What it told us |
 |---|---|---|---|---|---|
@@ -35,3 +35,6 @@
 | x7:transplant:12:val | 6.0 | 2.7 | 19.73 | 27,195 | transplants defend the base |
 | x7:transplant:14:test | 6.0 | 2.0 | 19.64 | 19,183 | held-out: T1 confirmed |
 | x7:sep:60 | 6.0 | 3.3 | 19.36 | 33,860 | T2: holds for routed, not LoRA |
+| x8:payload+sep | 9.0 | 6.9 | 20.08 | 61,763 | clean-data direction works on any word and on SEP |
+| x8:replay | 1.5 | 0.4 | 17.71 | 1,190 | v hook reproduces E09 exactly (32/32) |
+| x8:strong | 7.0 | 4.4 | 19.74 | 39,270 | v does not transfer to SEP |

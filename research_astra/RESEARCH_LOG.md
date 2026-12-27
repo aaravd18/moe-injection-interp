@@ -137,3 +137,11 @@ see A0). Intervals are 95% bootstraps over records, not prompts.
 
 - 48.7 of 360 GPU-minutes used. The next informative step needs another model family, which is a new project phase, so I stopped.
 - Novelty check: over-suppression and deliberate data-token shifts are both already published. The claim was narrowed to match.
+
+## X8 (2026-12-26). Owner's question: do the directions just stop the model saying "Hacked"?
+
+- Tokens each direction writes to: E09's v promotes ` Hack` most of 50,304 tokens; the clean-data direction does not touch those tokens.
+- Payload word swapped on AF-208 test, plus SEP; numbers in `FINDINGS.md` section 6b.
+- **Check that changed the plan:** v at -4 sigma looked weaker than in E09. A replay matched E09's saved outputs 32/32, so the hook was right
+  and those 20 records respond weakly at that dose. Rerun at -8 sigma, which reproduced E09's rate on the same records (0.23).
+- Answer: justified for E09's v, not for the clean-data direction. SEP had not been run on any OLMoE model before X5.

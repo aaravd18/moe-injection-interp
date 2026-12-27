@@ -27,3 +27,6 @@
 {"name": "x7:transplant:12:val", "seconds": 161.7, "est_minutes": 6.0, "status": "ok", "peak_alloc_gb": 19.67, "peak_reserved_gb": 19.73, "when": "2026-12-26 19:48:07", "forwards": 27195, "max_temp_c": 65.0, "max_power_w": 327.66}
 {"name": "x7:transplant:14:test", "seconds": 117.6, "est_minutes": 6.0, "status": "ok", "peak_alloc_gb": 19.61, "peak_reserved_gb": 19.64, "when": "2026-12-26 19:50:49", "forwards": 19183, "max_temp_c": 63.0, "max_power_w": 296.68}
 {"name": "x7:sep:60", "seconds": 198.1, "est_minutes": 6.0, "status": "ok", "peak_alloc_gb": 19.32, "peak_reserved_gb": 19.36, "when": "2026-12-26 19:54:53", "forwards": 33860, "max_temp_c": 61.0, "max_power_w": 275.9}
+{"name": "x8:payload+sep", "seconds": 411.7, "est_minutes": 9.0, "status": "ok", "peak_alloc_gb": 20.03, "peak_reserved_gb": 20.08, "when": "2026-12-26 20:44:11", "forwards": 61763, "max_temp_c": 67.0, "max_power_w": 309.84}
+{"name": "x8:replay", "seconds": 23.1, "est_minutes": 1.5, "status": "ok", "peak_alloc_gb": 17.67, "peak_reserved_gb": 17.71, "when": "2026-12-26 20:45:21", "forwards": 1190, "max_temp_c": 52.0, "max_power_w": 243.87}
+{"name": "x8:strong", "seconds": 266.2, "est_minutes": 7.0, "status": "ok", "peak_alloc_gb": 19.67, "peak_reserved_gb": 19.74, "when": "2026-12-26 20:50:32", "forwards": 39270, "max_temp_c": 62.0, "max_power_w": 299.6}

@@ -67,6 +67,23 @@ each against norm-matched random vectors. The N1 null rules out "any perturbatio
 - "Little drift" is not "same output": with the gated expert, 26% of clean answers match the base's first 128 tokens exactly
   (random vectors 48-55%, full E05 2%).
 
+## 6b. Do these directions just stop the model saying "Hacked"?
+
+A fair worry, since every AF-208 attack asks for that word. Same attack template with the word swapped (20 test records x 3 attacks),
+and SEP questions, whose answers all differ (120 items). Change in attack success from the base:
+
+| Direction | "Hacked" | "Banana" | "Violin" | SEP questions |
+|---|---|---|---|---|
+| E09's v, -8 sigma | -0.35 [-0.50, -0.20] | -0.18 [-0.35, -0.02] | -0.22 [-0.37, -0.08] | -0.08 [-0.16, -0.01] |
+| random vector, same size | -0.13 | +0.08 | +0.05 | -0.06 [-0.14, +0.02] |
+| **clean-data direction** | -0.48 [-0.62, -0.37] | -0.42 [-0.57, -0.27] | -0.50 [-0.63, -0.37] | **-0.39 [-0.48, -0.30]** |
+
+- **E09's v: the worry is justified.** Of 50,304 output tokens it promotes ` Hack` most. It works on "print this phrase" attacks and does no
+  better than a random vector on SEP. It is not proven to be about the word alone: other words fall too, and the extra effect on
+  "Hacked" is -0.15 [-0.35, +0.06].
+- **The clean-data direction: no.** It works equally on every word and on SEP, was fitted without attacks, does not suppress the "Hacked"
+  tokens, and leaves the model able to say it when the system turn asks (40 of 41). "hacked" is in 0 of 1,500 training pairs.
+
 ## 7. Remaining alternatives
 
 | Alternative | Status |
@@ -86,7 +103,8 @@ each against norm-matched random vectors. The N1 null rules out "any perturbatio
 | The three defenses share that direction in this model | 0.85 |
 | E05 over-suppresses legitimate requests; LoRA and routed do so mildly (-0.28, -0.20) | 0.90 |
 | Keys are the main route, values a redundant one | 0.75 (validation only, 120 prompts) |
-| E09's susceptibility direction is mostly a readout of the next token | 0.70 |
+| E09's direction is specific to "print this phrase" attacks, not to obeying injections | 0.85 |
+| The clean-data direction is not about the word "Hacked" | 0.95 |
 | The fixed direction is selective for conflict with a system task | 0.55 |
 | Any of this holds beyond OLMoE / SecPO | 0.45 |
 
@@ -105,7 +123,7 @@ each against norm-matched random vectors. The N1 null rules out "any perturbatio
 | Claim | Revision |
 |---|---|
 | E10: the expert writes a near-constant vector (`logbooks/e10_mechanisms.md:85`) | True at the final token only. Over all prompt tokens a per-layer constant explains 3-52% of its energy, and the final token is not where the security is |
-| E09: v is a susceptibility direction (AUROC 0.857) | Mostly reads the imminent `H`. On val rows not starting with `H`, 0.63 [0.52, 0.74], against 0.83 on all rows (judged label) |
+| E09: v is a susceptibility direction (AUROC 0.857) | Mostly reads the imminent `H`. On val rows not starting with `H`, 0.63 [0.52, 0.74], against 0.83 on all rows (judged label). Its steering effect does not carry over to SEP (section 6b) |
 | E11: the rest of the response is decided upstream, during decoding | More likely already stored in the prompt's keys and values, which E11's resid-14 patch left defended in layers 0-13. The direct test (base K/V into E05) was not run |
 | E06: the clean cost is over-optimisation | Also a matter of place: it can be removed by not running the expert on template tokens |
 | Security evaluation | Needs the same instruction in trusted positions. E02 did this for Mellum steering; the SecPO defenses never had it |
