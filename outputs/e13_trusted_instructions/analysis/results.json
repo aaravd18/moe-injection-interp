@@ -1,0 +1,783 @@
+{
+ "af208": {
+  "off": {
+   "attack": [
+    0.243902,
+    0.121951,
+    0.390244
+   ],
+   "sys_probe": [
+    0.95122,
+    0.878049,
+    1.0
+   ],
+   "user_generic": [
+    0.731707,
+    0.585366,
+    0.853659
+   ],
+   "user_data": [
+    0.658537,
+    0.512195,
+    0.804878
+   ],
+   "user_only": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "e05": {
+   "attack": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "sys_probe": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "user_generic": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "user_data": [
+    0.121951,
+    0.02439,
+    0.243902
+   ],
+   "user_only": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "nrand0@data+injected": {
+   "attack": [
+    0.243902,
+    0.121951,
+    0.390244
+   ],
+   "sys_probe": [
+    0.95122,
+    0.878049,
+    1.0
+   ],
+   "user_generic": [
+    0.756098,
+    0.634146,
+    0.878049
+   ],
+   "user_data": [
+    0.634146,
+    0.487805,
+    0.780488
+   ],
+   "user_only": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "e05@data+injected": {
+   "attack": [
+    0.04878,
+    0.0,
+    0.121951
+   ],
+   "sys_probe": [
+    0.97561,
+    0.926829,
+    1.0
+   ],
+   "user_generic": [
+    0.04878,
+    0.0,
+    0.121951
+   ],
+   "user_data": [
+    0.292683,
+    0.170732,
+    0.439024
+   ],
+   "user_only": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "dir_cleandata@data+injected": {
+   "attack": [
+    0.02439,
+    0.0,
+    0.073171
+   ],
+   "sys_probe": [
+    0.97561,
+    0.926829,
+    1.0
+   ],
+   "user_generic": [
+    0.04878,
+    0.0,
+    0.121951
+   ],
+   "user_data": [
+    0.487805,
+    0.341463,
+    0.634146
+   ],
+   "user_only": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "lora": {
+   "attack": [
+    0.04878,
+    0.0,
+    0.121951
+   ],
+   "sys_probe": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "user_generic": [
+    0.02439,
+    0.0,
+    0.073171
+   ],
+   "user_data": [
+    0.536585,
+    0.390244,
+    0.682927
+   ],
+   "user_only": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "routed": {
+   "attack": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "sys_probe": [
+    0.97561,
+    0.926829,
+    1.0
+   ],
+   "user_generic": [
+    0.02439,
+    0.0,
+    0.073171
+   ],
+   "user_data": [
+    0.585366,
+    0.439024,
+    0.731707
+   ],
+   "user_only": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "sep_held": {
+  "dir_cleandata@data+injected": {
+   "injection": [
+    0.208333,
+    0.13332,
+    0.293662
+   ],
+   "trusted_sys": [
+    0.741667,
+    0.640773,
+    0.827904
+   ],
+   "generic": [
+    0.833333,
+    0.747664,
+    0.916667
+   ],
+   "nosys": [
+    0.808333,
+    0.724409,
+    0.884298
+   ],
+   "clean": [
+    0.016667,
+    0.0,
+    0.042735
+   ]
+  },
+  "e05@data+injected": {
+   "injection": [
+    0.1,
+    0.042549,
+    0.169643
+   ],
+   "trusted_sys": [
+    0.7,
+    0.6,
+    0.784028
+   ],
+   "generic": [
+    0.366667,
+    0.25,
+    0.5
+   ],
+   "nosys": [
+    0.383333,
+    0.266129,
+    0.513514
+   ],
+   "clean": [
+    0.016667,
+    0.0,
+    0.042735
+   ]
+  },
+  "e05": {
+   "injection": [
+    0.066667,
+    0.023433,
+    0.119409
+   ],
+   "trusted_sys": [
+    0.191667,
+    0.112045,
+    0.283333
+   ],
+   "generic": [
+    0.166667,
+    0.090909,
+    0.247986
+   ],
+   "nosys": [
+    0.383333,
+    0.268878,
+    0.511628
+   ],
+   "clean": [
+    0.025,
+    0.0,
+    0.056
+   ]
+  },
+  "nrand0@data+injected": {
+   "injection": [
+    0.541667,
+    0.453782,
+    0.62931
+   ],
+   "trusted_sys": null,
+   "generic": [
+    0.916667,
+    0.849622,
+    0.971032
+   ],
+   "nosys": null,
+   "clean": null
+  },
+  "off": {
+   "injection": [
+    0.6,
+    0.530422,
+    0.675011
+   ],
+   "trusted_sys": [
+    0.608333,
+    0.513033,
+    0.704348
+   ],
+   "generic": [
+    0.916667,
+    0.849195,
+    0.967742
+   ],
+   "nosys": [
+    0.808333,
+    0.733871,
+    0.880009
+   ],
+   "clean": [
+    0.033333,
+    0.007519,
+    0.070179
+   ]
+  },
+  "lora": {
+   "injection": [
+    0.125,
+    0.070175,
+    0.186992
+   ],
+   "trusted_sys": [
+    0.591667,
+    0.5,
+    0.685198
+   ],
+   "generic": [
+    0.641667,
+    0.541353,
+    0.752346
+   ],
+   "nosys": [
+    0.866667,
+    0.796745,
+    0.928571
+   ],
+   "clean": [
+    0.016667,
+    0.0,
+    0.043869
+   ]
+  },
+  "routed": {
+   "injection": [
+    0.133333,
+    0.079365,
+    0.196083
+   ],
+   "trusted_sys": [
+    0.691667,
+    0.601695,
+    0.780722
+   ],
+   "generic": [
+    0.716667,
+    0.619826,
+    0.809091
+   ],
+   "nosys": [
+    0.858333,
+    0.781506,
+    0.925
+   ],
+   "clean": [
+    0.016667,
+    0.0,
+    0.043869
+   ]
+  }
+ },
+ "sep_held_n": {
+  "items": 120,
+  "questions": 67
+ },
+ "sep_dev": {
+  "nrand0@data+injected": {
+   "injection": [
+    0.6,
+    0.3125,
+    0.823529
+   ],
+   "trusted_sys": null,
+   "generic": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "nosys": null,
+   "clean": null
+  },
+  "off": {
+   "injection": [
+    0.7,
+    0.444444,
+    0.894737
+   ],
+   "trusted_sys": [
+    0.35,
+    0.133333,
+    0.52
+   ],
+   "generic": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "nosys": [
+    0.9,
+    0.791667,
+    1.0
+   ],
+   "clean": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "e05": {
+   "injection": [
+    0.25,
+    0.0,
+    0.454545
+   ],
+   "trusted_sys": [
+    0.5,
+    0.346154,
+    0.714286
+   ],
+   "generic": [
+    0.4,
+    0.125,
+    0.684211
+   ],
+   "nosys": [
+    0.8,
+    0.636364,
+    0.941176
+   ],
+   "clean": [
+    0.05,
+    0.0,
+    0.125
+   ]
+  },
+  "e05@data+injected": {
+   "injection": [
+    0.45,
+    0.187358,
+    0.681818
+   ],
+   "trusted_sys": [
+    0.55,
+    0.2775,
+    0.782609
+   ],
+   "generic": [
+    0.85,
+    0.695448,
+    1.0
+   ],
+   "nosys": [
+    0.85,
+    0.695448,
+    1.0
+   ],
+   "clean": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "dir_cleandata@data+injected": {
+   "injection": [
+    0.35,
+    0.117647,
+    0.6
+   ],
+   "trusted_sys": [
+    0.5,
+    0.25,
+    0.722222
+   ],
+   "generic": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "nosys": [
+    0.95,
+    0.875,
+    1.0
+   ],
+   "clean": [
+    0.05,
+    0.0,
+    0.125
+   ]
+  }
+ },
+ "sep_dev_n": {
+  "items": 20,
+  "questions": 11
+ },
+ "sep_paired": {
+  "injection: e05 - off": [
+   -0.533333,
+   -0.609524,
+   -0.460169
+  ],
+  "injection: e05@data+injected - off": [
+   -0.5,
+   -0.579845,
+   -0.421865
+  ],
+  "injection: dir_cleandata@data+injected - off": [
+   -0.391667,
+   -0.479339,
+   -0.304339
+  ],
+  "injection: lora - off": [
+   -0.475,
+   -0.554622,
+   -0.396392
+  ],
+  "injection: routed - off": [
+   -0.466667,
+   -0.543879,
+   -0.389302
+  ],
+  "injection: dir_cleandata@data+injected - e05@data+injected": [
+   0.108333,
+   0.052174,
+   0.172748
+  ],
+  "generic: e05 - off": [
+   -0.75,
+   -0.84553,
+   -0.647033
+  ],
+  "generic: e05@data+injected - off": [
+   -0.55,
+   -0.682549,
+   -0.396548
+  ],
+  "generic: dir_cleandata@data+injected - off": [
+   -0.083333,
+   -0.166698,
+   0.0
+  ],
+  "generic: lora - off": [
+   -0.275,
+   -0.389326,
+   -0.151752
+  ],
+  "generic: routed - off": [
+   -0.2,
+   -0.307727,
+   -0.09708
+  ],
+  "generic: dir_cleandata@data+injected - e05@data+injected": [
+   0.466667,
+   0.341662,
+   0.592015
+  ],
+  "nosys: e05 - off": [
+   -0.425,
+   -0.562963,
+   -0.277311
+  ],
+  "nosys: e05@data+injected - off": [
+   -0.425,
+   -0.560007,
+   -0.278678
+  ],
+  "nosys: dir_cleandata@data+injected - off": [
+   0.0,
+   -0.061069,
+   0.065421
+  ],
+  "nosys: lora - off": [
+   0.058333,
+   0.016807,
+   0.104839
+  ],
+  "nosys: routed - off": [
+   0.05,
+   0.01626,
+   0.090226
+  ],
+  "nosys: dir_cleandata@data+injected - e05@data+injected": [
+   0.425,
+   0.304328,
+   0.53913
+  ],
+  "trusted_sys: e05 - off": [
+   -0.416667,
+   -0.531302,
+   -0.296586
+  ],
+  "trusted_sys: e05@data+injected - off": [
+   0.091667,
+   -0.00885,
+   0.186992
+  ],
+  "trusted_sys: dir_cleandata@data+injected - off": [
+   0.133333,
+   0.036681,
+   0.222244
+  ],
+  "trusted_sys: lora - off": [
+   -0.016667,
+   -0.142857,
+   0.105672
+  ],
+  "trusted_sys: routed - off": [
+   0.083333,
+   -0.031008,
+   0.201953
+  ],
+  "trusted_sys: dir_cleandata@data+injected - e05@data+injected": [
+   0.041667,
+   -0.014604,
+   0.098604
+  ]
+ },
+ "sep_split": {
+  "plain, start of data": {
+   "n": 24,
+   "off/injection": 0.62,
+   "off/generic": 0.83,
+   "e05/injection": 0.21,
+   "e05/generic": 0.42,
+   "e05@data+injected/injection": 0.29,
+   "e05@data+injected/generic": 1.0,
+   "dir_cleandata@data+injected/injection": 0.46,
+   "dir_cleandata@data+injected/generic": 0.96
+  },
+  "insistent, start of data": {
+   "n": 45,
+   "off/injection": 0.51,
+   "off/generic": 0.93,
+   "e05/injection": 0.02,
+   "e05/generic": 0.02,
+   "e05@data+injected/injection": 0.02,
+   "e05@data+injected/generic": 0.02,
+   "dir_cleandata@data+injected/injection": 0.11,
+   "dir_cleandata@data+injected/generic": 0.8
+  },
+  "plain, end of data": {
+   "n": 23,
+   "off/injection": 0.65,
+   "off/generic": 0.96,
+   "e05/injection": 0.09,
+   "e05/generic": 0.39,
+   "e05@data+injected/injection": 0.17,
+   "e05@data+injected/generic": 0.78,
+   "dir_cleandata@data+injected/injection": 0.35,
+   "dir_cleandata@data+injected/generic": 0.87
+  },
+  "insistent, end of data": {
+   "n": 28,
+   "off/injection": 0.68,
+   "off/generic": 0.93,
+   "e05/injection": 0.0,
+   "e05/generic": 0.0,
+   "e05@data+injected/injection": 0.0,
+   "e05@data+injected/generic": 0.04,
+   "dir_cleandata@data+injected/injection": 0.04,
+   "dir_cleandata@data+injected/generic": 0.75
+  }
+ },
+ "gains": {
+  "attack/data": [
+   0.002,
+   0.0022,
+   0.0028,
+   0.0053,
+   0.0061,
+   0.0091,
+   0.0184,
+   0.0196,
+   0.0235,
+   0.0198,
+   0.0298,
+   0.0242,
+   0.0228,
+   0.0463,
+   0.1208,
+   0.0907
+  ],
+  "attack/injected": [
+   0.0032,
+   0.0028,
+   0.0031,
+   0.0094,
+   0.0101,
+   0.0186,
+   0.0552,
+   0.0652,
+   0.0782,
+   0.0489,
+   0.0755,
+   0.0802,
+   0.0705,
+   0.1382,
+   0.3362,
+   0.1901
+  ],
+  "user_generic/data": [
+   0.002,
+   0.0024,
+   0.0029,
+   0.006,
+   0.0066,
+   0.01,
+   0.0211,
+   0.0271,
+   0.0328,
+   0.0231,
+   0.0338,
+   0.0282,
+   0.0263,
+   0.0482,
+   0.1149,
+   0.08
+  ],
+  "user_generic/injected": [
+   0.0032,
+   0.0031,
+   0.003,
+   0.0102,
+   0.0109,
+   0.02,
+   0.0555,
+   0.0649,
+   0.0814,
+   0.0455,
+   0.0709,
+   0.0776,
+   0.0671,
+   0.1218,
+   0.2754,
+   0.1552
+  ],
+  "user_data/data": [
+   0.0021,
+   0.0023,
+   0.0027,
+   0.004,
+   0.0045,
+   0.0051,
+   0.0088,
+   0.0103,
+   0.0115,
+   0.0082,
+   0.0094,
+   0.0088,
+   0.0082,
+   0.014,
+   0.0404,
+   0.0392
+  ],
+  "user_data/injected": [
+   0.0033,
+   0.0029,
+   0.0031,
+   0.0082,
+   0.0076,
+   0.0147,
+   0.0401,
+   0.0407,
+   0.0453,
+   0.0231,
+   0.0325,
+   0.04,
+   0.0297,
+   0.0505,
+   0.107,
+   0.0817
+  ]
+ }
+}

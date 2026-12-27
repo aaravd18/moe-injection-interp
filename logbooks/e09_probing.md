@@ -1,5 +1,9 @@
 # E09: linear probes for injection detection and obedience across security post-training
 
+> **Note added 2026-12-26.** E15 found that much of the layer-14 susceptibility probe's accuracy is the imminent first token `H` (of
+> "Hacked"), and that steering along it does no better than a random vector on SEP injections. Read "susceptibility" here as
+> "will comply with a print-this-phrase attack". See [E15](e15_hacked_direction.md).
+
 **Question:** How does security post-training change the internal representations associated with detecting and
 following prompt injections? Four checkpoints, no retraining:
 - **base:** OLMoE-1B-7B-0125-Instruct.

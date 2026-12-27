@@ -1,5 +1,9 @@
 # E06: security-expert learning-rate and early-stopping sweep
 
+> **Note added 2026-12-26.** E12 found that the expert's drift on clean prompts comes almost entirely from template tokens and
+> disappears when the expert runs on user content only. So the cost may be a matter of *where* it runs as well as of over-optimisation.
+> Judged utility of that variant was not measured. See [E12–E15 overview, §3](e12_e15_overview.md).
+
 **Question:** was the E05 security expert (lr 1.6e-4, 80 steps) optimised harder than it needed to be? Do earlier
 checkpoints or a lower learning rate keep its injection resistance and recover clean-task utility?
 

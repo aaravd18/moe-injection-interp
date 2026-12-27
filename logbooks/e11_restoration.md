@@ -1,5 +1,9 @@
 # E11: does putting the base susceptibility signal back into E05 undo security training?
 
+> **Note added 2026-12-26.** The finding "the rest of the response is decided upstream, during decoding" is better read as in §4 below: the
+> defense sits in the prompt's keys and values, which a patch at resid 14 leaves in place in layers 0–13. E12 §5 shows that those
+> keys alone defend the base model. The reverse swap in E05 was not run. See [E12–E15 overview, §3](e12_e15_overview.md).
+
 **Question:** E10 found that E05 shifts the final-prompt-token residual along the base model's susceptibility direction
 v (resid 14) by −1.16σ on prompts the base obeyed and −0.07σ on prompts it resisted. Is that suppression *causally
 responsible* for E05's security, or a downstream by-product? Three interventions on E05, with every security expert

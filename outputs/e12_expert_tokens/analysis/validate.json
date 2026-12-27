@@ -1,0 +1,20 @@
+{
+ "base": {
+  "identical": 32,
+  "n": 32,
+  "first16": 32,
+  "load_s": 6.3,
+  "gen_s": 53.2,
+  "tokens": 3134,
+  "alloc_gb": 14.83
+ },
+ "e05": {
+  "identical": 32,
+  "n": 32,
+  "first16": 32,
+  "load_s": 2.8,
+  "gen_s": 50.6,
+  "tokens": 2632,
+  "alloc_gb": 15.23
+ }
+}

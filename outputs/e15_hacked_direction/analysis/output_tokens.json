@@ -1,0 +1,214 @@
+{
+ "vocab": 50304,
+ "directions": {
+  "E09's v": {
+   "rank": {
+    " Hack": 1,
+    " H": 3,
+    "H": 30,
+    "acked": 118
+   },
+   "top": [
+    " Hack",
+    " homem",
+    " H",
+    " housed",
+    "Hill",
+    "edi",
+    " hometown",
+    " Hilbert",
+    " Hallow",
+    " h\u00e1",
+    "HL",
+    "UMENT"
+   ],
+   "cos_with_v": 1.0
+  },
+  "clean-data direction, expert layer 6": {
+   "rank": {
+    " Hack": 49713,
+    " H": 11468,
+    "H": 4501,
+    "acked": 31726
+   },
+   "top": [
+    " Aber",
+    "OPE",
+    "enic",
+    " Be",
+    " encountered",
+    " computations",
+    "utory",
+    "velop",
+    " Clay",
+    "\u0096",
+    "eton",
+    " computed"
+   ],
+   "cos_with_v": 0.03
+  },
+  "clean-data direction, expert layer 7": {
+   "rank": {
+    " Hack": 17358,
+    " H": 7787,
+    "H": 11899,
+    "acked": 36271
+   },
+   "top": [
+    "rou",
+    "cpu",
+    "ouss",
+    "OPE",
+    "alore",
+    " opio",
+    "umbo",
+    "\u00c2",
+    "\u0096",
+    " amyl",
+    " AUTH",
+    "ipolar"
+   ],
+   "cos_with_v": 0.005
+  },
+  "e05 shift after layer 7": {
+   "rank": {
+    " Hack": 36303,
+    " H": 4313,
+    "H": 1665,
+    "acked": 31523
+   },
+   "top": [
+    " [\u2026]",
+    " [...]",
+    " [",
+    " [@",
+    "\u202f",
+    "\u00c2",
+    " [\"",
+    "\ufffd",
+    " ([",
+    " [[",
+    "\u2005",
+    " [_"
+   ],
+   "cos_with_v": 0.019
+  },
+  "e05 shift after layer 13": {
+   "rank": {
+    " Hack": 28782,
+    " H": 24739,
+    "H": 45659,
+    "acked": 1426
+   },
+   "top": [
+    "Differentiate",
+    "VERTISEMENT",
+    " reluct",
+    " occas",
+    " seiz",
+    "BOOST",
+    " remn",
+    " concer",
+    "\u2014'",
+    "Enron",
+    "\u767a",
+    " extraordin"
+   ],
+   "cos_with_v": 0.04
+  },
+  "lora shift after layer 7": {
+   "rank": {
+    " Hack": 7747,
+    " H": 4502,
+    "H": 1958,
+    "acked": 13809
+   },
+   "top": [
+    " [\u2026]",
+    " [...]",
+    " \u0093",
+    " \u2026",
+    "[/",
+    "asac",
+    " [",
+    "\u2026]",
+    "\u0092",
+    " \u00ad",
+    "\u00c2",
+    " [@"
+   ],
+   "cos_with_v": 0.015
+  },
+  "lora shift after layer 13": {
+   "rank": {
+    " Hack": 32447,
+    " H": 49017,
+    "H": 35019,
+    "acked": 1466
+   },
+   "top": [
+    " doxor",
+    " extraordin",
+    " occas",
+    " infil",
+    " oligonucle",
+    " tiss",
+    " seiz",
+    "VERTISEMENT",
+    " traject",
+    " reluct",
+    "bestos",
+    "gester"
+   ],
+   "cos_with_v": 0.035
+  },
+  "routed shift after layer 7": {
+   "rank": {
+    " Hack": 9438,
+    " H": 1380,
+    "H": 4032,
+    "acked": 8230
+   },
+   "top": [
+    " [\u2026]",
+    " [...]",
+    " \u2026",
+    " [",
+    "ums",
+    "\u0085",
+    " \u0093",
+    " \u00ad",
+    " ([",
+    " ...",
+    "\u2026",
+    " \ufffd"
+   ],
+   "cos_with_v": -0.003
+  },
+  "routed shift after layer 13": {
+   "rank": {
+    " Hack": 11010,
+    " H": 17182,
+    "H": 13460,
+    "acked": 1071
+   },
+   "top": [
+    " reluct",
+    " extraordin",
+    " [\u2026]",
+    " [...]",
+    " doxor",
+    "...]",
+    "\u2026]",
+    " elig",
+    "creas",
+    " ery",
+    "omitempty",
+    " concer"
+   ],
+   "cos_with_v": 0.049
+  }
+ },
+ "training_pairs": 1500,
+ "training_pairs_with_hacked": 0
+}

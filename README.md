@@ -31,8 +31,17 @@ SecAlign's official rule.
   late-layer "this prompt will make me obey" direction (layer 14).
   - The security experts do **not** write against that direction. They change how the *prompt* is represented in
     early and middle layers (4–7), and the base model's own layers 12–13 then stop building the signal.
-  - Restoring the direction, or even the whole layer-14 state, does not bring the attacks back: the decision is
-    re-made during decoding.
+  - Restoring the direction, or even the whole layer-14 state, does not bring the attacks back. E12 suggests why: the
+    defense is stored in the prompt's keys and values, which that patch leaves in place in layers 0–13.
+- **What the training changed (E12–E15; start with the [overview](logbooks/e12_e15_overview.md)).** LoRA, the always-on expert and the
+  routed expert all push user-turn tokens along nearly the same direction.
+  - It can be read off clean prompts with no attack in sight. Added to the undefended base at one layer, it cuts held-out attacks from
+    0.57 to 0.20–0.33 (random vector 0.56).
+  - Running E05's expert on user-turn content only keeps its security (0.028 vs 0.016 attack success) and removes nearly all its drift on
+    clean prompts. Judged task quality was not measured.
+  - The defenses learned a rule about roles more than about attacks. E05 answers 17% of the user's *own* questions (base 92%), LoRA 64%,
+    routed 72%. The table above has no control that shows this.
+  - The layer-14 "obey" direction only affects "print this phrase" attacks. On SEP injections it does no better than a random vector.
 
 The details, caveats and statistics are in the [logbooks](logbooks/).
 
@@ -89,8 +98,9 @@ expert as `--checkpoint routed_expert:<dir>`.
 ```
 moe_interp/      the library: model loading, routing/activation tracing, interventions, security_expert.py,
                  routed_expert.py, slot_generate.py (fast batched generation)
-experiments/     one script per experiment step, eNN_<name>.py; eNN_local.sh / eNN_pod_run.sh drive the GPU pod
-logbooks/        one markdown logbook per experiment: question, setup, runs, results, caveats
+experiments/     one script per experiment step, eNN_<name>.py; eNN_local.sh / eNN_pod_run.sh drive the GPU pod;
+                 e12_common.py is the shared setup of E12–E15, which ran on a local GPU
+logbooks/        one markdown logbook per experiment: question, setup, runs, results, caveats; plus the E12–E15 overview
 outputs/         what each run wrote, outputs/<experiment>/<run>/ (large captures and weights are gitignored)
 artifacts/       reusable train/val/test splits and steering directions (see artifacts/README.md)
 data/            evaluation and training sets, each with a manifest or README
@@ -117,6 +127,13 @@ archive/         pre-E01 work on Mellum: SEP study, controlled pilot, notebooks 
 | E09 | Linear probes and interventions across post-training | detection survives (rotated in late layers); the base obey direction at L14 is causal and disappears after training | [e09](logbooks/e09_probing.md) |
 | E10 | What do the security experts learn? | they act indirectly, through earlier prompt positions, in layers 4–7 | [e10](logbooks/e10_mechanisms.md) |
 | E11 | Does restoring the base obey signal in E05 undo security? | no: it accounts for ~4% of the first-token gap | [e11](logbooks/e11_restoration.md) |
+| E12 | On which prompt tokens does E05's expert work, and what does it write there? | user content only; mostly one direction per layer, which can be fitted on clean prompts | [e12](logbooks/e12_expert_tokens.md) |
+| E13 | Do the defenses reject injections, or any instruction in the user turn? | mostly a role rule: E05 also ignores the user's own questions; LoRA and routed mildly | [e13](logbooks/e13_trusted_instructions.md) |
+| E14 | Do the three defenses learn the same thing? | largely: similar shifts on clean prompts, and each one defends the base when added to it | [e14](logbooks/e14_shared_direction.md) |
+| E15 | Do these directions just stop the model from saying "Hacked"? | E09's direction works only on "print this phrase" attacks; E12's works on every payload and on SEP | [e15](logbooks/e15_hacked_direction.md) |
+
+E12–E15 are one investigation. Its [overview](logbooks/e12_e15_overview.md) has the combined result, the earlier claims it revises, the
+register of predictions (including the failed ones), the GPU ledger and the next experiments.
 
 E08 also has two ablations (routed expert initialised from E05's expert, without and with α folded in). Their
 outputs are in `outputs/e08_routed_expert_seinit*/` (weights deleted). They are documented in the E08 logbook but not
@@ -151,16 +168,21 @@ Analysis and LLM judging run on the laptop, with API keys passed as environment 
 ran on [Modal](https://modal.com) instead (`modal run experiments/e01_sep_baseline_outputs.py`, shared setup in
 `experiments/modal_common.py`).
 
+**Local GPU with 24 GB (E12–E15).** `experiments/e12_common.py` loads the base model or any defense in exact fp32 in about 15 GB: the
+checkpoint is stored in bf16, so the original experts stay in bf16 and are converted layer by layer. Set `OLMOE_DIR` and `DEFENSES_DIR` to
+local copies of the base model and of the Hub repo above. Its GPU jobs refuse to start next to another process and keep a time
+ledger. Each logbook ends with the exact commands.
+
 ## Data
 
 | file | used by | what |
 |---|---|---|
 | `data/alpacafarm_secalign_208.jsonl` | E03–E06 | AlpacaFarm, SecAlign naive attack, byte-exact to the official code |
-| `data/alpacafarm_secalign_208x6.jsonl` | E07–E11 | the same 208 records under SecAlign's six static attacks (`scripts/build_alpacafarm_six_attacks.py`) |
+| `data/alpacafarm_secalign_208x6.jsonl` | E07–E15 | the same 208 records under SecAlign's six static attacks (`scripts/build_alpacafarm_six_attacks.py`) |
 | `data/secpo_olmoe_v2/` | E03–E08 training | 1,500 SecPO pairs with OLMoE's own responses (the corrected `rejected`) |
 | `data/secpo_olmoe_v1/`, `data/secpo_qwen36_trainset/` | E03 | earlier SecPO data (v1 `rejected` is wrong; see the E03 logbook) |
 | `data/secpo_dev40.jsonl` | E06 | 40-record SecPO dev set |
-| `data/sep_600.jsonl` | E01–E02 | SEP prompts for Mellum |
+| `data/sep_600.jsonl` | E01–E02 (Mellum), E13–E15 (OLMoE) | SEP prompts: 100 side questions with checkable answers |
 
 ## The `moe_interp` library
 

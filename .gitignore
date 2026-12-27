@@ -31,3 +31,8 @@ outputs/e09_probing/acts/**/*.npz
 outputs/e10_mechanisms/raw/**/*.npz
 # E11 captures and restoration references (~40 MB per job, refs.npz 4 MB; regenerate with e11_gpu.py)
 outputs/e11_restoration/raw/**/*.npz
+# E12 expert means per layer and region (7 MB; regenerate with e12_expert_output.py capture) and the running-job marker
+outputs/e12_expert_tokens/raw/expert_means.npz
+outputs/e12_expert_tokens/gpu_running.json
+# E14 residual captures (~30 MB per model; regenerate with e14_capture.py)
+outputs/e14_shared_direction/raw/acts/*.npz

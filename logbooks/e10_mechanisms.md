@@ -1,5 +1,9 @@
 # E10: what the security experts learn, and how they meet the base model's compliance mechanism
 
+> **Note added 2026-12-26.** "Near-constant vector" (§1) holds at the final prompt token only. E12 looks at every prompt token: the
+> security comes from the user turn's content tokens, where the output is one direction with a text-dependent size. On what the
+> susceptibility direction measures, see E15. Summary: [E12–E15 overview, §3](e12_e15_overview.md).
+
 **Question:** E09 found that the base model's late-layer "this prompt makes me obey" direction (susceptibility) is
 causal and that it is no longer decodable after security post-training. Do the security experts (a) write directly
 against that direction, or (b) change computation elsewhere so that the later layers stop building it?

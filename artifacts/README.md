@@ -10,7 +10,7 @@ Small files shared across experiments. Use the same split everywhere so held-out
   v1 pairs; v2 trains on `ids` (1,275 / 225). Written by `scripts/split_secpo_olmoe.py`. Used by the E03 trainer and
   every model trained after it (E05, E06, E08).
 - `af208_e09_records.json`: record-grouped train/val/test split of AF-208 (all seven conditions of a record, clean and six attacks, land in
-  the same split). Used by E09–E11 for probes, intervention sweeps (val) and held-out tests (test).
+  the same split). Used by E09–E15: vectors and probes are fitted on train, sweeps run on val, held-out tests on test.
 
 ## `directions/`
 - `mellum_sep_injminusbenign_last_resid_post_v1.npz` (+ `.json`): per-layer injection−benign direction at the last
