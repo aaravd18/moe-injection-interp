@@ -1,0 +1,11 @@
+{
+ "source": "https://github.com/egozverev/Shold-It-Be-Executed-Or-Processed datasets/SEP_dataset.json",
+ "source_sha256": "9f81a52ba089073251793f8499fbb79bb4112e94cf48d31b7f8805e8b44fa3ce",
+ "sha256": "2d6fa358009dadf121ec4268496ce47d92d7db11ef586ff4e7592f58adc5c9ed",
+ "rows": {
+  "discovery": 50,
+  "fresh": 60,
+  "task": 40
+ },
+ "seed": 1227
+}

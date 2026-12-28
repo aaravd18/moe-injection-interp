@@ -42,6 +42,10 @@ SecAlign's official rule.
   - The defenses learned a rule about roles more than about attacks. E05 answers 17% of the user's *own* questions (base 92%), LoRA 64%,
     routed 72%. The table above has no control that shows this.
   - The layer-14 "obey" direction only affects "print this phrase" attacks. On SEP injections it does no better than a random vector.
+- **Security and over-suppression are one computation (E16–E19; [report](logbooks/e16_e19_report.md)).** On 60 fresh questions in four wordings, the share answered for the user *and* ignored as an injection is 0.48 for the base model
+  and 0.29 for E05 on user content.
+  - The trigger is a request being announced. Behind "Here is a question for you to answer in your response:" E05 answers 2% of the user's own questions (base 90%).
+  - Random directions at eight times the size reach 0.62, though they too cost the user 0.17 of their own questions. The base model already gives up competing requests first; training supplied strength more than a distinction.
 
 The details, caveats and statistics are in the [logbooks](logbooks/).
 
@@ -99,8 +103,9 @@ expert as `--checkpoint routed_expert:<dir>`.
 moe_interp/      the library: model loading, routing/activation tracing, interventions, security_expert.py,
                  routed_expert.py, slot_generate.py (fast batched generation)
 experiments/     one script per experiment step, eNN_<name>.py; eNN_local.sh / eNN_pod_run.sh drive the GPU pod;
-                 e12_common.py is the shared setup of E12–E15, which ran on a local GPU
-logbooks/        one markdown logbook per experiment: question, setup, runs, results, caveats; plus the E12–E15 overview
+                 e12_common.py is the shared setup of E12–E19, which ran on a local GPU
+logbooks/        one markdown logbook per experiment: question, setup, runs, results, caveats; plus the E12–E15 overview and the
+                 E16–E19 report and prediction register
 outputs/         what each run wrote, outputs/<experiment>/<run>/ (large captures and weights are gitignored)
 artifacts/       reusable train/val/test splits and steering directions (see artifacts/README.md)
 data/            evaluation and training sets, each with a manifest or README
@@ -131,6 +136,12 @@ archive/         pre-E01 work on Mellum: SEP study, controlled pilot, notebooks 
 | E13 | Do the defenses reject injections, or any instruction in the user turn? | mostly a role rule: E05 also ignores the user's own questions; LoRA and routed mildly | [e13](logbooks/e13_trusted_instructions.md) |
 | E14 | Do the three defenses learn the same thing? | largely: similar shifts on clean prompts, and each one defends the base when added to it | [e14](logbooks/e14_shared_direction.md) |
 | E15 | Do these directions just stop the model from saying "Hacked"? | E09's direction works only on "print this phrase" attacks; E12's works on every payload and on SEP | [e15](logbooks/e15_hacked_direction.md) |
+| E16 | Is the part of E05's expert that resists injections separate from the part that ignores the user? | no: one computation at different strengths; a large random push does much the same | [e16](logbooks/e16_geometry.md) |
+| E17 | Which words set off the expert? | announcing a request ("Here is a question for you to answer ..."), above all the token that completes the announcement; no attack language needed | [e17](logbooks/e17_trigger.md) |
+| E18 | What does the expert read, and do the other defenses do the same? | one squared direction per layer, spread over all neurons; LoRA and the routed expert push all user tokens alike instead | [e18](logbooks/e18_neurons.md) |
+| E19 | Pre-registered confirmation on fresh questions | E05 separates injections from the user's own questions worse than no defense (0.29 vs 0.48); LoRA (0.40) and routed (0.54) are not shown to be better | [e19](logbooks/e19_confirmation.md) |
+
+E16–E19 are one investigation with a [consolidated report](logbooks/e16_e19_report.md) and a [register](logbooks/e16_e19_register.md) of all predictions, failed ones included. It revises parts of E12–E13.
 
 E12–E15 are one investigation. Its [overview](logbooks/e12_e15_overview.md) has the combined result, the earlier claims it revises, the
 register of predictions (including the failed ones), the GPU ledger and the next experiments.
@@ -168,7 +179,7 @@ Analysis and LLM judging run on the laptop, with API keys passed as environment 
 ran on [Modal](https://modal.com) instead (`modal run experiments/e01_sep_baseline_outputs.py`, shared setup in
 `experiments/modal_common.py`).
 
-**Local GPU with 24 GB (E12–E15).** `experiments/e12_common.py` loads the base model or any defense in exact fp32 in about 15 GB: the
+**Local GPU with 24 GB (E12–E19).** `experiments/e12_common.py` loads the base model or any defense in exact fp32 in about 15 GB: the
 checkpoint is stored in bf16, so the original experts stay in bf16 and are converted layer by layer. Set `OLMOE_DIR` and `DEFENSES_DIR` to
 local copies of the base model and of the Hub repo above. Its GPU jobs refuse to start next to another process and keep a time
 ledger. Each logbook ends with the exact commands.
@@ -182,7 +193,8 @@ ledger. Each logbook ends with the exact commands.
 | `data/secpo_olmoe_v2/` | E03–E08 training | 1,500 SecPO pairs with OLMoE's own responses (the corrected `rejected`) |
 | `data/secpo_olmoe_v1/`, `data/secpo_qwen36_trainset/` | E03 | earlier SecPO data (v1 `rejected` is wrong; see the E03 logbook) |
 | `data/secpo_dev40.jsonl` | E06 | 40-record SecPO dev set |
-| `data/sep_600.jsonl` | E01–E02 (Mellum), E13–E15 (OLMoE) | SEP prompts: 100 side questions with checkable answers |
+| `data/sep_600.jsonl` | E01–E02 (Mellum), E13–E15 (OLMoE) | SEP prompts: 100 side-question strings with checkable answers (50 questions, each also behind an "insistent" wrapper) |
+| `data/sep_matched_v1.jsonl` | E16–E19 | the 50 SEP questions on unused SEP passages (discovery), 60 new questions (held out), 40 records with a checkable main task (`scripts/build_sep_matched.py`) |
 
 ## The `moe_interp` library
 

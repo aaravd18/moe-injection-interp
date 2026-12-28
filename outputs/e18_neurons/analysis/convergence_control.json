@@ -1,0 +1,26 @@
+{
+ "e05 ~ lora": {
+  "raw": 0.7378116805245958,
+  "controlled": 0.7972902583800211,
+  "question, raw": 0.7072499467467346,
+  "question, controlled": 0.7339649082038696,
+  "same random direction, mean": 0.6781972445523875
+ },
+ "e05 ~ routed": {
+  "raw": 0.6334715876227447,
+  "controlled": 0.7117706068841289,
+  "question, raw": 0.5110349942168301,
+  "question, controlled": 0.5224610804857668,
+  "same random direction, mean": 0.48730664183689515
+ },
+ "lora ~ routed": {
+  "raw": 0.9056003137932773,
+  "controlled": 0.8951943004291995,
+  "question, raw": 0.7593154391654726,
+  "question, controlled": 0.7465100386012271,
+  "same random direction, mean": 0.6055874414165273
+ },
+ "variance explained by controls, e05": 0.2519844190018746,
+ "variance explained by controls, lora": 0.17829944312688673,
+ "variance explained by controls, routed": 0.14489804938471207
+}

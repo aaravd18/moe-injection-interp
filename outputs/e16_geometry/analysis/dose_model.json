@@ -1,0 +1,38 @@
+{
+ "8": {
+  "format only": 0.6453427074383408,
+  "format + size of shift": 0.47143459531511406,
+  "format + config": 0.5104336344337859,
+  "format + config + wording": 0.4988542979480793,
+  "format + DOSE": 0.4709381740359987,
+  "DOSE + config": 0.4684181562557246,
+  "DOSE + wording": 0.4952376203657915
+ },
+ "9": {
+  "format only": 0.6453427074383408,
+  "format + size of shift": 0.4703643277611762,
+  "format + config": 0.5104336344337859,
+  "format + config + wording": 0.4988542979480793,
+  "format + DOSE": 0.4725497032473281,
+  "DOSE + config": 0.4697338351391393,
+  "DOSE + wording": 0.4951239518637056
+ },
+ "11": {
+  "format only": 0.6453427074383408,
+  "format + size of shift": 0.4703774852462087,
+  "format + config": 0.5104336344337859,
+  "format + config + wording": 0.4988542979480793,
+  "format + DOSE": 0.47468863947606654,
+  "DOSE + config": 0.46836137042177334,
+  "DOSE + wording": 0.4935982661741026
+ },
+ "13": {
+  "format only": 0.6453427074383408,
+  "format + size of shift": 0.4740518454152283,
+  "format + config": 0.5104336344337859,
+  "format + config + wording": 0.4988542979480793,
+  "format + DOSE": 0.4816713136175069,
+  "DOSE + config": 0.4729464582882964,
+  "DOSE + wording": 0.5007713142939244
+ }
+}

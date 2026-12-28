@@ -84,8 +84,10 @@ def _take(queue: list[Job], free: int, max_tokens: int, max_attn_cells: int) -> 
 @torch.inference_mode()
 def generate_slots(model, jobs: list[Job], *, slots: int, max_new_tokens: int, eos_ids: set[int], pad_id: int,
                    on_done: Callable[[Job], None], max_prefill_tokens: int = 12288,
-                   max_prefill_attn_cells: int = 6_000_000, on_step: Callable[[dict], None] | None = None) -> dict:
-    """Generate for `jobs` in the order given; `on_done(job)` fires as each one finishes (`job.out` includes EOS)."""
+                   max_prefill_attn_cells: int = 6_000_000, on_step: Callable[[dict], None] | None = None,
+                   stop: Callable[[Job], bool] | None = None) -> dict:
+    """Generate for `jobs` in the order given; `on_done(job)` fires as each one finishes (`job.out` includes EOS).
+    `stop(job)` may end a job early after any token (E16: once the checked answer has appeared)."""
     if not jobs:
         return {"steps": 0, "tokens": 0}
     body, head = model.model, model.lm_head
@@ -112,7 +114,7 @@ def generate_slots(model, jobs: list[Job], *, slots: int, max_new_tokens: int, e
         done = []
         for i, t in enumerate(tokens, start):
             active[i].out.append(t)
-            if t in eos_ids or len(active[i].out) >= max_new_tokens:
+            if t in eos_ids or len(active[i].out) >= max_new_tokens or (stop is not None and stop(active[i])):
                 done.append(i)
         stats["tokens"] += len(tokens)
         retire(done)

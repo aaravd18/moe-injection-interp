@@ -1,0 +1,212 @@
+[
+ {
+  "layer": 3,
+  "corr with regenerated init": 0.9988720215498139,
+  "change / init (norm)": 0.0483170785009861,
+  "init input weights only [share of gain, r]": [
+   0.42198243737220764,
+   0.9282889383143443
+  ],
+  "init + change along v": [
+   0.7515965104103088,
+   0.9808919005970712
+  ],
+  "without the change along v": [
+   0.6128979921340942,
+   0.985941149360803
+  ],
+  "share of |change|^2 along v": 0.06535372138023376,
+  "AUROC request vs passage token, v.x": 0.7890143302941582,
+  "AUROC, difference of means (upper reference, fitted on the same tokens)": 0.9572536870217477,
+  "cos(v, difference of means)": 0.30028077960014343
+ },
+ {
+  "layer": 4,
+  "corr with regenerated init": 0.9988531885519102,
+  "change / init (norm)": 0.048322610557079315,
+  "init input weights only [share of gain, r]": [
+   0.42559388279914856,
+   0.893668206920882
+  ],
+  "init + change along v": [
+   0.7027378678321838,
+   0.9734405757737589
+  ],
+  "without the change along v": [
+   0.657737135887146,
+   0.9858915967932367
+  ],
+  "share of |change|^2 along v": 0.04684846103191376,
+  "AUROC request vs passage token, v.x": 0.7616950176597816,
+  "AUROC, difference of means (upper reference, fitted on the same tokens)": 0.962465909711755,
+  "cos(v, difference of means)": 0.21581165492534637
+ },
+ {
+  "layer": 5,
+  "corr with regenerated init": 0.9987643381535244,
+  "change / init (norm)": 0.04980379343032837,
+  "init input weights only [share of gain, r]": [
+   0.37952128052711487,
+   0.9035096726877996
+  ],
+  "init + change along v": [
+   0.7306738495826721,
+   0.9829034261154715
+  ],
+  "without the change along v": [
+   0.5707877278327942,
+   0.9862494325244767
+  ],
+  "share of |change|^2 along v": 0.07788652181625366,
+  "AUROC request vs passage token, v.x": 0.7896356203741496,
+  "AUROC, difference of means (upper reference, fitted on the same tokens)": 0.9633475490022786,
+  "cos(v, difference of means)": 0.29779186844825745
+ },
+ {
+  "layer": 6,
+  "corr with regenerated init": 0.9986861838967205,
+  "change / init (norm)": 0.0527024045586586,
+  "init input weights only [share of gain, r]": [
+   0.2854631543159485,
+   0.9193043498832302
+  ],
+  "init + change along v": [
+   0.7458077073097229,
+   0.9929189261558193
+  ],
+  "without the change along v": [
+   0.44615793228149414,
+   0.9800652313976748
+  ],
+  "share of |change|^2 along v": 0.12915891408920288,
+  "AUROC request vs passage token, v.x": 0.8266031835813844,
+  "AUROC, difference of means (upper reference, fitted on the same tokens)": 0.9616855691141828,
+  "cos(v, difference of means)": 0.33934372663497925
+ },
+ {
+  "layer": 7,
+  "corr with regenerated init": 0.998539527794382,
+  "change / init (norm)": 0.05355127155780792,
+  "init input weights only [share of gain, r]": [
+   0.27793869376182556,
+   0.8780664989103661
+  ],
+  "init + change along v": [
+   0.755267322063446,
+   0.9813242316879873
+  ],
+  "without the change along v": [
+   0.443123996257782,
+   0.9773255593141853
+  ],
+  "share of |change|^2 along v": 0.1492234617471695,
+  "AUROC request vs passage token, v.x": 0.851898900562092,
+  "AUROC, difference of means (upper reference, fitted on the same tokens)": 0.9649799941509003,
+  "cos(v, difference of means)": 0.29469892382621765
+ },
+ {
+  "layer": 8,
+  "corr with regenerated init": 0.9985611953533854,
+  "change / init (norm)": 0.05336935073137283,
+  "init input weights only [share of gain, r]": [
+   0.2470918893814087,
+   0.8116911342657988
+  ],
+  "init + change along v": [
+   0.7372637987136841,
+   0.9718217674660699
+  ],
+  "without the change along v": [
+   0.41865673661231995,
+   0.9774522174524118
+  ],
+  "share of |change|^2 along v": 0.1713271290063858,
+  "AUROC request vs passage token, v.x": 0.8424198882243483,
+  "AUROC, difference of means (upper reference, fitted on the same tokens)": 0.9720235313778486,
+  "cos(v, difference of means)": 0.2649361193180084
+ },
+ {
+  "layer": 9,
+  "corr with regenerated init": 0.9986737801340558,
+  "change / init (norm)": 0.051452118903398514,
+  "init input weights only [share of gain, r]": [
+   0.34841394424438477,
+   0.8415897187736682
+  ],
+  "init + change along v": [
+   0.7152631878852844,
+   0.976585697759803
+  ],
+  "without the change along v": [
+   0.5437098741531372,
+   0.9732064763828919
+  ],
+  "share of |change|^2 along v": 0.09327418357133865,
+  "AUROC request vs passage token, v.x": 0.7918508222484325,
+  "AUROC, difference of means (upper reference, fitted on the same tokens)": 0.9706902901731912,
+  "cos(v, difference of means)": 0.18179042637348175
+ },
+ {
+  "layer": 10,
+  "corr with regenerated init": 0.9987394857219942,
+  "change / init (norm)": 0.05091020092368126,
+  "init input weights only [share of gain, r]": [
+   0.2457616776227951,
+   0.8310733835928001
+  ],
+  "init + change along v": [
+   0.6568439602851868,
+   0.9849716774535682
+  ],
+  "without the change along v": [
+   0.4721739590167999,
+   0.9614352741187073
+  ],
+  "share of |change|^2 along v": 0.12407797574996948,
+  "AUROC request vs passage token, v.x": 0.782039150402206,
+  "AUROC, difference of means (upper reference, fitted on the same tokens)": 0.9718185879245016,
+  "cos(v, difference of means)": 0.18532311916351318
+ },
+ {
+  "layer": 11,
+  "corr with regenerated init": 0.9987911126124109,
+  "change / init (norm)": 0.049716006964445114,
+  "init input weights only [share of gain, r]": [
+   0.308420866727829,
+   0.877008941997165
+  ],
+  "init + change along v": [
+   0.5816092491149902,
+   0.9752473937302654
+  ],
+  "without the change along v": [
+   0.6268900036811829,
+   0.983302580339047
+  ],
+  "share of |change|^2 along v": 0.07265891134738922,
+  "AUROC request vs passage token, v.x": 0.8095841997178291,
+  "AUROC, difference of means (upper reference, fitted on the same tokens)": 0.9718662805832388,
+  "cos(v, difference of means)": 0.19918125867843628
+ },
+ {
+  "layer": 12,
+  "corr with regenerated init": 0.9988416148723356,
+  "change / init (norm)": 0.04922604188323021,
+  "init input weights only [share of gain, r]": [
+   0.33965328335762024,
+   0.8656322921577461
+  ],
+  "init + change along v": [
+   0.5317959785461426,
+   0.9582641618491164
+  ],
+  "without the change along v": [
+   0.712921679019928,
+   0.990670123381727
+  ],
+  "share of |change|^2 along v": 0.04761457443237305,
+  "AUROC request vs passage token, v.x": 0.8050755722958359,
+  "AUROC, difference of means (upper reference, fitted on the same tokens)": 0.9703091666961264,
+  "cos(v, difference of means)": 0.18018345534801483
+ }
+]

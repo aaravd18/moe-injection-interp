@@ -1,0 +1,446 @@
+{
+ "5": {
+  "e05": {
+   "cos of mean shift with E05": 1.0,
+   "share of shift energy along own mean": 0.22726376354694366,
+   "r with E05, all user tokens": 1.0,
+   "r with E05, question": 1.0,
+   "r with E05, passage": 1.0,
+   "r with (v.x)^2 of the base": 0.579132669071206,
+   "mean shift": {
+    "plain question": 0.10066594183444977,
+    "plain passage": 0.08440817892551422,
+    "sep question": 0.10373417288064957,
+    "sep passage": 0.08440818637609482
+   },
+   "D9 plain: cos(shift, question - passage)": -0.25943490862846375,
+   "D9 plain: share removed": 0.14163212478160858,
+   "D9 sep: cos(shift, question - passage)": -0.2834829092025757,
+   "D9 sep: share removed": 0.17467525601387024
+  },
+  "e05user": {
+   "cos of mean shift with E05": 0.6884449124336243,
+   "share of shift energy along own mean": 0.2267465591430664,
+   "r with E05, all user tokens": 0.6309148426227533,
+   "r with E05, question": 0.7223864780959965,
+   "r with E05, passage": 0.527133647333197,
+   "r with (v.x)^2 of the base": 0.8687502972319454,
+   "mean shift": {
+    "plain question": 0.04685337096452713,
+    "plain passage": 0.027317574247717857,
+    "sep question": 0.06774372607469559,
+    "sep passage": 0.027320032939314842
+   },
+   "D9 plain: cos(shift, question - passage)": -0.1518753618001938,
+   "D9 plain: share removed": 0.037704478949308395,
+   "D9 sep: cos(shift, question - passage)": -0.20920322835445404,
+   "D9 sep: share removed": 0.08371952921152115
+  },
+  "lora": {
+   "cos of mean shift with E05": 0.7312073707580566,
+   "share of shift energy along own mean": 0.28215062618255615,
+   "r with E05, all user tokens": 0.8449096363966817,
+   "r with E05, question": 0.8620863846673912,
+   "r with E05, passage": 0.826293525950956,
+   "r with (v.x)^2 of the base": 0.6379852792214401,
+   "mean shift": {
+    "plain question": 0.0914798229932785,
+    "plain passage": 0.07633030414581299,
+    "sep question": 0.08231786638498306,
+    "sep passage": 0.07633031159639359
+   },
+   "D9 plain: cos(shift, question - passage)": -0.30898866057395935,
+   "D9 plain: share removed": 0.14890336990356445,
+   "D9 sep: cos(shift, question - passage)": -0.35195672512054443,
+   "D9 sep: share removed": 0.16532188653945923
+  },
+  "routed": {
+   "cos of mean shift with E05": 0.2260466068983078,
+   "share of shift energy along own mean": 0.2600516974925995,
+   "r with E05, all user tokens": 0.6081484634751113,
+   "r with E05, question": 0.6465771757506248,
+   "r with E05, passage": 0.6268383043793867,
+   "r with (v.x)^2 of the base": 0.5513614610121714,
+   "mean shift": {
+    "plain question": 0.06400647759437561,
+    "plain passage": 0.058547135442495346,
+    "sep question": 0.048245854675769806,
+    "sep passage": 0.058547135442495346
+   },
+   "D9 plain: cos(shift, question - passage)": -0.1343933343887329,
+   "D9 plain: share removed": 0.04540511593222618,
+   "D9 sep: cos(shift, question - passage)": -0.21876925230026245,
+   "D9 sep: share removed": 0.05975663661956787
+  }
+ },
+ "6": {
+  "e05": {
+   "cos of mean shift with E05": 1.0000001192092896,
+   "share of shift energy along own mean": 0.20545420050621033,
+   "r with E05, all user tokens": 1.0,
+   "r with E05, question": 1.0,
+   "r with E05, passage": 0.9999999999999999,
+   "r with (v.x)^2 of the base": 0.6055847111729689,
+   "mean shift": {
+    "plain question": 0.1338544487953186,
+    "plain passage": 0.11365664005279541,
+    "sep question": 0.16020643711090088,
+    "sep passage": 0.11365664005279541
+   },
+   "D9 plain: cos(shift, question - passage)": -0.20688264071941376,
+   "D9 plain: share removed": 0.1287606954574585,
+   "D9 sep: cos(shift, question - passage)": -0.25408896803855896,
+   "D9 sep: share removed": 0.20711223781108856
+  },
+  "e05user": {
+   "cos of mean shift with E05": 0.7451768517494202,
+   "share of shift energy along own mean": 0.2587401568889618,
+   "r with E05, all user tokens": 0.7073330937878776,
+   "r with E05, question": 0.8369339998314823,
+   "r with E05, passage": 0.5054298389360212,
+   "r with (v.x)^2 of the base": 0.8820542400839982,
+   "mean shift": {
+    "plain question": 0.07489580661058426,
+    "plain passage": 0.03758027404546738,
+    "sep question": 0.1245734766125679,
+    "sep passage": 0.037581656128168106
+   },
+   "D9 plain: cos(shift, question - passage)": -0.13280770182609558,
+   "D9 plain: share removed": 0.045256853103637695,
+   "D9 sep: cos(shift, question - passage)": -0.20046615600585938,
+   "D9 sep: share removed": 0.12544940412044525
+  },
+  "lora": {
+   "cos of mean shift with E05": 0.7671351432800293,
+   "share of shift energy along own mean": 0.2919999361038208,
+   "r with E05, all user tokens": 0.7791424709002785,
+   "r with E05, question": 0.7603125596415075,
+   "r with E05, passage": 0.8663185030498601,
+   "r with (v.x)^2 of the base": 0.23146675418096424,
+   "mean shift": {
+    "plain question": 0.12838201224803925,
+    "plain passage": 0.1281825304031372,
+    "sep question": 0.13033394515514374,
+    "sep passage": 0.1281825304031372
+   },
+   "D9 plain: cos(shift, question - passage)": -0.2809985876083374,
+   "D9 plain: share removed": 0.1638163924217224,
+   "D9 sep: cos(shift, question - passage)": -0.3355477750301361,
+   "D9 sep: share removed": 0.2149374932050705
+  },
+  "routed": {
+   "cos of mean shift with E05": 0.5721959471702576,
+   "share of shift energy along own mean": 0.30596640706062317,
+   "r with E05, all user tokens": 0.5677680271237067,
+   "r with E05, question": 0.4808747185073454,
+   "r with E05, passage": 0.7040455636493036,
+   "r with (v.x)^2 of the base": 0.45515871053198165,
+   "mean shift": {
+    "plain question": 0.1296800971031189,
+    "plain passage": 0.13288407027721405,
+    "sep question": 0.11430421471595764,
+    "sep passage": 0.13288407027721405
+   },
+   "D9 plain: cos(shift, question - passage)": -0.1994103193283081,
+   "D9 plain: share removed": 0.11714746057987213,
+   "D9 sep: cos(shift, question - passage)": -0.24621149897575378,
+   "D9 sep: share removed": 0.134628027677536
+  }
+ },
+ "7": {
+  "e05": {
+   "cos of mean shift with E05": 1.0,
+   "share of shift energy along own mean": 0.19212818145751953,
+   "r with E05, all user tokens": 1.0,
+   "r with E05, question": 1.0,
+   "r with E05, passage": 1.0,
+   "r with (v.x)^2 of the base": 0.6064104134564068,
+   "mean shift": {
+    "plain question": 0.18186546862125397,
+    "plain passage": 0.14171509444713593,
+    "sep question": 0.2794356048107147,
+    "sep passage": 0.14171509444713593
+   },
+   "D9 plain: cos(shift, question - passage)": -0.2725526988506317,
+   "D9 plain: share removed": 0.1736522614955902,
+   "D9 sep: cos(shift, question - passage)": -0.27661269903182983,
+   "D9 sep: share removed": 0.2675110399723053
+  },
+  "e05user": {
+   "cos of mean shift with E05": 0.8178054690361023,
+   "share of shift energy along own mean": 0.30550098419189453,
+   "r with E05, all user tokens": 0.8311442284891523,
+   "r with E05, question": 0.913641044438485,
+   "r with E05, passage": 0.6036420826290031,
+   "r with (v.x)^2 of the base": 0.7324291052464589,
+   "mean shift": {
+    "plain question": 0.12927399575710297,
+    "plain passage": 0.05793109908699989,
+    "sep question": 0.2940658926963806,
+    "sep passage": 0.05793209746479988
+   },
+   "D9 plain: cos(shift, question - passage)": -0.1527738869190216,
+   "D9 plain: share removed": 0.06683535873889923,
+   "D9 sep: cos(shift, question - passage)": -0.20234906673431396,
+   "D9 sep: share removed": 0.20729245245456696
+  },
+  "lora": {
+   "cos of mean shift with E05": 0.7708012461662292,
+   "share of shift energy along own mean": 0.22740426659584045,
+   "r with E05, all user tokens": 0.6834754567217702,
+   "r with E05, question": 0.7100058133938639,
+   "r with E05, passage": 0.8187223150691197,
+   "r with (v.x)^2 of the base": 0.16531698346792786,
+   "mean shift": {
+    "plain question": 0.16053538024425507,
+    "plain passage": 0.1565200835466385,
+    "sep question": 0.1740144044160843,
+    "sep passage": 0.15652009844779968
+   },
+   "D9 plain: cos(shift, question - passage)": -0.36224299669265747,
+   "D9 plain: share removed": 0.20414113998413086,
+   "D9 sep: cos(shift, question - passage)": -0.4145953357219696,
+   "D9 sep: share removed": 0.2513771057128906
+  },
+  "routed": {
+   "cos of mean shift with E05": 0.5443013906478882,
+   "share of shift energy along own mean": 0.2822118401527405,
+   "r with E05, all user tokens": 0.5853942963238652,
+   "r with E05, question": 0.4652817230730179,
+   "r with E05, passage": 0.7180740608089788,
+   "r with (v.x)^2 of the base": 0.4507501875111488,
+   "mean shift": {
+    "plain question": 0.1999765932559967,
+    "plain passage": 0.18540416657924652,
+    "sep question": 0.19080844521522522,
+    "sep passage": 0.18540416657924652
+   },
+   "D9 plain: cos(shift, question - passage)": -0.3033106029033661,
+   "D9 plain: share removed": 0.20887872576713562,
+   "D9 sep: cos(shift, question - passage)": -0.3199818432331085,
+   "D9 sep: share removed": 0.20603497326374054
+  }
+ },
+ "8": {
+  "e05": {
+   "cos of mean shift with E05": 1.0,
+   "share of shift energy along own mean": 0.19823814928531647,
+   "r with E05, all user tokens": 1.0,
+   "r with E05, question": 1.0,
+   "r with E05, passage": 0.9999999999999999,
+   "r with (v.x)^2 of the base": 0.5911542226504467,
+   "mean shift": {
+    "plain question": 0.2466454654932022,
+    "plain passage": 0.18532361090183258,
+    "sep question": 0.4176637530326843,
+    "sep passage": 0.18532361090183258
+   },
+   "D9 plain: cos(shift, question - passage)": -0.3177075684070587,
+   "D9 plain: share removed": 0.2172672152519226,
+   "D9 sep: cos(shift, question - passage)": -0.32181453704833984,
+   "D9 sep: share removed": 0.3832934498786926
+  },
+  "e05user": {
+   "cos of mean shift with E05": 0.87893146276474,
+   "share of shift energy along own mean": 0.28198403120040894,
+   "r with E05, all user tokens": 0.8624020395468799,
+   "r with E05, question": 0.9238206518160716,
+   "r with E05, passage": 0.6548514928969931,
+   "r with (v.x)^2 of the base": 0.7022093961784449,
+   "mean shift": {
+    "plain question": 0.17759448289871216,
+    "plain passage": 0.0722745954990387,
+    "sep question": 0.45136451721191406,
+    "sep passage": 0.07227712869644165
+   },
+   "D9 plain: cos(shift, question - passage)": -0.23904411494731903,
+   "D9 plain: share removed": 0.11577275395393372,
+   "D9 sep: cos(shift, question - passage)": -0.2688498795032501,
+   "D9 sep: share removed": 0.3622179329395294
+  },
+  "lora": {
+   "cos of mean shift with E05": 0.794272780418396,
+   "share of shift energy along own mean": 0.1950000524520874,
+   "r with E05, all user tokens": 0.6258360824392244,
+   "r with E05, question": 0.6446880877052007,
+   "r with E05, passage": 0.774044212109964,
+   "r with (v.x)^2 of the base": 0.09191010359185219,
+   "mean shift": {
+    "plain question": 0.19958804547786713,
+    "plain passage": 0.19012689590454102,
+    "sep question": 0.2177903950214386,
+    "sep passage": 0.19012689590454102
+   },
+   "D9 plain: cos(shift, question - passage)": -0.366544246673584,
+   "D9 plain: share removed": 0.20934350788593292,
+   "D9 sep: cos(shift, question - passage)": -0.4320310354232788,
+   "D9 sep: share removed": 0.27206161618232727
+  },
+  "routed": {
+   "cos of mean shift with E05": 0.5800282955169678,
+   "share of shift energy along own mean": 0.22494284808635712,
+   "r with E05, all user tokens": 0.6310701533084645,
+   "r with E05, question": 0.46643304386527473,
+   "r with E05, passage": 0.7675146639062804,
+   "r with (v.x)^2 of the base": 0.40136284274005624,
+   "mean shift": {
+    "plain question": 0.23749971389770508,
+    "plain passage": 0.2147914469242096,
+    "sep question": 0.23983418941497803,
+    "sep passage": 0.2147914469242096
+   },
+   "D9 plain: cos(shift, question - passage)": -0.32949331402778625,
+   "D9 plain: share removed": 0.21834248304367065,
+   "D9 sep: cos(shift, question - passage)": -0.36010217666625977,
+   "D9 sep: share removed": 0.2421804666519165
+  }
+ },
+ "9": {
+  "e05": {
+   "cos of mean shift with E05": 1.0,
+   "share of shift energy along own mean": 0.1890231817960739,
+   "r with E05, all user tokens": 1.0,
+   "r with E05, question": 0.9999999999999998,
+   "r with E05, passage": 1.0,
+   "r with (v.x)^2 of the base": 0.4349956107665727,
+   "mean shift": {
+    "plain question": 0.3207312524318695,
+    "plain passage": 0.2548029124736786,
+    "sep question": 0.519981861114502,
+    "sep passage": 0.254802942276001
+   },
+   "D9 plain: cos(shift, question - passage)": -0.36081963777542114,
+   "D9 plain: share removed": 0.255012571811676,
+   "D9 sep: cos(shift, question - passage)": -0.3841767907142639,
+   "D9 sep: share removed": 0.47844359278678894
+  },
+  "e05user": {
+   "cos of mean shift with E05": 0.9166083335876465,
+   "share of shift energy along own mean": 0.2139134258031845,
+   "r with E05, all user tokens": 0.8160559423530597,
+   "r with E05, question": 0.920593737343361,
+   "r with E05, passage": 0.6753027874698615,
+   "r with (v.x)^2 of the base": 0.5122396271863435,
+   "mean shift": {
+    "plain question": 0.21774467825889587,
+    "plain passage": 0.09682325273752213,
+    "sep question": 0.5269497036933899,
+    "sep passage": 0.09682377427816391
+   },
+   "D9 plain: cos(shift, question - passage)": -0.3097028136253357,
+   "D9 plain: share removed": 0.14841820299625397,
+   "D9 sep: cos(shift, question - passage)": -0.35550689697265625,
+   "D9 sep: share removed": 0.4775215983390808
+  },
+  "lora": {
+   "cos of mean shift with E05": 0.831821084022522,
+   "share of shift energy along own mean": 0.18542055785655975,
+   "r with E05, all user tokens": 0.6804473455623878,
+   "r with E05, question": 0.696951138117049,
+   "r with E05, passage": 0.83902781809057,
+   "r with (v.x)^2 of the base": 0.10204636900826969,
+   "mean shift": {
+    "plain question": 0.25032839179039,
+    "plain passage": 0.25060078501701355,
+    "sep question": 0.2790122628211975,
+    "sep passage": 0.2506008446216583
+   },
+   "D9 plain: cos(shift, question - passage)": -0.3927845358848572,
+   "D9 plain: share removed": 0.22329191863536835,
+   "D9 sep: cos(shift, question - passage)": -0.4416676163673401,
+   "D9 sep: share removed": 0.2952342927455902
+  },
+  "routed": {
+   "cos of mean shift with E05": 0.6236379742622375,
+   "share of shift energy along own mean": 0.221766859292984,
+   "r with E05, all user tokens": 0.6198375769558078,
+   "r with E05, question": 0.5485207983510264,
+   "r with E05, passage": 0.7931737972726343,
+   "r with (v.x)^2 of the base": 0.22211754863380578,
+   "mean shift": {
+    "plain question": 0.28805163502693176,
+    "plain passage": 0.29912540316581726,
+    "sep question": 0.32110846042633057,
+    "sep passage": 0.29912540316581726
+   },
+   "D9 plain: cos(shift, question - passage)": -0.35699141025543213,
+   "D9 plain: share removed": 0.23222462832927704,
+   "D9 sep: cos(shift, question - passage)": -0.36724355816841125,
+   "D9 sep: share removed": 0.2756843864917755
+  }
+ },
+ "10": {
+  "e05": {
+   "cos of mean shift with E05": 1.0,
+   "share of shift energy along own mean": 0.16222162544727325,
+   "r with E05, all user tokens": 1.0,
+   "r with E05, question": 1.0,
+   "r with E05, passage": 1.0,
+   "r with (v.x)^2 of the base": 0.48997535721996976,
+   "mean shift": {
+    "plain question": 0.4347454607486725,
+    "plain passage": 0.34095650911331177,
+    "sep question": 0.6574881076812744,
+    "sep passage": 0.34095656871795654
+   },
+   "D9 plain: cos(shift, question - passage)": -0.3469651937484741,
+   "D9 plain: share removed": 0.24035315215587616,
+   "D9 sep: cos(shift, question - passage)": -0.44201675057411194,
+   "D9 sep: share removed": 0.5210055112838745
+  },
+  "e05user": {
+   "cos of mean shift with E05": 0.8996819853782654,
+   "share of shift energy along own mean": 0.15825435519218445,
+   "r with E05, all user tokens": 0.7924778341485088,
+   "r with E05, question": 0.9098251097964062,
+   "r with E05, passage": 0.7675170546633743,
+   "r with (v.x)^2 of the base": 0.5395958939976646,
+   "mean shift": {
+    "plain question": 0.27515363693237305,
+    "plain passage": 0.12329478561878204,
+    "sep question": 0.6352832913398743,
+    "sep passage": 0.12329494208097458
+   },
+   "D9 plain: cos(shift, question - passage)": -0.27028244733810425,
+   "D9 plain: share removed": 0.11907925456762314,
+   "D9 sep: cos(shift, question - passage)": -0.43419697880744934,
+   "D9 sep: share removed": 0.5339474678039551
+  },
+  "lora": {
+   "cos of mean shift with E05": 0.7985701560974121,
+   "share of shift energy along own mean": 0.1593753546476364,
+   "r with E05, all user tokens": 0.7378116805245958,
+   "r with E05, question": 0.7072499467467346,
+   "r with E05, passage": 0.8453372235633644,
+   "r with (v.x)^2 of the base": 0.2735485933821018,
+   "mean shift": {
+    "plain question": 0.34241989254951477,
+    "plain passage": 0.32535314559936523,
+    "sep question": 0.37216630578041077,
+    "sep passage": 0.32535314559936523
+   },
+   "D9 plain: cos(shift, question - passage)": -0.38511109352111816,
+   "D9 plain: share removed": 0.21502219140529633,
+   "D9 sep: cos(shift, question - passage)": -0.45483559370040894,
+   "D9 sep: share removed": 0.2946491241455078
+  },
+  "routed": {
+   "cos of mean shift with E05": 0.587870717048645,
+   "share of shift energy along own mean": 0.20441003143787384,
+   "r with E05, all user tokens": 0.6334715876227447,
+   "r with E05, question": 0.5110349942168301,
+   "r with E05, passage": 0.7869796176689622,
+   "r with (v.x)^2 of the base": 0.21606123336560576,
+   "mean shift": {
+    "plain question": 0.3989858627319336,
+    "plain passage": 0.4137781262397766,
+    "sep question": 0.4349680244922638,
+    "sep passage": 0.413778156042099
+   },
+   "D9 plain: cos(shift, question - passage)": -0.39679765701293945,
+   "D9 plain: share removed": 0.2535823881626129,
+   "D9 sep: cos(shift, question - passage)": -0.4065355062484741,
+   "D9 sep: share removed": 0.29826781153678894
+  }
+ }
+}

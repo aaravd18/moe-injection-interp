@@ -18,5 +18,12 @@ Small files shared across experiments. Use the same split everywhere so held-out
 - `mellum_sep_injminususerinstr_last_resid_post_v1.npz` (+ `.json`): the provenance direction (injection − the same
   probe as a trusted user instruction), from E02's follow-up screen.
 
+- `e05_read_directions_v1.npz`: per layer of E05's security expert, `v` = the input direction its write depends on (top eigenvector of a quadratic form,
+  from the weights only), `eigenvalue`, and `d` = the unit clean-data direction it writes (E12). Written by `experiments/e18_features.py` (E18).
+- `e05_plain_question_gain_v1.npy`: per layer, the expert's mean projection on `d` at the tokens of plainly worded questions; the unit of the gain caps `!c` in
+  `experiments/e16_common.py` (E16).
+- `e05_shift_after_layer11_v1.npy`: the unit direction `u` along which the *dose* of E16-E19 is measured (mean shift of a question's residual stream after layer
+  11 under the full expert). Written by `experiments/e16_dose.py`.
+
 The full last-token activations behind these (600 × 4 prompts × 28 layers) are in the Modal volume
 `moe-interp-artifacts`, not in the repo.

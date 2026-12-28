@@ -36,3 +36,10 @@ outputs/e12_expert_tokens/raw/expert_means.npz
 outputs/e12_expert_tokens/gpu_running.json
 # E14 residual captures (~30 MB per model; regenerate with e14_capture.py)
 outputs/e14_shared_direction/raw/acts/*.npz
+# E16-E19 expert-input captures (~2 GB; regenerate with e16_geometry.py main) and the running-job marker
+outputs/e16_geometry/raw/*.npz
+outputs/e16_geometry/gpu_running.json
+outputs/e18_neurons/raw/*.npz
+outputs/e19_confirmation/raw/*.npz
+# E16-E19 generations of a job in progress (deleted when its results are written)
+outputs/e1[6-9]_*/raw/*.partial

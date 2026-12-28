@@ -1,0 +1,32 @@
+{
+ "variants of the expert | dose": {
+  "cells": 84,
+  "mae": 0.06364647468077711,
+  "bias": 0.01829135885198569
+ },
+ "variants of the expert | norm": {
+  "cells": 84,
+  "mae": 0.07038181209909837,
+  "bias": 0.033404343655289825
+ },
+ "random directions, x4 and x8 | dose": {
+  "cells": 8,
+  "mae": 0.05339518287613024,
+  "bias": 0.011720239960666946
+ },
+ "random directions, x4 and x8 | norm": {
+  "cells": 8,
+  "mae": 0.28947670948216964,
+  "bias": -0.28947670948216964
+ },
+ "constant vector | dose": {
+  "cells": 12,
+  "mae": 0.17937482578126382,
+  "bias": -0.17937482578126382
+ },
+ "constant vector | norm": {
+  "cells": 12,
+  "mae": 0.19665247458671328,
+  "bias": -0.19665247458671328
+ }
+}

@@ -1,5 +1,9 @@
 # E12–E15 overview: what does security training change, and what earlier claims need revising?
 
+> **Note added 2026-12-27.** E16–E19 revise point 3 of §1 ("Two parts with different effects"). On matched questions the fixed direction and the rest of the expert's output do the same thing at
+> different strengths, and the claim "the fixed direction is selective for conflict with a system task" (§2, confidence 0.55) is better put as "the *base* gives up a competing request more
+> easily than a lone one". Full account: [E16–E19 report](e16_e19_report.md).
+
 Start here for the four logbooks of the independent investigation run on 2026-12-24 and 2026-12-26. Its brief: challenge the
 interpretations in E09–E11 with existing checkpoints only, register predictions before each run, and confirm on held-out data. This
 file holds what cuts across the four: the combined result, the claims it changes, the full prediction register, the timeline and the

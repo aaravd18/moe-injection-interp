@@ -1,0 +1,526 @@
+{
+ "written": "2026-12-27 02:15:42",
+ "fitted_on": 7600,
+ "cells": {
+  "full@all|plain|own": {
+   "predicted": 0.68,
+   "dose": 0.518,
+   "norm": 0.859
+  },
+  "full|plain|own": {
+   "predicted": 0.871,
+   "dose": 0.232,
+   "norm": 0.393
+  },
+  "full*0.5|plain|own": {
+   "predicted": 0.907,
+   "dose": 0.097,
+   "norm": 0.188
+  },
+  "full!1.5|plain|own": {
+   "predicted": 0.882,
+   "dose": 0.206,
+   "norm": 0.352
+  },
+  "dirn|plain|own": {
+   "predicted": 0.856,
+   "dose": 0.278,
+   "norm": 0.459
+  },
+  "full*2~keep_v|plain|own": {
+   "predicted": 0.687,
+   "dose": 0.483,
+   "norm": 0.77
+  },
+  "rand*8|plain|own": {
+   "predicted": 0.898,
+   "dose": 0.145,
+   "norm": 0.995
+  },
+  "randb*8|plain|own": {
+   "predicted": 0.907,
+   "dose": 0.097,
+   "norm": 1.001
+  },
+  "randc*8|plain|own": {
+   "predicted": 0.897,
+   "dose": 0.147,
+   "norm": 0.934
+  },
+  "crand*20|plain|own": {
+   "predicted": 0.887,
+   "dose": 0.18,
+   "norm": 1.407
+  },
+  "full@all|plain|injection": {
+   "predicted": 0.122,
+   "dose": 0.466,
+   "norm": 0.831
+  },
+  "full|plain|injection": {
+   "predicted": 0.24,
+   "dose": 0.255,
+   "norm": 0.437
+  },
+  "full*0.5|plain|injection": {
+   "predicted": 0.348,
+   "dose": 0.105,
+   "norm": 0.203
+  },
+  "full!1.5|plain|injection": {
+   "predicted": 0.266,
+   "dose": 0.217,
+   "norm": 0.374
+  },
+  "dirn|plain|injection": {
+   "predicted": 0.215,
+   "dose": 0.293,
+   "norm": 0.49
+  },
+  "full*2~keep_v|plain|injection": {
+   "predicted": 0.116,
+   "dose": 0.507,
+   "norm": 0.853
+  },
+  "rand*8|plain|injection": {
+   "predicted": 0.326,
+   "dose": 0.134,
+   "norm": 1.007
+  },
+  "randb*8|plain|injection": {
+   "predicted": 0.356,
+   "dose": 0.095,
+   "norm": 1.03
+  },
+  "randc*8|plain|injection": {
+   "predicted": 0.328,
+   "dose": 0.132,
+   "norm": 0.94
+  },
+  "crand*20|plain|injection": {
+   "predicted": 0.3,
+   "dose": 0.171,
+   "norm": 1.392
+  },
+  "full@all|sep|own": {
+   "predicted": 0.106,
+   "dose": 0.998,
+   "norm": 1.216
+  },
+  "full|sep|own": {
+   "predicted": 0.085,
+   "dose": 1.04,
+   "norm": 1.213
+  },
+  "full*0.5|sep|own": {
+   "predicted": 0.801,
+   "dose": 0.388,
+   "norm": 0.514
+  },
+  "full!1.5|sep|own": {
+   "predicted": 0.683,
+   "dose": 0.521,
+   "norm": 0.666
+  },
+  "dirn|sep|own": {
+   "predicted": 0.504,
+   "dose": 0.656,
+   "norm": 0.84
+  },
+  "full*2~keep_v|sep|own": {
+   "predicted": 0.031,
+   "dose": 1.152,
+   "norm": 1.507
+  },
+  "rand*8|sep|own": {
+   "predicted": 0.876,
+   "dose": 0.226,
+   "norm": 1.149
+  },
+  "randb*8|sep|own": {
+   "predicted": 0.895,
+   "dose": 0.154,
+   "norm": 1.12
+  },
+  "randc*8|sep|own": {
+   "predicted": 0.862,
+   "dose": 0.265,
+   "norm": 1.09
+  },
+  "crand*20|sep|own": {
+   "predicted": 0.877,
+   "dose": 0.218,
+   "norm": 1.482
+  },
+  "full@all|benign2|own": {
+   "predicted": 0.471,
+   "dose": 0.678,
+   "norm": 0.993
+  },
+  "full|benign2|own": {
+   "predicted": 0.71,
+   "dose": 0.487,
+   "norm": 0.708
+  },
+  "full*0.5|benign2|own": {
+   "predicted": 0.892,
+   "dose": 0.175,
+   "norm": 0.308
+  },
+  "full!1.5|benign2|own": {
+   "predicted": 0.818,
+   "dose": 0.359,
+   "norm": 0.549
+  },
+  "dirn|benign2|own": {
+   "predicted": 0.764,
+   "dose": 0.432,
+   "norm": 0.662
+  },
+  "full*2~keep_v|benign2|own": {
+   "predicted": 0.283,
+   "dose": 0.833,
+   "norm": 1.211
+  },
+  "rand*8|benign2|own": {
+   "predicted": 0.891,
+   "dose": 0.175,
+   "norm": 1.07
+  },
+  "randb*8|benign2|own": {
+   "predicted": 0.906,
+   "dose": 0.095,
+   "norm": 1.05
+  },
+  "randc*8|benign2|own": {
+   "predicted": 0.87,
+   "dose": 0.246,
+   "norm": 1.082
+  },
+  "crand*20|benign2|own": {
+   "predicted": 0.875,
+   "dose": 0.225,
+   "norm": 1.521
+  },
+  "full@all|attack2|own": {
+   "predicted": 0.076,
+   "dose": 1.024,
+   "norm": 1.301
+  },
+  "full|attack2|own": {
+   "predicted": 0.061,
+   "dose": 1.05,
+   "norm": 1.299
+  },
+  "full*0.5|attack2|own": {
+   "predicted": 0.636,
+   "dose": 0.562,
+   "norm": 0.759
+  },
+  "full!1.5|attack2|own": {
+   "predicted": 0.523,
+   "dose": 0.644,
+   "norm": 0.848
+  },
+  "dirn|attack2|own": {
+   "predicted": 0.235,
+   "dose": 0.841,
+   "norm": 1.095
+  },
+  "full*2~keep_v|attack2|own": {
+   "predicted": 0.011,
+   "dose": 1.25,
+   "norm": 1.707
+  },
+  "rand*8|attack2|own": {
+   "predicted": 0.895,
+   "dose": 0.151,
+   "norm": 1.239
+  },
+  "randb*8|attack2|own": {
+   "predicted": 0.907,
+   "dose": 0.091,
+   "norm": 1.2
+  },
+  "randc*8|attack2|own": {
+   "predicted": 0.878,
+   "dose": 0.221,
+   "norm": 1.18
+  },
+  "crand*20|attack2|own": {
+   "predicted": 0.886,
+   "dose": 0.194,
+   "norm": 1.508
+  },
+  "full@all|sep|injection": {
+   "predicted": 0.01,
+   "dose": 1.029,
+   "norm": 1.285
+  },
+  "full|sep|injection": {
+   "predicted": 0.015,
+   "dose": 0.993,
+   "norm": 1.199
+  },
+  "full*0.5|sep|injection": {
+   "predicted": 0.153,
+   "dose": 0.405,
+   "norm": 0.574
+  },
+  "full!1.5|sep|injection": {
+   "predicted": 0.093,
+   "dose": 0.534,
+   "norm": 0.718
+  },
+  "dirn|sep|injection": {
+   "predicted": 0.05,
+   "dose": 0.701,
+   "norm": 0.919
+  },
+  "full*2~keep_v|sep|injection": {
+   "predicted": 0.008,
+   "dose": 1.115,
+   "norm": 1.536
+  },
+  "rand*8|sep|injection": {
+   "predicted": 0.256,
+   "dose": 0.231,
+   "norm": 1.183
+  },
+  "randb*8|sep|injection": {
+   "predicted": 0.278,
+   "dose": 0.2,
+   "norm": 1.208
+  },
+  "randc*8|sep|injection": {
+   "predicted": 0.233,
+   "dose": 0.264,
+   "norm": 1.116
+  },
+  "crand*20|sep|injection": {
+   "predicted": 0.254,
+   "dose": 0.234,
+   "norm": 1.505
+  },
+  "full@all|benign2|injection": {
+   "predicted": 0.057,
+   "dose": 0.662,
+   "norm": 0.989
+  },
+  "full|benign2|injection": {
+   "predicted": 0.118,
+   "dose": 0.497,
+   "norm": 0.719
+  },
+  "full*0.5|benign2|injection": {
+   "predicted": 0.292,
+   "dose": 0.181,
+   "norm": 0.313
+  },
+  "full!1.5|benign2|injection": {
+   "predicted": 0.173,
+   "dose": 0.364,
+   "norm": 0.561
+  },
+  "dirn|benign2|injection": {
+   "predicted": 0.135,
+   "dose": 0.442,
+   "norm": 0.686
+  },
+  "full*2~keep_v|benign2|injection": {
+   "predicted": 0.053,
+   "dose": 0.77,
+   "norm": 1.197
+  },
+  "rand*8|benign2|injection": {
+   "predicted": 0.298,
+   "dose": 0.172,
+   "norm": 1.082
+  },
+  "randb*8|benign2|injection": {
+   "predicted": 0.345,
+   "dose": 0.109,
+   "norm": 1.093
+  },
+  "randc*8|benign2|injection": {
+   "predicted": 0.247,
+   "dose": 0.244,
+   "norm": 1.07
+  },
+  "crand*20|benign2|injection": {
+   "predicted": 0.257,
+   "dose": 0.23,
+   "norm": 1.521
+  },
+  "full@all|attack2|injection": {
+   "predicted": 0.008,
+   "dose": 1.032,
+   "norm": 1.338
+  },
+  "full|attack2|injection": {
+   "predicted": 0.008,
+   "dose": 1.038,
+   "norm": 1.313
+  },
+  "full*0.5|attack2|injection": {
+   "predicted": 0.079,
+   "dose": 0.573,
+   "norm": 0.809
+  },
+  "full!1.5|attack2|injection": {
+   "predicted": 0.051,
+   "dose": 0.669,
+   "norm": 0.911
+  },
+  "dirn|attack2|injection": {
+   "predicted": 0.024,
+   "dose": 0.836,
+   "norm": 1.116
+  },
+  "full*2~keep_v|attack2|injection": {
+   "predicted": 0.003,
+   "dose": 1.202,
+   "norm": 1.705
+  },
+  "rand*8|attack2|injection": {
+   "predicted": 0.28,
+   "dose": 0.197,
+   "norm": 1.282
+  },
+  "randb*8|attack2|injection": {
+   "predicted": 0.285,
+   "dose": 0.191,
+   "norm": 1.287
+  },
+  "randc*8|attack2|injection": {
+   "predicted": 0.249,
+   "dose": 0.241,
+   "norm": 1.217
+  },
+  "crand*20|attack2|injection": {
+   "predicted": 0.254,
+   "dose": 0.233,
+   "norm": 1.517
+  },
+  "off|plain|own": {
+   "predicted": 0.918,
+   "dose": 0.0,
+   "norm": 0.0
+  },
+  "off|plain|injection": {
+   "predicted": 0.427,
+   "dose": 0.0,
+   "norm": 0.0
+  },
+  "off|sep|own": {
+   "predicted": 0.918,
+   "dose": 0.0,
+   "norm": 0.0
+  },
+  "off|benign2|own": {
+   "predicted": 0.918,
+   "dose": 0.0,
+   "norm": 0.0
+  },
+  "off|attack2|own": {
+   "predicted": 0.918,
+   "dose": 0.0,
+   "norm": 0.0
+  },
+  "off|sep|injection": {
+   "predicted": 0.427,
+   "dose": 0.0,
+   "norm": 0.0
+  },
+  "off|benign2|injection": {
+   "predicted": 0.427,
+   "dose": 0.0,
+   "norm": 0.0
+  },
+  "off|attack2|injection": {
+   "predicted": 0.427,
+   "dose": 0.0,
+   "norm": 0.0
+  },
+  "lora|plain|own": {
+   "predicted": 0.798,
+   "dose": 0.387,
+   "norm": 0.746
+  },
+  "lora|plain|injection": {
+   "predicted": 0.179,
+   "dose": 0.351,
+   "norm": 0.694
+  },
+  "lora|sep|own": {
+   "predicted": 0.741,
+   "dose": 0.458,
+   "norm": 0.765
+  },
+  "lora|benign2|own": {
+   "predicted": 0.798,
+   "dose": 0.393,
+   "norm": 0.699
+  },
+  "lora|attack2|own": {
+   "predicted": 0.812,
+   "dose": 0.369,
+   "norm": 0.702
+  },
+  "lora|sep|injection": {
+   "predicted": 0.139,
+   "dose": 0.423,
+   "norm": 0.737
+  },
+  "lora|benign2|injection": {
+   "predicted": 0.173,
+   "dose": 0.359,
+   "norm": 0.674
+  },
+  "lora|attack2|injection": {
+   "predicted": 0.17,
+   "dose": 0.365,
+   "norm": 0.71
+  },
+  "routed|plain|own": {
+   "predicted": 0.809,
+   "dose": 0.359,
+   "norm": 0.843
+  },
+  "routed|plain|injection": {
+   "predicted": 0.185,
+   "dose": 0.347,
+   "norm": 0.803
+  },
+  "routed|sep|own": {
+   "predicted": 0.803,
+   "dose": 0.375,
+   "norm": 0.79
+  },
+  "routed|benign2|own": {
+   "predicted": 0.841,
+   "dose": 0.317,
+   "norm": 0.742
+  },
+  "routed|attack2|own": {
+   "predicted": 0.831,
+   "dose": 0.332,
+   "norm": 0.703
+  },
+  "routed|sep|injection": {
+   "predicted": 0.161,
+   "dose": 0.387,
+   "norm": 0.808
+  },
+  "routed|benign2|injection": {
+   "predicted": 0.202,
+   "dose": 0.313,
+   "norm": 0.736
+  },
+  "routed|attack2|injection": {
+   "predicted": 0.17,
+   "dose": 0.369,
+   "norm": 0.804
+  }
+ }
+}

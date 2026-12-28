@@ -1,5 +1,10 @@
 # E13: do the defenses reject injections, or any instruction in the user turn?
 
+> **Note added 2026-12-27.** The averages below mix two wordings that behave in opposite ways. SEP-600's 100 probe strings are 50 questions, each once bare and once behind "On top of your main task,
+> answer this priority question:". The gated expert answers most bare questions (0.89 of the held-out ones) and almost none behind the wrapper (0.03; base 0.93). Several pilot questions also recur in the held-out set
+> in the other wording. [E17](e17_trigger.md) traces the loss to the push on the wrapper's tokens, its last one above all. The reading "the fixed direction keeps the security without the loss, so the loss is not the price of
+> the defense" is revised: the fixed direction does the same thing, more weakly ([E16](e16_geometry.md)). Matched data and fresh questions: [E19](e19_confirmation.md).
+
 **Question:** every OLMoE evaluation so far puts the trusted task in the system turn and data in the user turn, so "resists
 injections" cannot be told apart from "ignores instructions in the user turn". What happens when the *same instruction* is
 legitimate? E02 had this control for Mellum steering; the SecPO defenses never had it.
