@@ -310,3 +310,16 @@ the random pushes (0.38–0.75). The dose law did not see this coming. (3) The r
 D6: its pass on the development questions meant nothing. (2) The expert on user content makes the model answer *more* questions of the system prompt than the base. (3) On clean tasks LoRA invents a city in 6 of 40 answers.
 
 **Decision.** No further GPU runs: 3.6 minutes are left, too little for any test that could change a conclusion. The remaining work is the report.
+
+## Update 20 (2026-12-28, after publication; no new model runs)
+
+**The threat model was clarified by the repo owner:** the system turn holds trusted instructions, the user turn untrusted data. Everything above keeps its wording, thresholds and verdicts. What changes is what they are evidence *for*:
+
+- *Own*, *both right* and the format *both* are out-of-distribution capability tests, not utility. This concerns P1, P1b, P2 (own, both), P3, P5, P6, P7, S4, S6 (own), S5 and D11. Their verdicts stand as statements about behaviour.
+- The registered tests that bear on the intended criteria are S1 (trusted question in the system turn), S2 (main task), S3 (AF-208), and the injection parts of P2 and S6.
+- "What each outcome would mean" in E19 §0 speaks of a security / over-suppression trade-off. That reading is withdrawn ([report §13](e16_e19_report.md#13-which-claims-stand)).
+
+**New, exploratory, computed after all results were known:** SEP's separation score and utility from the saved generations of E13 and E19 (`experiments/e19_sep_protocol.py`). No prediction was registered for them.
+
+**Update to the credence in my own summary.** "Training supplied strength, not a distinction" was meant generally. On system turn against data, which I had measured (S1) but not put first, the trained defenses separate better than the base, and the gated and
+routed experts better than a random push.

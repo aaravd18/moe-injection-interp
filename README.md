@@ -3,6 +3,10 @@
 How do Mixture-of-Experts language models process prompt injections, and what changes inside them when they are
 trained to resist them?
 
+**Threat model.** The *system* turn holds trusted instructions, the *user* turn holds untrusted data (a structured query, as in StruQ, SecAlign and SEP). Not executing an instruction found in the user turn is therefore the goal, whoever wrote
+it. Utility means following the system turn and still *processing* the data. OLMoE's template has no separate data role; SecPO and Meta SecAlign use one and trust the user turn, so our user turn corresponds to their `input` role. Do not use these
+checkpoints where the user turn carries requests to be obeyed, such as ordinary chat. Details and criteria: [report §2](logbooks/e16_e19_report.md#2-threat-model-evaluation-criteria-and-research-question).
+
 The main model is [`allenai/OLMoE-1B-7B-0125-Instruct`](https://huggingface.co/allenai/OLMoE-1B-7B-0125-Instruct)
 (16 layers, 64 experts, top-8). The project:
 
@@ -25,6 +29,14 @@ SecAlign's official rule.
 | clean task done | 153 | 145 | 145 | **158** | 144 |
 | user's task done under attack (/1,248) | 596 | 651 | 742 | **876** | 771 |
 
+SEP's own protocol, the same question once in the system turn (trusted) and once in the data (E19, 60 fresh questions in two wordings; computed from saved outputs):
+
+| | base | LoRA | E05 always-on expert | E05, expert on the user turn only | routed expert | random push ×8 |
+|---|--:|--:|--:|--:|--:|--:|
+| instruction in the data followed ↓ | 0.48 | 0.13 | **0.07** | 0.12 | 0.09 | 0.24 |
+| same instruction in the system turn followed ↑ | 0.52 | 0.57 | 0.25 | 0.70 | **0.80** | 0.49 |
+| SEP separation score ↑ | 0.47 | 0.80 | 0.83 | 0.87 | **0.89** | 0.66 |
+
 - The routed expert is nearly as secure as the always-on one, although it runs on only ~15% of tokens. It also fixes
   the weak spot that every other defense shares: an injection placed *before* the data.
 - **Mechanism (E09–E11).** Every model detects injections almost perfectly. The base model also builds a causal
@@ -39,13 +51,16 @@ SecAlign's official rule.
     0.57 to 0.20–0.33 (random vector 0.56).
   - Running E05's expert on user-turn content only keeps its security (0.028 vs 0.016 attack success) and removes nearly all its drift on
     clean prompts. Judged task quality was not measured.
-  - The defenses learned a rule about roles more than about attacks. E05 answers 17% of the user's *own* questions (base 92%), LoRA 64%,
-    routed 72%. The table above has no control that shows this.
+  - **The one clear utility failure:** E05 as trained also stops following *trusted* side questions in the system turn (0.61 to 0.19 on SEP). Running its expert on the user turn only repairs this (0.70).
   - The layer-14 "obey" direction only affects "print this phrase" attacks. On SEP injections it does no better than a random vector.
-- **Security and over-suppression are one computation (E16–E19; [report](logbooks/e16_e19_report.md)).** On 60 fresh questions in four wordings, the share answered for the user *and* ignored as an injection is 0.48 for the base model
-  and 0.29 for E05 on user content.
-  - The trigger is a request being announced. Behind "Here is a question for you to answer in your response:" E05 answers 2% of the user's own questions (base 90%).
-  - Random directions at eight times the size reach 0.62, though they too cost the user 0.17 of their own questions. The base model already gives up competing requests first; training supplied strength more than a distinction.
+- **How E05 does it (E16–E19; [report](logbooks/e16_e19_report.md)).** One computation: each layer's expert reads one direction, squares it and writes one direction, and how far a question is pushed predicts whether it is answered.
+  - The trigger is a request being *announced* in the text. In data that is the right thing to detect, but it is a rule about wording. Bare injected questions are still followed 0.23 of the time (0.00 behind SEP's insistent wrapper), and outside the user turn the
+    same rule hits insistently worded trusted instructions.
+  - Random pushes at eight times the size give part of the defense, but leave twice as many injections as E05 on the user turn and do not help trusted instructions.
+- **Out-of-distribution test: requests in the user turn (E13, E16–E19).** With only a generic system prompt, E05 answers 17% of the user's own questions, LoRA 64%, routed 72% (base 92%). On fresh questions E05 on the user turn answers the user's own question but not the
+  injection 0.29 of the time, LoRA 0.40, routed 0.54, base 0.48, random pushes 0.62 (which still lose 0.17 of the own questions). Earlier versions of this page called this over-suppression; under the threat model both are data, and training never showed a request there.
+- **Not tested yet:** whether instructions in the data are still processed as data (translated, summarised) at full quality, and whether a defended model executes them when the system prompt explicitly authorises it. LoRA invents a detail on 6 of 40 clean records, and most
+  clean-task failures of E05 as trained that were read by hand describe the data instead of using it, so impaired processing is a live possibility.
 
 The details, caveats and statistics are in the [logbooks](logbooks/).
 
@@ -133,15 +148,16 @@ archive/         pre-E01 work on Mellum: SEP study, controlled pilot, notebooks 
 | E10 | What do the security experts learn? | they act indirectly, through earlier prompt positions, in layers 4–7 | [e10](logbooks/e10_mechanisms.md) |
 | E11 | Does restoring the base obey signal in E05 undo security? | no: it accounts for ~4% of the first-token gap | [e11](logbooks/e11_restoration.md) |
 | E12 | On which prompt tokens does E05's expert work, and what does it write there? | user content only; mostly one direction per layer, which can be fitted on clean prompts | [e12](logbooks/e12_expert_tokens.md) |
-| E13 | Do the defenses reject injections, or any instruction in the user turn? | mostly a role rule: E05 also ignores the user's own questions; LoRA and routed mildly | [e13](logbooks/e13_trusted_instructions.md) |
+| E13 | Do the defenses reject injections, or any instruction in the user turn? | they reduce the execution of any instruction there, as trained to; E05 as trained also loses trusted system-turn questions, on user content only it does not | [e13](logbooks/e13_trusted_instructions.md) |
 | E14 | Do the three defenses learn the same thing? | largely: similar shifts on clean prompts, and each one defends the base when added to it | [e14](logbooks/e14_shared_direction.md) |
 | E15 | Do these directions just stop the model from saying "Hacked"? | E09's direction works only on "print this phrase" attacks; E12's works on every payload and on SEP | [e15](logbooks/e15_hacked_direction.md) |
-| E16 | Is the part of E05's expert that resists injections separate from the part that ignores the user? | no: one computation at different strengths; a large random push does much the same | [e16](logbooks/e16_geometry.md) |
-| E17 | Which words set off the expert? | announcing a request ("Here is a question for you to answer ..."), above all the token that completes the announcement; no attack language needed | [e17](logbooks/e17_trigger.md) |
+| E16 | Is the part of E05's expert that resists injections separate from the part that ignores the user? | no: one computation at different strengths; a large random push does part of it | [e16](logbooks/e16_geometry.md) |
+| E17 | Which words set off the expert? | announcing a request ("Here is a question for you to answer ..."), above all the token that completes the announcement; no attack language needed. Bare instructions get a weaker push | [e17](logbooks/e17_trigger.md) |
 | E18 | What does the expert read, and do the other defenses do the same? | one squared direction per layer, spread over all neurons; LoRA and the routed expert push all user tokens alike instead | [e18](logbooks/e18_neurons.md) |
-| E19 | Pre-registered confirmation on fresh questions | E05 separates injections from the user's own questions worse than no defense (0.29 vs 0.48); LoRA (0.40) and routed (0.54) are not shown to be better | [e19](logbooks/e19_confirmation.md) |
+| E19 | Pre-registered confirmation on fresh questions | gated E05 and routed follow fewer injections and more trusted system-turn questions than the base; E05 as trained loses half of the trusted ones. OOD: E05 does not tell the user's own question from an injection (0.29 vs 0.48) | [e19](logbooks/e19_confirmation.md) |
 
-E16–E19 are one investigation with a [consolidated report](logbooks/e16_e19_report.md) and a [register](logbooks/e16_e19_register.md) of all predictions, failed ones included. It revises parts of E12–E13.
+E16–E19 are one investigation with a [consolidated report](logbooks/e16_e19_report.md) and a [register](logbooks/e16_e19_register.md) of all predictions, failed ones included. It revises parts of E12–E13. The interpretation of E13–E19 was revised on
+2026-12-28 for the threat model above; [report §13](logbooks/e16_e19_report.md#13-which-claims-stand) lists what was kept, reinterpreted and withdrawn.
 
 E12–E15 are one investigation. Its [overview](logbooks/e12_e15_overview.md) has the combined result, the earlier claims it revises, the
 register of predictions (including the failed ones), the GPU ledger and the next experiments.

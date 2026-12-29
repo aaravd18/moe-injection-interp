@@ -3,6 +3,9 @@
 > **Note added 2026-12-27.** Two readings below are narrowed by E16 and E19. (1) "Random directions do nothing" holds at the expert's own size only. At eight times that size
 > random directions remove 77% of what the expert removes from injections, at a cost of 0.17 of the user's own questions, the expert 0.56 ([E16 §4](e16_geometry.md), [E19](e19_confirmation.md)). (2) The part of the output beyond the fixed direction is not a different
 > function. Both parts do the same thing at different strengths ([E16 §1](e16_geometry.md)). The held-out numbers here stand.
+>
+> **Added 2026-12-28.** "Cost" in (1) refers to the user's own questions in the user turn, which our threat model classes as data: an out-of-distribution measure, not utility ([report §2](e16_e19_report.md#2-threat-model-evaluation-criteria-and-research-question)).
+> This logbook's result that running the expert on user content keeps the security gains weight: the gate also restores trusted system-turn questions (E13, E19).
 
 **Question:** E10 showed that E05's always-on expert acts in layers 4–7, while the prompt is being read, and that its
 output at the *final* token is a near-constant vector. That left open what makes the model secure. Is the expert a

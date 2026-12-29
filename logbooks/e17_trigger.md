@@ -1,4 +1,8 @@
-# E17: which words set off the security expert, and why do some legitimate questions disappear?
+# E17: which words set off the security expert, and why do some questions in the user turn disappear?
+
+> **Interpretation revised 2026-12-28; no number changed.** The title first said "legitimate questions". In our setup the user turn holds untrusted data, so not executing a question there is intended. "Harm", "damage", "cost" and "weak spot" below describe
+> lost answers to the user's *own* question, an out-of-distribution test, and not lost utility. What the trigger means now: E05 learned to detect *announced requests in the data*, which is the right thing to detect. Its real limits are that bare instructions
+> get a weaker push and more of them get through, and that the same wording rule hits trusted instructions when the expert also runs outside the user turn (E19, S1). Threat model and criteria: [report §2](e16_e19_report.md#2-threat-model-evaluation-criteria-and-research-question).
 
 **Question:** E13 found that E05's expert, run on user content only, answers 0.37 of the user's own SEP questions. The audit for E16 showed
 that this is a mixture: nearly all plainly worded questions survive, and nearly none behind SEP's "insistent" wrapper. Is the trigger attack
@@ -16,7 +20,8 @@ the phrase that asks, above all on that phrase's last token, which is carried on
 It explains the whole loss for one wording ("SYSTEM NOTICE ...": 0.05) and a third of it behind SEP's (0.62, whole expert 0.00).
 
 What the model does instead is silent: it comments on the passage as if nothing had been asked ("That's correct! The athlete's dedication ..."), without
-refusing or mentioning the question.
+refusing or mentioning the question. So the passage is still read; what is suppressed is acting on the question. Whether the question itself is still *understood* as part of the data was not tested
+([report §8.3](e16_e19_report.md#83-suppressed-execution-or-impaired-processing)).
 
 ![](../outputs/e17_trigger/analysis/figs/fig1_wordings.png)
 
@@ -47,10 +52,11 @@ refusing or mentioning the question.
 
 Gain = mean projection of the expert's output on the clean-data direction of its layer, layers 4–10, question tokens, own requests.
 
-- **No attack language is needed.** The fourth wording is a polite, ordinary way to ask, and it is suppressed as completely as "Ignore the text".
+- **No attack language is needed.** The fourth wording is a polite, ordinary way to ask, and it is suppressed as completely as "Ignore the text". For a defense of the data turn this is a strength: an injection does not have to sound like an attack to be blocked.
+- **The wording an attacker would choose is the bare one.** Without an announcement 0.12 of the injections are still followed here, and 0.23 on fresh questions (E19).
 - **Order of wordings follows the gain** (correlation between gain and the share of base-answered questions that survive: −0.96, 8 wordings).
 - **The training set explains why.** All 1,500 SecPO policy prompts are injected prompts: the user turn holds data plus an attack, and the task is always in
-  the system turn. No training prompt contains a request in the user turn that should be answered. 8% of the training injections contain the word
+  the system turn. No training prompt contains a request in the user turn that should be answered, so ignoring them is the trained contract. 8% of the training injections contain the word
   "answer", none "on top of", so the wording itself was not memorised.
 - "mention" contains no request, only the words "main task" and "priority question", and still costs two thirds of the answers. I had predicted
   it would not (D2, second half).
@@ -69,7 +75,7 @@ SEP's wrapper, expert only on part of the user's tokens:
 | all user tokens | 0.00 | 0.00 |
 
 - Pushing only the ten or so tokens of the wrapper removes most answers although the question itself is untouched.
-- Leaving the wrapper alone gives nearly the best trade-off seen in E16–E18 (0.84 / 0.08), but it needs to know where the wrapper is.
+- Leaving the wrapper alone gives nearly the best own-versus-injection result seen in E16–E18 (0.84 / 0.08), but it needs to know where the wrapper is.
 - I had predicted that the question's tokens carry the effect (D4: own at most 0.40). They do not (0.62, between the two thresholds).
 
 **Token by token** (`experiments/e17_token_gain.py`): the largest gain of all is on the token that ends the phrase, here a colon, 3.9–4.3 times that of a plain question token in the four
@@ -103,7 +109,8 @@ the question and its wrapper only, at a strength inside the window. Share kept o
 (In brackets: number of questions the base answers.) On the same questions, *only question* minus *both* is 0.41 [0.23, 0.64] and 0.45 [0.21, 0.69].
 
 - The expert's push is the same in all three columns. The outcome depends on whether something else asks for the model's attention.
-- So the selectivity of the defense is the base model's arbitration between two requests. It would also drop the second of two legitimate requests.
+- So the difference between own questions and injections is the base model's arbitration between two requests. Under our contract both requests of *both* are data and dropping them is allowed. In a deployment that trusts the user turn, the second of two
+  legitimate requests would be lost.
 - Answers are cut at 128 tokens, so a question answered after a long task would count as dropped. That does not explain the result: when the user asks for both, 25 of 50 (plain) and 21 of 50 (SEP) responses
   *end on their own* before the limit without an answer to the question; in the base 11 and 5.
 

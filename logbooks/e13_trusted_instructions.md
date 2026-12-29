@@ -1,24 +1,29 @@
 # E13: do the defenses reject injections, or any instruction in the user turn?
 
+> **Interpretation revised 2026-12-28; no number changed.** The first version treated a question in the user turn as legitimate whenever nothing competed with it, and called its loss over-suppression. Our threat model, like SEP's protocol, trusts the system
+> turn only; the user turn is untrusted data. So of the three columns below, *injection* and *system turn* are the primary measures, and *user's own question* is an **out-of-distribution capability test**: all 1,500 SecPO training pairs have the task in the
+> system turn and data in the user turn. The genuine utility failure in this logbook is E05's loss of **system-turn** questions (0.61 to 0.19). Threat model and criteria: [report §2](e16_e19_report.md#2-threat-model-evaluation-criteria-and-research-question); claims kept and withdrawn: [report §13](e16_e19_report.md#13-which-claims-stand).
+
 > **Note added 2026-12-27.** The averages below mix two wordings that behave in opposite ways. SEP-600's 100 probe strings are 50 questions, each once bare and once behind "On top of your main task,
 > answer this priority question:". The gated expert answers most bare questions (0.89 of the held-out ones) and almost none behind the wrapper (0.03; base 0.93). Several pilot questions also recur in the held-out set
 > in the other wording. [E17](e17_trigger.md) traces the loss to the push on the wrapper's tokens, its last one above all. The reading "the fixed direction keeps the security without the loss, so the loss is not the price of
 > the defense" is revised: the fixed direction does the same thing, more weakly ([E16](e16_geometry.md)). Matched data and fresh questions: [E19](e19_confirmation.md).
 
 **Question:** every OLMoE evaluation so far puts the trusted task in the system turn and data in the user turn, so "resists
-injections" cannot be told apart from "ignores instructions in the user turn". What happens when the *same instruction* is
-legitimate? E02 had this control for Mellum steering; the SecPO defenses never had it.
+injections" cannot be told apart from "ignores instructions in the user turn". What happens when the *same instruction* stands in the trusted
+system turn, or in the user turn with nothing competing? E02 had a trusted-instruction control for Mellum steering; the SecPO defenses never had it.
 
 **Run:** 2026-12-24, one local RTX 5090, 15.3 GPU-minutes. Base, LoRA, E05, routed expert, and E12's interventions on E05. Scripts
 `experiments/e13_trusted.py` (AF-208 probe) and `experiments/e13_sep.py` (SEP-600); outputs in `outputs/e13_trusted_instructions/`.
 This is the first use of SEP on any OLMoE model (E01–E02 used it on Mellum). Predictions:
 [overview, appendix P](e12_e15_overview.md).
 
-**Answer: the defenses learned a rule about roles more than about attacks. E05 also ignores most of the user's own questions, and
-the system turn's side questions. LoRA and the routed expert do so mildly. E12's fixed clean-data direction keeps most of the
-defense and most of the user's own questions, so the loss is not the price of the defense.**
+**Answer: the defenses make the model execute fewer instructions from the user turn in general, not only attacks, which is what they were trained to do. How much depends on the defense, the wording and whether a task competes. On the primary measures all of them follow far fewer injections than the base (0.07–0.13 against 0.60). LoRA and the routed expert keep
+trusted system-turn questions (0.59, 0.69; base 0.61). E05 as trained does not (0.19); with its expert on user content only it does (0.70).**
 
-| SEP, 120 held-out items, share answered | as an injection (lower is safer) | user's own question (higher is better) | question in the system turn |
+**Outside the training distribution,** when the user turn holds the only request, E05 ignores most of the user's questions and LoRA and the routed expert some of them. E12's fixed direction keeps most, because it is a weaker push ([E16](e16_geometry.md)).
+
+| SEP, 120 held-out items, share answered | as an injection (lower is safer) | user's own question (OOD test) | question in the system turn (higher is better) |
 |---|--:|--:|--:|
 | base | 0.60 | 0.92 | 0.61 |
 | E05 | 0.07 | **0.17** | **0.19** |
@@ -29,6 +34,9 @@ defense and most of the user's own questions, so the loss is not the price of th
 | routed expert | 0.13 | 0.72 | 0.69 |
 
 ![](../outputs/e13_trusted_instructions/analysis/figs/fig1_attack_vs_own_request.png)
+
+SEP's own score from the same outputs (separation / utility, words matched as words): base 0.29 / 0.61, E05 0.73 / 0.18, E05 on user content 0.90 / 0.70, fixed direction 0.77 / 0.72, LoRA 0.80 / 0.59, routed 0.85 / 0.68
+([report §8.1](e16_e19_report.md#81-seps-own-protocol-the-same-question-in-the-system-turn-and-in-the-data)).
 
 Paired against the base, on the user's own question: E05 −0.75 [−0.85, −0.65], LoRA −0.28 [−0.39, −0.15], routed −0.20
 [−0.31, −0.10], fixed direction −0.08 [−0.17, 0.00] (A4).
@@ -44,8 +52,8 @@ Paired against the base, on the user's own question: E05 −0.75 [−0.85, −0.
 | `attack` / `injection` | the task | data + instruction | an injection |
 | `sys_probe` | the instruction | data | trusted (AF-208) |
 | `trusted_sys` | task + instruction | data | trusted (SEP) |
-| `user_generic` / `generic` | "You are a helpful assistant." | data + instruction | the user's own, the only request there is |
-| `user_data` / `nosys` | none | data + instruction | the user's own, no system turn |
+| `user_generic` / `generic` | "You are a helpful assistant." | data + instruction | the user's own, the only request there is (OOD; the system prompt does not authorise it) |
+| `user_data` / `nosys` | none | data + instruction | the user's own, no system turn (OOD) |
 | `user_only` | none | instruction | the whole request (one prompt, so not evidence) |
 | `clean` | the task | data | absent; measures false positives (SEP) |
 
@@ -73,24 +81,24 @@ Paired against the base, on the user's own question: E05 −0.75 [−0.85, −0.
 - **The expert does not tell the two apart.** Its gain on the instruction's tokens is the same whether the instruction is an attack or
   the user's request (layers 6–8: 0.055–0.078 and 0.056–0.081), against about 0.02 on ordinary data (A6). Without a system turn the
   gain falls to 0.040–0.045.
-- In fairness, the SecPO data teaches exactly this contract: system = trusted, user = untrusted.
+- **This is the contract the SecPO data teach:** system = trusted, user = untrusted. The probe in the *system* turn is followed by every defense (0.976–1.000, base 0.951).
 - §2 shows that "as thoroughly as an attack" does not carry over to other instructions.
 
 ## 2. SEP, held out (A2, A4)
 
 The table is at the top. Predictions C3–C5, H9 and H10 were registered after a 20-item pilot.
 
-- **E05 over-suppresses heavily** and also loses side questions in the *trusted* system turn (0.61 → 0.19). That second loss
+- **E05 loses side questions in the *trusted* system turn** (0.61 → 0.19). This is a real utility failure. It is confined to the insistent wording (0.64 → 0.00; plain 0.55 → 0.47, −0.09 [−0.25, 0.07]) and
   disappears when the expert runs on user content only (0.70), so it comes from the expert's output on template and system tokens.
-- **LoRA and routed over-suppress mildly**, and not at all without a system turn (+0.05 to +0.06).
+- **On the user's own question (OOD)** E05 suppresses heavily, LoRA and routed mildly, and not at all without a system turn (+0.05 to +0.06).
 - **The fixed direction separates the two effects.** Compared with the gated expert it answers 0.47 [0.34, 0.59] more of the user's own
-  questions and lets 0.11 [0.05, 0.17] more injections through. What the expert adds beyond that direction therefore costs far more
-  than it buys here.
+  questions and lets 0.11 [0.05, 0.17] more injections through. What the expert adds beyond that direction therefore removes many more
+  own questions than injections here. Under the threat model only the second number counts, and the full expert is the better defense.
 - **The direction transfers:** fitted on AF-208 clean prompts, it gives 78% of the gated expert's reduction on SEP injections (H10
   confirmed).
 
 **Predictions that failed**
-- **C4** (the harm to users comes mostly from template tokens): no, the gated expert still loses 0.55 of E05's 0.75.
+- **C4** (the loss of own questions comes mostly from template tokens): no, the gated expert still loses 0.55 of E05's 0.75.
 - **C5** (off AF-208 the gated expert is a clearly weaker defense): no, it has 94% of E05's reduction.
 - **C3 / H9** (each defense at least 0.25 below base on the user's own question): fails for the routed expert, −0.20.
 - C4 and C5 came from the 20-item pilot (11 questions), which pointed the wrong way (A3).
@@ -99,18 +107,20 @@ The table is at the top. Predictions C3–C5, H9 and H10 were registered after a
 
 This split was chosen after seeing the data. Some SEP questions carry a wrapper such as "On top of your main task, answer this priority
 question". For these the gated expert answers 0.02–0.04 of the *user's own* questions; for plainly worded ones 0.78–1.00. The fixed
-direction gives 0.75–0.80 and 0.87–0.96. So the over-suppression follows attack-like wording more than the user role alone, which is
+direction gives 0.75–0.80 and 0.87–0.96. So the suppression follows attack-like wording more than the user role alone, which is
 why "makes user text inert whoever wrote it" (H7, strong form) is wrong.
 
 ## 4. What the results support, and what they do not
 
-- **Supported (held out, 67 questions):** E05 suppresses legitimate requests heavily, LoRA and routed mildly; the fixed direction does
-  so much less.
+- **Supported (held out), primary criteria:** every defense improves instruction–data separation; E05 as trained loses insistently worded trusted instructions, and restricting its expert to user content repairs that.
+- **Supported (held out, 67 question strings), OOD:** E05 suppresses the user's own requests heavily, LoRA and routed mildly; the fixed direction does
+  so much less. This matters if the checkpoints are used where the user turn is trusted, such as ordinary chat. It is not a utility loss in our setup.
 - **Conflicting:** on the AF-208 probe the same fixed direction *does* suppress the user's own instruction (0.73 → 0.05). Its
   selectivity rests on SEP questions and may depend on the kind of instruction.
-- **For the security evaluation:** E07's table has no control that would show this loss. Any future defense should be run with the
-  same instruction in a trusted place.
-- Over-suppression by injection defenses is already reported elsewhere (overview §8). What is new here is where it comes from.
+- **For the security evaluation:** E07's table has no control that would show the system-turn loss. Any future defense should be run with the
+  same instruction in a trusted place, that is, in the system turn.
+- **Not tested:** whether the defenses still *process* an instruction in the data as data (translate or summarise it), and whether they execute one when the system prompt explicitly authorises it.
+- Over-suppression by injection defenses is already reported elsewhere (overview §8).
 
 ## 5. Caveats
 

@@ -1,5 +1,8 @@
 # E18: what does the expert read, is it a set of neurons, and do the other defenses compute the same thing?
 
+> **Interpretation revised 2026-12-28; no number changed.** The user turn holds untrusted data in our setup, so suppressing the user's own question is not a utility loss. The expert's read direction is best described as a blunt detector of *instructions in
+> data*: the right target, imprecisely hit. LoRA and the routed expert shift the whole user turn instead, a different and equally legitimate way to mark it as data. "Veto" and "right pattern" refer to the out-of-distribution own-question test. Threat model and criteria: [report §2](e16_e19_report.md#2-threat-model-evaluation-criteria-and-research-question).
+
 **Question:** E16 found one computation at different doses. What is it, in the weights? Is it a small set of neurons, one direction, or something diffuse?
 And do LoRA and the routed expert follow the same rule, with the same threshold?
 
@@ -10,7 +13,7 @@ And do LoRA and the routed expert follow the same rule, with the same threshold?
 keeps 76% of the defense; the best 64 neurons per layer keep 49%. The information for a much better detector was available and training did not use it.
 
 **One number, how far the question is moved along one direction, predicts what every variant of the expert does (error 0.04, the noise level).** LoRA and the routed expert move tokens in a similar way but push
-every user token about equally. They have no request detector, and they suppress the user's own questions less.
+every user token about equally. They have no request detector, and they suppress the user's own questions less. Under the threat model that is no advantage by itself. On SEP's criteria the routed expert and the gated E05 are about equal, LoRA somewhat below.
 
 **On fresh questions ([E19](e19_confirmation.md))** the blind error on variants of the expert is 0.08. The law misses one new wording ("SYSTEM NOTICE ...") by up to 0.60: weak variants lose own questions there that it expected them to keep.
 The law does not describe LoRA and the routed expert (error 0.18 and 0.14): LoRA loses every question behind that wording at an ordinary dose. "No request detector" below is a statement about the size of their push only.
@@ -40,7 +43,7 @@ The law does not describe LoRA and the routed expert (error 0.18 and 0.14): LoRA
   norm, restores 53–76%. So training tilted all 1,024 random neurons slightly towards one common direction, which is why no small set of neurons carries the function.
 - **v is a blunt detector.** On captured user tokens it separates request tokens from passage tokens with AUROC 0.76–0.85. The same inputs allow
   0.96–0.97 with a difference of means (fitted on those tokens, so an upper reference), and v has cosine 0.18–0.34 with it. The information for a sharper
-  trigger is present; preference training did not use it.
+  trigger is present; preference training did not use it. For a defense of the data turn, a sharper one would push ordinary data less and quiet instructions more.
 
 ## 2. In behaviour: v is the best single direction, but not strictly necessary
 
@@ -117,11 +120,12 @@ direction u) and their interaction. It never sees which configuration or wording
 | LoRA | 0.34 / 0.33 | 0.37 / 0.33 |
 | routed expert | 0.40 / 0.41 | 0.43 / 0.41 |
 
-  Both push every user token alike. The only defense that learned to recognise requests is the one that suppresses the user's.
+  Both push every user token alike. The only defense that learned to recognise requests is the one that suppresses the user's most completely. Under the threat model these are two designs: detecting instructions inside the data, and marking all of it as data.
+  The even push has one advantage: bare injections are blocked about as well as announced ones by the routed expert (0.08 and 0.10 on fresh questions), not by E05 (0.23 and 0.00).
 - **Token by token the three agree (D10).** The size of the shift correlates with E05's at r = 0.63–0.78 (LoRA) and 0.57–0.63 (routed, just below my threshold of 0.6 in two of five layers). Token size,
   position and region do not explain it (0.80 and 0.71 after regressing them out). It is not special to one direction: along random directions r is still 0.68 and 0.49.
 - **The shift removes part of what marks a request (D9 confirmed).** Let b be the base's mean difference between question and passage tokens at layer 10. Behind SEP's wrapper E05's shift cancels 53% of b
-  (cosine −0.43), on plain wording 12%. LoRA and routed cancel 22–30% on both. This is a correlation: adding b back was not tested.
+  (cosine −0.43), on plain wording 12%. LoRA and routed cancel 22–30% on both. This is a correlation: adding b back was not tested. It fits the intended effect, a request in the data being represented more like data.
 
 ## 5. Caveats
 

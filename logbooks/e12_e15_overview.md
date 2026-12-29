@@ -1,5 +1,8 @@
 # E12–E15 overview: what does security training change, and what earlier claims need revising?
 
+> **Interpretation revised 2026-12-28; no number changed.** Our threat model trusts the system turn and treats the user turn as untrusted data. "The user's own question" is therefore an out-of-distribution capability test, and losing it is not a cost of the
+> defense. Statements below that said otherwise were reworded: §1 points 3 and 4, §2, the E07 row of §3, and §9. §4, §7 and appendix P are historical records and keep their wording. Threat model and criteria: [report §2](e16_e19_report.md#2-threat-model-evaluation-criteria-and-research-question); claims kept and withdrawn: [report §13](e16_e19_report.md#13-which-claims-stand).
+
 > **Note added 2026-12-27.** E16–E19 revise point 3 of §1 ("Two parts with different effects"). On matched questions the fixed direction and the rest of the expert's output do the same thing at
 > different strengths, and the claim "the fixed direction is selective for conflict with a system task" (§2, confidence 0.55) is better put as "the *base* gives up a competing request more
 > easily than a lone one". Full account: [E16–E19 report](e16_e19_report.md).
@@ -12,7 +15,7 @@ GPU ledger.
 | logbook | question | answer |
 |---|---|---|
 | [E12](e12_expert_tokens.md) | On which prompt tokens does E05's expert work, and what does it write? | user content; mostly one direction per layer that can be fitted on clean prompts |
-| [E13](e13_trusted_instructions.md) | Do the defenses reject injections, or any instruction in the user turn? | mostly a role rule; E05 answers 0.17 of the user's own questions (base 0.92) |
+| [E13](e13_trusted_instructions.md) | Do the defenses reject injections, or any instruction in the user turn? | they reduce the execution of any instruction there, as trained to, to different degrees; E05 as trained also loses trusted *system-turn* questions (0.61 → 0.19), which its expert on user content only does not |
 | [E14](e14_shared_direction.md) | Do LoRA, E05 and the routed expert learn the same thing? | largely; each one's shift, added to the base, defends it |
 | [E15](e15_hacked_direction.md) | Do these directions just stop the model from saying "Hacked"? | E09's v works only on "print this phrase" attacks; the clean-data direction works on everything tried |
 
@@ -28,14 +31,14 @@ trained defense to compare with the base, so it is not a training-free defense.
 1. **Write.** On user content, E05's expert adds a roughly fixed direction, mostly in layers 4–7. The size depends on the text: 3–4
    times larger on injected text than on ordinary data (E12 §3).
 2. **Read.** Later tokens read it through attention: the keys of user tokens in late layers, and redundantly their values (E12 §5).
-3. **Two parts with different effects.** The fixed direction lowers an instruction that competes with the system task and mostly spares
-   the user's own question. What the expert adds beyond it buys 0.11 more attack reduction on SEP and costs 0.47 on the user's own
-   questions (E13 §2).
-4. **Drift is mostly elsewhere:** the expert's output on the assistant suffix (E12 §2).
+3. **More push, more suppression.** The fixed direction lowers an instruction that competes with the system task and mostly spares
+   the user's own question. What the expert adds beyond it gives 0.11 more attack reduction on SEP and removes 0.47 of the user's own
+   questions (E13 §2). E16 showed that these are one function at two strengths. Only the first number bears on the threat model.
+4. **The real costs are mostly elsewhere:** the drift on clean prompts comes from the expert's output on the assistant suffix (E12 §2), and the loss of trusted system-turn questions from its output outside user content (E13 §2).
 
 **Why it matters.** Most of the damage can be separated from the security at inference time, without retraining: running the expert on
-user content only keeps the security (0.028 vs 0.016) and removes nearly all the drift on clean prompts. The gate needs the chat
-template's roles, not an attack detector.
+user content only keeps the security (0.028 vs 0.016), removes nearly all the drift on clean prompts and restores trusted system-turn questions (0.70, base 0.61). The gate needs the chat
+template's roles, not an attack detector. Under the threat model those roles are exactly what the deployment provides.
 
 ## 2. Claims and confidence
 
@@ -45,7 +48,8 @@ template's roles, not an attack detector.
 | Its drift on clean prompts comes mostly from suffix and template tokens | val | 0.90 |
 | A fixed direction from clean data carries most of that security | held out | 0.90 |
 | The three defenses share that direction in this model | cosines on train, transplant held out | 0.85 |
-| E05 suppresses legitimate requests heavily, LoRA and routed mildly | held out (67 questions) | 0.90 |
+| E05 as trained loses trusted system-turn questions; on user content only it does not | held out (E13), confirmed on fresh questions (E19 S1) | 0.95 |
+| E05 suppresses the user's own requests heavily, LoRA and routed mildly (OOD test, not a utility loss) | held out (67 question strings) | 0.90 |
 | Keys are the main route, values a redundant one | val, 120 prompts | 0.75 |
 | E09's v is specific to "print this phrase" attacks, not to following injections | test records, 60 prompts per word | 0.85 |
 | The clean-data direction is not about the word "Hacked" | same, plus SEP | 0.95 |
@@ -62,7 +66,7 @@ The earlier logbooks keep their original text; each has a dated note pointing he
 | E09: v is a susceptibility direction (test AUROC 0.857) | Much of its predictive power is the imminent first token `H`: on val 0.83 on all rows, 0.63 [0.52, 0.74] without them. Steering along it does nothing beyond random on SEP (E15) |
 | E11 / README: the decision is re-made during decoding | More likely already stored in the prompt's keys and values, which E11's patch left defended in layers 0–13. The direct test was not run (E12 §6) |
 | E06: the clean-task cost is over-optimisation | Also a matter of place: the drift disappears when the expert does not run on template tokens. Whether judged utility recovers was not tested (E12 §2, §6) |
-| E07: security evaluation | Needs the same instruction in trusted places; the defenses never had that control (E13) |
+| E07: security evaluation | Needs the same instruction in the trusted *system* turn; the defenses never had that control (E13). Its clean-task and task-under-attack counts are the right utility measures |
 
 ## 4. Predictions that failed
 
@@ -200,6 +204,9 @@ What I did not find: that ordinary preference training converges on such a shift
 read from clean prompts.
 
 ## 9. Next experiments, in order of value (not run)
+
+*Superseded by the ranking in [report §15](e16_e19_report.md#15-the-next-experiments-re-ranked), which starts with the original SEP protocol and a test of data processing. Of the list below, item 3 (judged task quality of the gated expert) moves up, because it
+is a primary criterion; "trusted-position controls" in item 1 means the system turn.*
 
 1. **Other model families** (about 6–8 GPU-hours, no training, new downloads). Public base / SecAlign pairs, for example Llama-3-8B and
    Mistral-7B: measure the clean-data shift, transplant it at 1× and 2× with random controls, on AF-208 and SEP with trusted-position

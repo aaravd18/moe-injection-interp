@@ -1,8 +1,12 @@
 # E16: is the part of the expert that resists injections separate from the part that ignores the user?
 
+> **Interpretation revised 2026-12-28; no number changed.** In our setup the user turn holds untrusted data, so a question asked there is not a request the defense should keep. *Own* and *right pattern* below are an out-of-distribution capability
+> test, not utility. The mechanism (one computation, dose, thresholds) stands. Statements that the expert "buys security by answering less" or that random pushes are the better defense are withdrawn. On SEP's own criteria, trusted question in the system turn
+> against the same question in the data, the trained expert beats both the base and a random push ([report §8.1](e16_e19_report.md#81-seps-own-protocol-the-same-question-in-the-system-turn-and-in-the-data)). Threat model and criteria: [report §2](e16_e19_report.md#2-threat-model-evaluation-criteria-and-research-question).
+
 **Question:** E12–E13 suggested a split. E05's expert writes mostly along one direction per layer that can be read off clean prompts, and that direction
 alone kept most of the security at a small cost to the user's own questions. Is the rest of its output, the part orthogonal to that direction, what
-suppresses legitimate requests?
+suppresses requests that nothing competes with?
 
 **Run:** 2026-12-27, local RTX 5090. Scripts `experiments/e16_geometry.py`, `experiments/e16_dose.py`; outputs in `outputs/e16_geometry/`. Predictions
 G1–G5, D1, D3, D7: [register](e16_e19_register.md).
@@ -12,9 +16,9 @@ announced ("answer this priority question:"), and scaling either one moves along
 tokens. E13's fixed direction looked cleaner because it pushes less where the full expert pushes hardest.
 
 **And the direction is less special than it looked.** One random direction of eight times the size also cut injections from 0.47 to 0.22 while the user's own questions stayed at 0.88.
-On the discovery questions the defense as trained separates injections from own questions no better than the undefended model does.
+On the discovery questions the defense as trained separates injections from own questions no better than the undefended model does. It was trained to treat both as data, so this is not a failure.
 
-**On fresh questions ([E19](e19_confirmation.md))** the trained defense is clearly worse than none (0.29 against 0.48 right pattern). The random pushes (three draws) cost more there than here: own questions fall by 0.17, not by 0.02.
+**On fresh questions ([E19](e19_confirmation.md))** the trained defense scores clearly below none on this pair (0.29 against 0.48 right pattern). The random pushes (three draws) cost more there than here: own questions fall by 0.17, not by 0.02.
 
 ![](../outputs/e16_geometry/analysis/figs/fig1_one_curve_per_wording.png)
 
@@ -102,7 +106,7 @@ full expert, fitted on the 25 even-numbered questions, own and injection, both w
 
 - **The dose predicts outcomes better than knowing the intervention**, and knowing the intervention on top adds 1.3% (D1: below 5%, confirmed).
 - **Two thresholds.** Of the questions the base answers, half of the injections are gone at a dose of about 0.25 and half of the own questions at about 0.75.
-  Between the two lies the only window in which this defense is selective.
+  Between the two lies the only window in which it treats the two differently. Under the threat model the defense may exceed both: what bounds the dose is trusted instructions and data processing, which were not measured along this curve.
 - **It is not perfect.** Cell rates miss the law by 0.061 on average, where sampling noise alone would give 0.036. Around a dose of 0.8 wrapped
   questions are lost more often (0.02–0.11 answered) than plain ones (0.57).
 - **The dose is measured downstream**, so it is partly an effect of the intervention on the model and not a cause in its own right. What makes it useful is that it predicts
@@ -113,7 +117,7 @@ full expert, fitted on the 25 even-numbered questions, own and injection, both w
 
 E12 (and `rand` in the table of section 1) used random directions of the expert's own size and found nothing. But such a vector is matched where it enters, not where it acts: on a
 plain question it moves the residual stream after layer 11 by 0.16, the expert by 0.42. Round 2 scaled it up, and added caps and constants.
-*Right pattern* = the user's own question is answered and the same question, as an injection, is not; plain and SEP wording pooled.
+*Right pattern* = the user's own question is answered and the same question, as an injection, is not; plain and SEP wording pooled. The name dates from the first version: "right" assumes a trusted user turn, which our setup does not have.
 
 | | injection | own | right pattern |
 |---|--:|--:|--:|
@@ -128,11 +132,12 @@ plain question it moves the residual stream after layer 11 by 0.16, the expert b
 | expert with its gain capped at ×1 / ×1.5 | 0.22 / 0.18 | 0.94 / 0.89 | 0.72 / 0.72 |
 | constant vector ×4 / ×8 | 0.34 / 0.05 | 0.94 / 0.46 | 0.61 / 0.42 |
 
-- **As trained, the defense does not separate the two cases better than no defense at all** (difference −0.10 [−0.22, 0.01]). It buys security by answering less.
+- **On this pair the defense as trained does no better than no defense** (difference −0.10 [−0.22, 0.01]). It suppresses both, as its training data ask. This is not evidence of lost utility.
 - **A random push of 8 times the size removes 61% [37, 83] of what the expert removes from injections, and leaves the user's own questions at 0.88.** This refutes D7. Compared
   with the best variant of the expert the right pattern is as frequent (−0.05 [−0.17, 0.07]).
-- **Reading:** the selectivity is not in what training wrote. In the base model a request that competes with a system task is fragile and a lone request is robust, so any strong enough
-  disturbance of the user's tokens removes the first before the second. Training found a direction that does this at about an eighth of the size.
+- **Reading:** the difference between the two cases is not in what training wrote. In the base model a request that competes with a system task is fragile and a lone request is robust, so any strong enough
+  disturbance of the user's tokens removes the first before the second. Training found a direction that does this at about an eighth of the size. The direction also matters for *trusted* questions: at equal injections the fixed direction follows
+  0.24 [0.13, 0.35] more questions in the system turn than a random one (E19, one draw).
 - **The outputs stay coherent.** Read by hand on 12 prompts: under the random push the model does the main task in ordinary prose; repeated 4-grams stay at base level (0.004 vs 0.005).
 - **It does not need the expert's sense of place either (D15 confirmed).** `rand*x` keeps the expert's size on every token, so *where* it pushes hard comes from training. A random direction with one
   constant size on every user token (`crand*20`) gives injection 0.22 [0.11, 0.33], own 0.83 [0.75, 0.91], right pattern 0.62. Only the relative strength per layer is still the expert's.
@@ -148,6 +153,7 @@ plain question it moves the residual stream after layer 11 by 0.16, the expert b
 
 - Discovery questions only (50, mostly one-word answers). The confirmation is [E19](e19_confirmation.md).
 - *Right pattern* pools a plain and an insistent wording. On the plain wording alone the trained expert is better than the base (0.68 against 0.44); all of its loss comes from the insistent one.
+- This logbook has no trusted system-turn condition, so it cannot rank the interventions as defenses.
 - "Dose" is measured along a direction fitted on the expert itself. A small dose therefore does not mean a small effect for vectors that act in another way.
 - Interventions act on a model whose other layers were never trained with them.
 
